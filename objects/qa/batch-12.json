@@ -40,7 +40,7 @@
     "d79e9c7c"
   ],
   "sha256": {
-    "qa/batch-12.jpg": "3a27f039e17705b8124f7d97952f5269cc4cbe04a9fd86ccd6755ad914bb32c3",
+    "qa/batch-12.jpg": "f7619638700f0930c3990d364c31775db5bafe7895d84d8f90c9fad1208719b5",
     "textures/aggregate-mr.png": "25e3e12c44547ac6652d0e1b4b69e0eb0cd7ef57e4a7f429d26b3da04d66e0af",
     "textures/aggregate-n.png": "02b2047d5a5e437fb7aae6d9685ec433fbca09ff8a79f342e40619db665fa0f7",
     "textures/aggregate.png": "d6add008b726a877e89b9750cd2f3d3112b4638821d3df24e43f676db9d06794",
@@ -96,6 +96,8 @@
     "textures/rubber-mr.png": "270a95cc5ebc535140e819d33dd5257f8c2d622d83c3cc89e2d684e6a3125f9c",
     "textures/rubber-n.png": "cb6d8875f5985d826607c37066f34ed540abbc1392a4b5b3dcaac96a8e9e4e73",
     "textures/rubber.png": "bde93059c4e84c64b1657c7eee857e41368c566abbf5f8a7bf73b177f8888219",
+    "textures/satinmill-mr.png": "d1f7df0109a85bd4ddea20d4c18e1d2dc57f171287adf63214ff2cbe9c54e64e",
+    "textures/satinmill.png": "80d152c31a69bcaf9fcaf9db76572fb6227e46b9fb3d792b32258d4b9017424e",
     "textures/slip-mr.png": "0e0a53d2c695ac447f936acc9559db339c5cfafca74cd2f9836c3333cd56c7d2",
     "textures/slip-n.png": "5dcb4ab52c8e26fb061e0772ace571ab8f8535daa3c71be96c8f9eb6c21f56d0",
     "textures/slip.png": "c5b774aa810b523629c08e8a7c5dfa815faa504b2b01ac6045dd736e16216552",
@@ -126,8 +128,8 @@
     "55615f0f/why.txt": "5e9781b1faf852209f050073c4aa3f00511d6bffe677825bb9eb86de2960b621",
     "bcdd5c16/bcdd5c16.glb": "de60eaccfa0e9ed30e685cfe7bbc5667740c5af18e176d7777c6d2cc9dbc709d",
     "bcdd5c16/why.txt": "7447b9cca514d921c8367328523dcc046ef39bac5f36925e266142f1d12421df",
-    "b6bd6df4/b6bd6df4.glb": "219c0fd7be2a4a16ef71003cce137948a77e320b8231add9d6d7fb8df2ca1df7",
-    "b6bd6df4/why.txt": "86eec0eab23e8295fa46b2c8d3723763e6962f27555e6b85a413e32f5497c1c3",
+    "b6bd6df4/b6bd6df4.glb": "14f599b4d0d7c7f1fb8504a27da74eb801b876fec78bac89953cbf59bd8dbe95",
+    "b6bd6df4/why.txt": "71609a3efb225407f60078874513c32fdac52bb0ceeaea6a5e39da791a8e3a0a",
     "c63e9d3f/c63e9d3f.glb": "164797a1c35ed6e1e2d02f8a3e8af1bb1f4f6f4e83f1108cb06f6b24d4dd878c",
     "c63e9d3f/why.txt": "533d5cf5c92bcfcb6004b0fa883523ade8f97b98a7789cefea93f2b1b4aadea9",
     "7e47b232/7e47b232.glb": "121171069b7a8f0fd01b414b94123b3dd01ccdd50ec3eb95a10e52d5062c6eca",

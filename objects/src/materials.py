@@ -577,3 +577,82 @@ FINISHES.update({
     "Paint.Earth":Finish("876343",.28,.95,"aggregate","lacquer-n",.34,2476,"lacquer-mr"),
     "Paint.Soot":Finish("39342F",.27,.91,"aggregate","slip-n",.19,733,"satinmill-mr"),
 })
+
+FINISHES.update({
+    "Crust.Charcoal":Finish("383333",0,.97,"aggregate","aggregate-n",1.23,69,"aggregate-mr"),
+    "Seed.Black":Finish("373339",.03,.86,"slip","slip-n",.5,6,"slip-mr"),
+    "Light.Ivory":Finish("FFF8E8",0,.61),
+    "Glass.Halo":Sheer("FEF8F2",.09,.35,opacity=.12),
+    "Steel.Arena":Finish("9A9FA6",.85,.88,"satinmill","aggregate-n",.34,156,"satinmill-mr"),
+    "Steel.Scale":Finish("70706D",.78,.85,"sheetiron","sheetiron-n",.53,546,"satinmill-mr"),
+})
+EMITTERS["Light.Ivory"]=[.99,.96,.91]
+OPTICAL["Light.Ivory"]={"KHR_materials_emissive_strength":{"emissiveStrength":2.8}}
+BLENDED.add("Glass.Halo")
+
+
+FINISHES.update({
+    "Ceramic.Orbital":Finish("F0F0DF",.084,.85,"slip","slip-n",.32,226,"satinmill-mr"),
+    "Ceramic.Hatch":Finish("C4C9BF",.23,.87,"handling","slip-n",.21,228,"handling-mr"),
+    "Glass.Shield":Sheer("8195A1",.46,.115,"handling",pitch=357,opacity=.34),
+    "Glass.Horizon":Sheer("4484AF",.34,.16,"slip",pitch=170,opacity=.71),
+    "Glass.Sky":Sheer("A9D5EB",.25,.24,"slip",pitch=211,opacity=.81),
+    "Paint.Jade":Finish("5FBCAF",.32,.8,"slip","slip-n",.24,941,"satinmill-mr"),
+    "Paint.Dove":Finish("E2E2C9",.21,.82,"slip","lacquer-n",.13,855,"satinmill-mr"),
+    "Paint.Cab":Finish("EAB13F",.32,.83,"slip","lacquer-n",.36,733,"lacquer-mr"),
+})
+BLENDED.update(("Glass.Shield","Glass.Horizon","Glass.Sky"))
+EMITTERS["Glass.Horizon"]=[.017,.04,.11]
+EMITTERS["Glass.Sky"]=[.047,.16,.27]
+
+
+FINISHES.update({
+    "Print.Nocturne":Finish("FFF8EE",.02,.96,"nocturne","twill-n",.29,432,"lacquer-mr"),
+    "Metal.Pewter":Finish("9E9484",.81,.89,"satinmill","slip-n",.42,123,"satinmill-mr"),
+})
+
+FINISHES.update({
+    "Timber.Unsealed":Finish("E2B67D",.01,.97,"slip","timber-n",.66,114,"timber-mr"),
+    "Paint.Marker":Finish("FDD43A",.02,.89,"slip","lacquer-n",.28,244,"lacquer-mr"),
+})
+
+FINISHES.update({
+    "Bone.Beach":Finish("F3EDDA",.022,.99,"slip","slip-n",.83,1761,"aggregate-mr"),
+    "Earth.Tide":Finish("72695B",.15,.66,"aggregate","aggregate-n",.81,1598,"slip-mr"),
+    "Sward.Meadow":Finish("85904D",0,.98,"aggregate","aggregate-n",1.11,616,"aggregate-mr"),
+    "Bark.Peeled":Finish("D2B798",0,.96,"slip","bark-n",.77,333,"bark-mr"),
+    "Paint.MidnightCab":Finish("D4A151",.16,.95,"slip","lacquer-n",.38,1840,"lacquer-mr"),
+    "Light.Fluorescent":Finish("C2DEEE",.01,.63),
+    "Tile.Dusk":Finish("567A99",.21,.94,"aggregate","slip-n",.44,1620,"satinmill-mr"),
+    "Paint.Golden":Finish("C79230",.56,.54,"slip","slip-n",.12,104,"satinmill-mr"),
+})
+EMITTERS["Light.Fluorescent"]=[.36,.64,1]
+OPTICAL["Light.Fluorescent"]={"KHR_materials_emissive_strength":{"emissiveStrength":3.1}}
+
+
+FINISHES["Frost.Drift"]=Finish("E1E6E6",.02,.95,"slip","crystals-n",.86,23,"crystals-mr")
+FINISHES["Dye.Lapis"]=Finish("34629B",.08,.83,"slip","slip-n",.24,49,"satinmill-mr")
+
+
+# Weathering at the scale of full-size props. Existing opt-in finishes stay unchanged.
+FINISHES.update({
+    "Aluminium.Spar":Finish("B8B7B1",.84,.92,"satinmill","slip-n",.08,218,"satinmill-mr"),
+    "Aluminium.Ramp":Finish("989DA2",.81,.85,"handling","slip-n",.12,622,"satinmill-mr"),
+    "Pigment.Signal":Finish("E0AB3F",.18,.88,"slip","lacquer-n",.3,330,"lacquer-mr"),
+    "Membrane.Hide":Finish("CAB292",.09,.7,"hide","hide-n",1.3,280,"slip-mr"),
+    "Membrane.Mouth":Finish("C88A78",.014,.43,"slip","aggregate-n",.78,170,"satinmill-mr"),
+    "Membrane.Fibre":Finish("C7AF92",.16,.54,"aggregate","slip-n",.42,106,"slip-mr"),
+    "Membrane.Floor":Finish("554C41",.19,.61,"pullup","aggregate-n",1.18,290,"pullup-mr"),
+    "Membrane.Pool":Finish("544034",.21,.25,"slip","slip-n",.15,268,"satinmill-mr"),
+    "Paint.Cloud":Finish("DEDFD0",.28,.87,"handling","slip-n",.17,419,"handling-mr"),
+    "Paint.Gull":Finish("F5F6ED",.16,.85,"slip","lacquer-n",.24,1388,"satinmill-mr"),
+    "Light.Brick":Finish("D42319",.02,.59,"slip","slip-n",.13,21,"satinmill-mr"),
+    "Light.Chart":Finish("FFE049",.01,.61),
+    "Enamel.Jet":Finish("CA3730",.18,.68,"slip","lacquer-n",.36,187,"satinmill-mr"),
+})
+EMITTERS["Light.Brick"]=[.176,.004,.001]
+EMITTERS["Light.Chart"]=[.75,.39,.011]
+
+
+FINISHES["Resin.Block"]=Finish("8C9097",.05,.78,"slip","slip-n",.27,31,"satinmill-mr")
+
