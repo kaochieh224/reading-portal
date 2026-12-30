@@ -372,3 +372,11 @@ for suffix, color in {"Claret":"933F4B", "Pear":"927B39", "Sage":"617566",
                       "Indigo":"435677", "Haze":"927994", "Poppy":"B36141"}.items():
     FINISHES["Latex."+suffix]=Finish(color,.07,.39,"","slip-n",.061,227,"slip-mr")
 
+FINISHES["Cloth.Sacking"]=surface("twill",239,.89,"E3E1D8",0,.76)
+
+FINISHES["Liquid.Clot"]=Finish("671E24",.032,.202,"","peel-n",.028,47)
+
+
+EMITTERS["Light.Ion"]=[.038,.385,.64]
+FINISHES["Light.Ion"]=Finish("326D8C",.11,.27)
+
