@@ -15,7 +15,7 @@ put() { # 來源資料夾 目標資料夾
 # data/（Notion 原始清單）依高捷決定不公開
 for d in blender qa; do put "$SRC/$d" "$d"; done
 put "$SRC/$SITE" site
-sed -e 's/^- `data\/`.*/- `data\/` 從 Notion 匯出的原始清單（不公開，未放進此儲存庫）/' -e 's/、海報圖集）/）/' "$SRC/README.md" > README.md
+sed -e 's/^- `data\/`.*/- `data\/` 從 Notion 匯出的原始清單（不公開，未放進此儲存庫）/' -e '/^- `site-v1-webgl/d' "$SRC/README.md" > README.md
 # 移除 Netflix 連結的追蹤參數，保留連結；清完仍找得到就中止
 grep -rlIE 'netflix\.com[^"[:space:]]*\?' site blender README.md | while read -r f; do
   sed -i -E 's#(netflix\.com/[^"?[:space:]]*)\?[^"[:space:]]*#\1#g' "$f"; echo "已清除 Netflix 追蹤碼：$f"
@@ -29,6 +29,18 @@ if grep -rnIE 'app\.notion\.com|AIza[0-9A-Za-z_-]{20}|gh[pousr]_[A-Za-z0-9]{20}|
 fi
 big="$(find site blender qa -type f -size +50M)"
 [ -z "$big" ] || { echo "超過 50 MB，請先壓縮或拆分：$big" >&2; exit 1; }
+# 圖片存檔時嵌入的來源標記每次不同；畫面沒變就還原，避免重複上傳
+python3 - <<'PY' || echo '略過圖片比對（需要 Python 與 Pillow）'
+import io, subprocess as sp
+from PIL import Image
+px = lambda b: (lambda i: (i.size, i.mode, i.tobytes()))(Image.open(io.BytesIO(b)))
+out = sp.check_output(['git', '-c', 'core.quotepath=off', 'diff', '--name-only', '--diff-filter=M', '--', 'site', 'blender', 'qa'], text=True)
+for f in out.splitlines():
+    if f.lower().endswith(('.png', '.jpg', '.jpeg', '.webp')):
+        old = sp.check_output(['git', 'show', 'HEAD:' + f])
+        if px(old) == px(open(f, 'rb').read()):
+            open(f, 'wb').write(old)
+PY
 echo '同步完成。有變動的檔案（沒有列出就不用提交）：'
 git status --short -- site blender qa README.md
 echo '用 git add <路徑> 指定提交，不用 git add -A。原則見 CONTRIBUTING.md。'
