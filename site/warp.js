@@ -18,7 +18,7 @@ function trace(l0, th, g, out, o) { // 一條光線：回傳總偏折角與喉�
 
 export function makeWarp({ renderer, X, M, place, quality, books, RM, camera }) {
   const N = quality > 1 ? 1536 : quality ? 1280 : 1024, mkC = () => Object.assign(new THREE.WebGLCubeRenderTarget(N, { type: THREE.HalfFloatType, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter, magFilter: THREE.LinearFilter }), { isCubeRenderTarget: true });
-  const src = mkC(), dst = mkC(), S = new THREE.Scene(), cam = new THREE.PerspectiveCamera(60, 1, .05, 400), cube = rt => new THREE.CubeCamera(.1, 2400, rt);
+  const src = mkC(), dst = mkC(), S = new THREE.Scene(), cam = new THREE.PerspectiveCamera(60, 1, .05, 400), CUBES = new Map(), cube = rt => { let c = CUBES.get(rt); if (!c) CUBES.set(rt, c = new THREE.CubeCamera(.1, 2400, rt)); return c; };
   const lutD = new Float32Array(NL * 2 * 4), lut = new THREE.DataTexture(lutD, NL, 2, THREE.RGBAFormat, THREE.FloatType); lut.minFilter = lut.magFilter = THREE.NearestFilter; lut.needsUpdate = true;
   const u = { ax: uniform(V3(0, 0, -1)), rt: uniform(V3(1, 0, 0)), up: uniform(V3(0, 1, 0)), F: uniform(V3(0, 0, -1)), R: uniform(V3(1, 0, 0)), U: uniform(V3(0, 1, 0)), tc: uniform(.1), eS: uniform(1), eD: uniform(1), amt: uniform(1), t: uniform(0), hot: uniform(0), haze: uniform(0), ca: uniform(.004) };
 
