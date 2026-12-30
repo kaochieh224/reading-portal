@@ -29,10 +29,6 @@ if grep -rnIE 'app\.notion\.com|AIza[0-9A-Za-z_-]{20}|gh[pousr]_[A-Za-z0-9]{20}|
 fi
 big="$(find site blender qa -type f -size +50M)"
 [ -z "$big" ] || { echo "超過 50 MB，請先壓縮或拆分：$big" >&2; exit 1; }
-if [ -f "$SRC/AGENTS.md" ]; then
-  grep -q 'CONTRIBUTING\.md' "$SRC/AGENTS.md" || { echo 'AGENTS.md 缺少「先讀 CONTRIBUTING.md」' >&2; exit 1; }
-  cp "$SRC/AGENTS.md" AGENTS.md
-fi
 echo '同步完成。有變動的檔案（沒有列出就不用提交）：'
-git status --short -- site blender qa README.md AGENTS.md
+git status --short -- site blender qa README.md
 echo '用 git add <路徑> 指定提交，不用 git add -A。原則見 CONTRIBUTING.md。'
