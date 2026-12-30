@@ -315,3 +315,10 @@ FINISHES.update({
     "Bark.Sapling":surface("bark",458,.73,"C4BBA6"),
     "Bark.Twig":surface("bark",117,.64,"CEBCA0")
 })
+
+FINISHES["Paper.Press"]=surface("press",0,.47)
+FINISHES["Flora.CoarseFibre"]=surface("bark",38,.93,"DDCDA1")
+FINISHES["Skin.Grilled"]=surface("peel",91,.64,"C38763",0,.67)
+FINISHES["Skin.Caramel"]=surface("peel",88,.69,"A15D36",0,.62)
+
+FINISHES["Mineral.Opal"]=surface("opal",0,.77,"FFFFFF",.53)

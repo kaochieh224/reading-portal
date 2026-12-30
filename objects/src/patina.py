@@ -365,6 +365,86 @@ def bark():
         .83+.09*cells-.21*moss+.04*fines,intensity=1.13)
 
 
+def press():
+    """Three columns of uneven letterpress, with a screen-printed architectural cut."""
+    x,y,N=layers()
+    img=Image.new("L",(512,512))
+    pen=ImageDraw.Draw(img)
+    rng=np.random.default_rng(7715)
+    for j in range(3):
+        x0=12+j*165
+        pen.line((x0-6,16,x0-6,498),147)
+        for row in range(60):
+            v=17+8*row
+            if j==0 and 1<=row<18:continue
+            if j==2 and 28<row<31:continue
+            end=x0+150-(rng.integers(33,72) if row%11==10 else 0)
+            i=x0+(8 if row%11==0 else 0)
+            while i<end:
+                n=int(rng.integers(2,9))
+                strength=int(rng.integers(145,224))
+                for _ in range(n):
+                    width=int(rng.choice((1,2,3)))
+                    h=int(rng.choice((2,3,3,4,5)))
+                    pen.line((i,v+5,i,v+5-h),strength)
+                    pen.line((i,v+3,i+width-1,v+3),strength)
+                    pen.point((i+width-1,v+5),strength)
+                    i+=width+1
+                    if i>end:break
+                i+=3
+    for j in [13,161]:
+        pen.line((j,28,j,153),224,2)
+    pen.rectangle((14,27,160,153),84)
+    pen.polygon([(19,79),(87,43),(155,79)],197)
+    pen.rectangle((27,84,148,141),160)
+    for j in range(7):
+        a=33+16*j
+        pen.rectangle((a,85,a+5,139),24)
+    pen.rectangle((17,141,156,147),186)
+    pen.line((339,252,494,252),212,3)
+    marks=np.asarray(img)/255
+    fines=N(512)
+    stains=ramp(.76,1.91,N(4)+.32*N(17)+.21*fines)
+    grey=light((194,183,156),.98+.046*fines+.055*N(14)-.16*stains)
+    coat=mix(grey,(37,35,30),marks*(.96+.1*fines))
+    pbr("press",coat,.24*fines+.09*N(160)-marks*.21,
+        .82+.06*N(54)-.05*marks,intensity=.57)
+
+
+def opal():
+    """Mineral matrix and a polished seam of colour, all distances in local cut space."""
+    x,y,N=layers()
+    rng=np.random.default_rng(6148)
+    dust=N(512)
+    fault=N((9,4))*.021+.011*N(17)+.006*N(41)+.003*N(107)
+    t=y-.092*np.sin(7*x-.5)-.42+fault
+    seam=np.maximum(.083+.067*np.sin(x*17)+.061*N(6)-abs(t),
+                    .091+.046*np.sin(x*11)-abs(t-.218+.04*np.cos(x*13)))
+    seam=np.maximum(seam,.042-abs(t+.232+np.sin(x*18)*.03))
+    stone=light((115,92,72),.94+.18*N(25)+.16*dust+.18*N(7)+.22*N(75))
+    stone=mix(stone,(167,152,117),ramp(-.046,-.004,seam+.012*N(32))*.72)
+    cells=np.zeros_like(x)
+    pigment=np.zeros((512,512,3))
+    for m,n,a in [(22,44,.27),(51,68,-.76),(99,143,.43)]:
+        u=np.floor(n*(x*np.cos(a)+np.sin(a)*y+fault*.15)).astype(int)%n
+        v=np.floor(m*(y*np.cos(a)-np.sin(a)*x+fault*.24)).astype(int)%m
+        z=rng.random((m,n))[v,u]
+        hue=(3.5*x+2*y+z*.55+.28*N(5)+.17*N(14))
+        chips=np.dstack([.5+.5*np.cos(TAU*hue+a) for a in (0,2.1,4.2)])
+        chips=light(chips**1.87*188+53,.59+.49*z)
+        pigment=mix(pigment,chips,(.7 if n==44 else .39)*np.ones_like(y))
+        cells+=z/3
+    frost=ramp(-1.6,2.3,N(7)+.6*N(16))
+    matrix=mix(pigment,(133,181,177),.72*frost)
+    gleam=ramp(.45,.84,cells+.21*N(11))
+    opalescence=mix(matrix,(199,213,209),gleam*.53)
+    mask=ramp(-.006,.004,seam+.004*dust)
+    rgb=mix(stone,opalescence,mask)
+    h=(.127*dust+.19*N(51))*(1-mask)+.086*cells*mask+mask*.39
+    pbr("opal",rgb,h,.71-.58*mask+.09*cells+.04*N(13),
+        .085+.74*mask,intensity=.93,wrap=False)
+
+
 if __name__=="__main__":
     stock()
     skins()
@@ -378,3 +458,5 @@ if __name__=="__main__":
     rice()
     crystals()
     bark()
+    press()
+    opal()

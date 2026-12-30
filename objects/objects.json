@@ -4487,286 +4487,890 @@
     "object": "撐眼器",
     "why": "接受矯正治療的少年被撐開眼皮，坐在銀幕前連閉眼的自由都沒有。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.086,
+      0.0146884,
+      0.048
+    ],
+    "tris": [
+      9476,
+      1772,
+      208
+    ],
+    "materials": [
+      "Cloth.Night",
+      "Cloth.Indigo",
+      "Cloth.Binding",
+      "Steel.Blue",
+      "Alloy.OldNickel",
+      "Alloy.File",
+      "Alloy.Tin",
+      "Metal.Dull",
+      "Rubber.Charcoal",
+      "Alloy.Pitted",
+      "Alloy.Blackened",
+      "Metal.BlackOxide"
+    ],
     "seed": 3993465862,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "0e6fd49d",
     "object": "藏在布裡的刮鬍刀片",
     "why": "剛入獄的青年得先學會把刀片藏進嘴裡，才有機會活過幫派交代的差事。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.0631536,
+      0.0061835,
+      0.039
+    ],
+    "tris": [
+      11372,
+      2648,
+      100
+    ],
+    "materials": [
+      "Cloth.Duck",
+      "Cloth.Linen",
+      "Cloth.Flax",
+      "Cloth.Khaki",
+      "Alloy.File",
+      "Alloy.Bare",
+      "Metal.Chrome",
+      "Enamel.Carbon",
+      "Alloy.Blackened",
+      "Cloth.Olive",
+      "Cloth.Binding"
+    ],
     "seed": 242209949,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "eef992a8",
     "object": "溫室骨架",
     "why": "富家青年說自己偶爾會燒掉一座溫室，鍾秀從此逐一查看住家附近的棚架。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      4.49,
+      2.8884283,
+      6.24
+    ],
+    "tris": [
+      9690,
+      1724,
+      320
+    ],
+    "materials": [
+      "Earth.Alluvium",
+      "Alloy.Zinc",
+      "Alloy.Pitted",
+      "Metal.Stained",
+      "Timber.Salt",
+      "Metal.Grey",
+      "Timber.Drift",
+      "Metal.Satin",
+      "Metal.BlackOxide",
+      "Earth.Humus",
+      "Timber.Ash",
+      "Alloy.Tin",
+      "Pigment.Print",
+      "Oxide.Crust",
+      "Alloy.Foxed",
+      "Rubber.Case",
+      "Cloth.Kapok",
+      "Cloth.Duck"
+    ],
     "seed": 4009333416,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "e013761b",
     "object": "繫著鐵鍊的車輪",
     "why": "鎮民把沉重的鐵輪拴在葛蕾絲身上，讓她再也跑不遠。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.5309268,
+      0.50999,
+      0.2645
+    ],
+    "tris": [
+      8894,
+      2464,
+      304
+    ],
+    "materials": [
+      "Steel.Cast",
+      "Alloy.Pitted",
+      "Alloy.Tempered",
+      "Steel.Rust",
+      "Alloy.Blackened",
+      "Oxide.Crust",
+      "Steel.Worn",
+      "Metal.Stained",
+      "Metal.BlackOxide",
+      "Alloy.Foxed",
+      "Hide.Charred",
+      "Steel.Blue",
+      "Metal.Satin",
+      "Alloy.Tin"
+    ],
     "seed": 3759371803,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "255ec9aa",
     "object": "攜帶式音響",
     "why": "米亞帶著音樂到空屋練舞，那裡是她能獨自關上門的地方。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.439,
+      0.245,
+      0.1685458
+    ],
+    "tris": [
+      9188,
+      1696,
+      164
+    ],
+    "materials": [
+      "Rubber.Case",
+      "Paint.Midnight",
+      "Steel.Cast",
+      "Rubber.Fretted",
+      "Alloy.Woven",
+      "Resin.Moulded",
+      "Alloy.Tin",
+      "Metal.Satin",
+      "Metal.BlackOxide",
+      "Alloy.Blackened",
+      "Resin.Polish",
+      "Glass.Smoke",
+      "Alloy.OldNickel",
+      "Enamel.Carbon",
+      "Paper.Return",
+      "Resin.Smoke",
+      "Light.Amber",
+      "Paint.Oxide",
+      "Steel.Worn",
+      "Metal.Stained",
+      "Steel.Blue",
+      "Dust.Talc",
+      "Alloy.Pitted",
+      "Rubber.Soot"
+    ],
     "seed": 626969002,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "bd1696fe",
     "object": "銀匙與瓷茶杯",
     "why": "女主人用銀匙輕敲杯緣，克里斯聽著聽著就失去了對身體的控制。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.1619385,
+      0.1124485,
+      0.161877
+    ],
+    "tris": [
+      10740,
+      2862,
+      390
+    ],
+    "materials": [
+      "Clay.Foot",
+      "China.Bone",
+      "China.Cobalt",
+      "Alloy.Leaf",
+      "China.Ochre",
+      "Glass.Amber",
+      "Alloy.Tin",
+      "Metal.Dull"
+    ],
     "seed": 3172374270,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "fbd4e9b7",
     "object": "競技場圓盾",
     "why": "將軍淪為角鬥士之後，得教身邊的奴隸把盾牌連起來才能保命。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.6812723,
+      0.6812723,
+      0.2432
+    ],
+    "tris": [
+      9896,
+      2672,
+      284
+    ],
+    "materials": [
+      "Alloy.Foxed",
+      "Alloy.Pitted",
+      "Alloy.File",
+      "Oxide.Crust",
+      "Timber.Beam",
+      "Hide.Oxblood",
+      "Alloy.Boiler",
+      "Hide.Pullup",
+      "Timber.Incision"
+    ],
     "seed": 4225034679,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "e32ce12d",
     "object": "竹製脇差",
     "why": "窮武士早把真刀賣掉換錢，前來求死時，權貴卻逼他用竹刀切腹。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.605,
+      0.0789848,
+      0.128
+    ],
+    "tris": [
+      6634,
+      2196,
+      292
+    ],
+    "materials": [
+      "Cloth.Night",
+      "Cloth.Plum",
+      "Cloth.Olive",
+      "Cloth.Khaki",
+      "Cloth.Wool",
+      "Hide.Nap",
+      "Alloy.Pitted",
+      "Timber.Ebony",
+      "Alloy.Foxed",
+      "Cloth.Coal",
+      "Hide.Black",
+      "Timber.Scrape",
+      "Alloy.Boiler",
+      "Timber.Birch",
+      "Timber.Handle"
+    ],
     "seed": 3811369261,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "3570f1f3",
     "object": "刷卡簽單機",
     "why": "舞者把醉倒的華爾街客人帶進店，再替他們刷出一筆筆高額帳單。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.295,
+      0.08245,
+      0.1615872
+    ],
+    "tris": [
+      7140,
+      1256,
+      160
+    ],
+    "materials": [
+      "Rubber.Fretted",
+      "Paint.Havana",
+      "Alloy.Tin",
+      "Alloy.Pitted",
+      "Resin.Moulded",
+      "Metal.Satin",
+      "Metal.BlackOxide",
+      "Paint.Garnet",
+      "Steel.Cast",
+      "Paper.Saffron",
+      "Paper.Return",
+      "Paper.Cut",
+      "Paper.Teal",
+      "Pigment.Print",
+      "Paper.Ruby",
+      "Paint.Moss",
+      "Metal.Dull",
+      "Alloy.OldNickel",
+      "Enamel.Carbon",
+      "Print.Stencil",
+      "Alloy.Foxed",
+      "Resin.Polish",
+      "Alloy.File"
+    ],
     "seed": 896594419,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "ecd9b823",
     "object": "真空管前級擴大機",
     "why": "警察和黑幫安插的兩名臥底第一次碰面，聊的是音響放出來的人聲。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.364,
+      0.1591856,
+      0.257485
+    ],
+    "tris": [
+      11232,
+      1940,
+      268
+    ],
+    "materials": [
+      "Rubber.Soot",
+      "Timber.Fingerboard",
+      "Timber.Ash",
+      "Steel.Cast",
+      "Paint.Asphalt",
+      "Alloy.Blackened",
+      "Metal.Dull",
+      "Alloy.OldNickel",
+      "Metal.Grey",
+      "Metal.BlackOxide",
+      "Alloy.Tin",
+      "Enamel.Carbon",
+      "Paint.Oxide",
+      "Rubber.Fretted",
+      "Alloy.Pitted",
+      "Light.Amber",
+      "Paper.Aged",
+      "Print.Stencil",
+      "Paint.Cream",
+      "Alloy.Foxed",
+      "Alloy.File",
+      "Crystal.Flint"
+    ],
     "seed": 3973691427,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "20d4f7ec",
     "object": "折斷的圍籬樁",
     "why": "地方首長看上修車工的海邊住處，一家人連自家圍籬裡的土地都保不住。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.4543243,
+      0.8365921,
+      0.299
+    ],
+    "tris": [
+      6898,
+      1552,
+      216
+    ],
+    "materials": [
+      "Earth.Alluvium",
+      "Timber.Salt",
+      "Timber.Scrape",
+      "Timber.Drift",
+      "Timber.Ash",
+      "Oxide.Crust",
+      "Alloy.Pitted",
+      "Alloy.Foxed",
+      "Oxide.Wash",
+      "Stone.Ash",
+      "Stone.Shale",
+      "Stone.Waterline",
+      "Flora.Bast"
+    ],
     "seed": 550828012,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "04a0b2c6",
     "object": "陽台望遠鏡",
     "why": "革命後留在哈瓦那的男人，常從高樓陽台用望遠鏡打量街上的人。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.8882054,
+      1.4141815,
+      0.7213178
+    ],
+    "tris": [
+      8754,
+      1720,
+      184
+    ],
+    "materials": [
+      "Timber.Handle",
+      "Timber.Ash",
+      "Rubber.Fretted",
+      "Timber.Salt",
+      "Alloy.OldNickel",
+      "Alloy.Pitted",
+      "Steel.Worn",
+      "Alloy.Tin",
+      "Metal.Satin",
+      "Metal.BlackOxide",
+      "Alloy.Blackened",
+      "Steel.Blue",
+      "Paint.SageMilk",
+      "Rubber.Case",
+      "Optics.Violet",
+      "Optics.Iris",
+      "Rubber.Soot",
+      "Optics.Cyan",
+      "Alloy.File",
+      "Timber.Fingerboard"
+    ],
     "seed": 77640390,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "53838d81",
     "object": "附封條的卷宗夾",
     "why": "替大企業收拾麻煩的律師接手同事留下的案件，證據卻指向自己的客戶。",
     "confidence": "low",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.2615,
+      0.0428968,
+      0.3301761
+    ],
+    "tris": [
+      8806,
+      1112,
+      120
+    ],
+    "materials": [
+      "Paper.Kraft",
+      "Paper.Cut",
+      "Paper.Tide",
+      "Paper.Aged",
+      "Paper.Return",
+      "Paper.Saffron",
+      "Paper.Ruby",
+      "Print.Stencil",
+      "Paper.Fuzz",
+      "Cloth.Olive",
+      "Paper.Ivory",
+      "Enamel.Carbon",
+      "Paper.Carbon",
+      "Cloth.Wine",
+      "Paint.Garnet",
+      "Paint.Wine",
+      "Paint.Carmine",
+      "Alloy.Pitted",
+      "Steel.Blue",
+      "Wax.Thread"
+    ],
     "seed": 1401130369,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "45cae577",
     "object": "山水景石",
     "why": "朋友送來一塊據說能招財的石頭，連半地下室淹水時，兒子也緊抱著它。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.3055968,
+      0.2199271,
+      0.131032
+    ],
+    "tris": [
+      10012,
+      2442,
+      370
+    ],
+    "materials": [
+      "Timber.Fingerboard",
+      "Timber.Beam",
+      "Timber.Incision",
+      "Timber.Ash",
+      "Stone.Ash",
+      "Stone.Chalk"
+    ],
     "seed": 1170924919,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "14ca8722",
     "object": "長柄地板刷",
     "why": "女傭在院子裡刷洗地面，沖過磁磚的水映出天上飛過的班機。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.3377625,
+      1.3719085,
+      0.2306966
+    ],
+    "tris": [
+      7564,
+      1564,
+      196
+    ],
+    "materials": [
+      "Timber.Drift",
+      "Timber.Ash",
+      "Timber.Salt",
+      "Flora.CoarseFibre",
+      "Flora.Bast",
+      "Alloy.Zinc",
+      "Timber.Handle",
+      "Alloy.Pitted",
+      "Metal.Satin",
+      "Metal.BlackOxide",
+      "Hide.Charred",
+      "Oxide.Wash",
+      "Alloy.Foxed",
+      "Timber.Scrape"
+    ],
     "seed": 348817186,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "3fdc6e7d",
     "object": "超市鐵籃與泡麵",
     "why": "一大一小在貨架間靠手勢配合，把付不起錢的食物帶回一家人擠住的小屋。",
     "confidence": "low",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.461,
+      0.385,
+      0.3107873
+    ],
+    "tris": [
+      8108,
+      2512,
+      284
+    ],
+    "materials": [
+      "Alloy.Pitted",
+      "Alloy.Zinc",
+      "Alloy.Tin",
+      "Resin.Moulded",
+      "Rubber.Fretted",
+      "Alloy.Foxed",
+      "Paper.Kraft",
+      "Paper.Saffron",
+      "Paper.Ruby",
+      "Paper.Teal",
+      "Paper.Ivory",
+      "Enamel.Carbon"
+    ],
     "seed": 1071410813,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "6f85521f",
     "object": "剪報資料夾",
     "why": "記者翻查多年前的報導，才發現報社早就收到過神父性侵兒童的線索。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.506,
+      0.05495,
+      0.327
+    ],
+    "tris": [
+      9786,
+      2776,
+      318
+    ],
+    "materials": [
+      "Cloth.Olive",
+      "Hide.Nap",
+      "Hide.Saddle",
+      "Paper.Cut",
+      "Paper.Aged",
+      "Paper.Tide",
+      "Paper.Return",
+      "Paper.Press",
+      "Paper.Fuzz",
+      "Paper.Kraft",
+      "Enamel.Carbon",
+      "Paper.Saffron",
+      "Paper.Ruby",
+      "Alloy.OldNickel",
+      "Paper.Ivory",
+      "Alloy.Blackened"
+    ],
     "seed": 1871008287,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "9857e3f0",
     "object": "裂了的隨身鏡",
     "why": "小職員認出女同事手上那面有裂痕的鏡子，才知道誰和上司來過自己的公寓。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.0958376,
+      0.1022349,
+      0.1214013
+    ],
+    "tris": [
+      7086,
+      2214,
+      302
+    ],
+    "materials": [
+      "Hide.Oxblood",
+      "Alloy.OldNickel",
+      "Alloy.Foxed",
+      "Organic.Pale",
+      "Alloy.Pitted",
+      "Cloth.Pointe",
+      "Cloth.Kapok",
+      "Cloth.Satin",
+      "Paint.Wine",
+      "Alloy.Patina",
+      "Alloy.Blackened",
+      "Crystal.Flint",
+      "Glass.Silvered",
+      "Glass.Mirror"
+    ],
     "seed": 2555896816,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "feb20e89",
     "object": "燒黑半面的硬幣",
     "why": "檢察官把生死交給一枚硬幣，落地時朝上的那一面決定對方的命運。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.0320972,
+      0.0319515,
+      0.0029029
+    ],
+    "tris": [
+      9120,
+      940,
+      92
+    ],
+    "materials": [
+      "Regolith.Soot",
+      "Alloy.Hot",
+      "Alloy.Blackened",
+      "Alloy.File",
+      "Alloy.OldNickel",
+      "Alloy.Tin",
+      "Alloy.Bare",
+      "Alloy.Pitted"
+    ],
     "seed": 4273081993,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "eff55161",
     "object": "汽車旅館房門號碼牌",
     "why": "遊樂園旁的汽車旅館按週收租，對小女孩來說，那間客房就是家。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.28912,
+      0.122,
+      0.0376708
+    ],
+    "tris": [
+      6440,
+      1056,
+      172
+    ],
+    "materials": [
+      "Timber.Salt",
+      "Timber.Ash",
+      "Paint.Aubergine",
+      "Alloy.Zinc",
+      "Paint.SageMilk",
+      "Steel.Cast",
+      "Oxide.Wash",
+      "Alloy.Foxed",
+      "Alloy.Pitted",
+      "Metal.BlackOxide",
+      "Metal.Satin",
+      "Paint.Peach",
+      "Paint.Primer",
+      "Alloy.OldNickel"
+    ],
     "seed": 4025831777,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "b19d706e",
     "object": "河岸小吃攤的烤魷魚",
     "why": "父親守著漢江邊的小吃攤賣烤魷魚，女兒就在這片熟悉的河岸被怪物捲走。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.385619,
+      0.028,
+      0.191
+    ],
+    "tris": [
+      10648,
+      2888,
+      352
+    ],
+    "materials": [
+      "Paper.Kraft",
+      "Paper.Return",
+      "Skin.Grilled",
+      "Organic.Crust",
+      "Skin.Caramel",
+      "Organic.Fried"
+    ],
     "seed": 2979885166,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "27810c93",
     "object": "竊聽員的頭戴耳機",
     "why": "祕密警察每天戴上耳機記錄劇作家的生活，漸漸開始替他隱瞞實情。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.2427111,
+      0.21521,
+      0.1466416
+    ],
+    "tris": [
+      10296,
+      2618,
+      398
+    ],
+    "materials": [
+      "Paint.Asphalt",
+      "Alloy.Pitted",
+      "Enamel.Carbon",
+      "Hide.Lining",
+      "Alloy.Woven",
+      "Wax.Thread",
+      "Metal.Dull",
+      "Steel.Blue",
+      "Alloy.Foxed",
+      "Metal.Satin",
+      "Metal.BlackOxide",
+      "Alloy.Blackened",
+      "Alloy.OldNickel",
+      "Hide.Black",
+      "Hide.Pullup",
+      "Hide.Tobacco",
+      "Cloth.Coal",
+      "Rubber.Fretted",
+      "Alloy.Tin",
+      "Rubber.Soot",
+      "Resin.Moulded"
+    ],
     "seed": 662768787,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "7a51b59b",
     "object": "推銷員的鋼筆",
     "why": "股票經紀人把筆遞給面前的人，要他當場想辦法把這支筆賣回來。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.167,
+      0.02228,
+      0.049
+    ],
+    "tris": [
+      8716,
+      1238,
+      164
+    ],
+    "materials": [
+      "Hide.Charred",
+      "Hide.Pullup",
+      "Hide.Saddle",
+      "Hide.Lining",
+      "Hide.Black",
+      "Wax.Thread",
+      "Resin.Polish",
+      "Alloy.Patina",
+      "Alloy.Gilt",
+      "Alloy.Blackened",
+      "Alloy.Bare",
+      "Alloy.OldNickel",
+      "Paper.Carbon",
+      "Alloy.Tin"
+    ],
     "seed": 2052175259,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "6e9888ed",
     "object": "修鞋童的木箱",
     "why": "墨西哥城的孩子得在街上自己找活做，一個能揹著走的工具箱就能養活人。",
     "confidence": "low",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.397,
+      0.2915914,
+      0.2498263
+    ],
+    "tris": [
+      7522,
+      1048,
+      264
+    ],
+    "materials": [
+      "Timber.Fingerboard",
+      "Timber.Ash",
+      "Timber.Drift",
+      "Timber.Handle",
+      "Timber.Beam",
+      "Alloy.Foxed",
+      "Alloy.Pitted",
+      "Steel.Worn",
+      "Metal.BlackOxide",
+      "Steel.Cast",
+      "Steel.Blue",
+      "Metal.Satin",
+      "Rubber.Fretted",
+      "Alloy.Blackened",
+      "Alloy.OldNickel",
+      "Resin.Polish",
+      "Hide.Black",
+      "Hide.Charred",
+      "Flora.CoarseFibre",
+      "Hide.Pullup"
+    ],
     "seed": 1855490285,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "71f9efac",
     "object": "油井抽油機",
     "why": "石油商把鑽井架搬到小鎮，地底的油也改變了居民和教會手中的籌碼。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      7.23,
+      4.7696503,
+      2.25
+    ],
+    "tris": [
+      8092,
+      1808,
+      272
+    ],
+    "materials": [
+      "Stone.Tuff",
+      "Steel.Cast",
+      "Paint.Asphalt",
+      "Metal.Satin",
+      "Alloy.Pitted",
+      "Paint.English",
+      "Alloy.Foxed",
+      "Steel.Worn",
+      "Alloy.File",
+      "Alloy.Blackened",
+      "Alloy.Pipe",
+      "Steel.Blue",
+      "Rubber.Soot"
+    ],
     "seed": 1912205228,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "f7409944",
     "object": "剖開的蛋白石原礦",
     "why": "珠寶商急著靠這塊原石翻身，石頭還沒賣掉，他又拿預想的收入去下注。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.1637694,
+      0.0718489,
+      0.0833149
+    ],
+    "tris": [
+      7194,
+      1290,
+      256
+    ],
+    "materials": [
+      "Stone.Waterline",
+      "Mineral.Opal",
+      "Stone.Tuff"
+    ],
     "seed": 4148205892,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "70f3a42d",

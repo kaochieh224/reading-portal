@@ -73,3 +73,15 @@ def top_print(p,target,y0=0):
     finally:
         target.transform(lambda x,y,z:(x,z,-y))
 
+
+def long_grain(part, pitch=420, cross_pitch=None):
+    """Quarter-sawn standing timber. End grain projects across the cut."""
+    from parts import polygon_normal
+    vs=part.vertices
+    for f in part.faces:
+        normal=polygon_normal(vs,f.ids)
+        axis=max(range(3),key=lambda i:abs(normal[i]))
+        a,b=[(1,2),(0,2),(1,0)][axis]
+        f.uv=tuple((vs[i][a]/pitch,-vs[i][b]/(cross_pitch or pitch)) for i in f.ids)
+    return part
+
