@@ -1,10 +1,10 @@
 // 全部材質以 TSL 撰寫：瀏覽器支援 WebGPU 時編成 WGSL，不支援時自動編成 GLSL
 import * as THREE from 'three/webgpu';
-import { Fn, If, Loop, Discard, uniform, texture, attribute, varying, uv, vec2, vec3, vec4, mat3, float, int, uint, mix, smoothstep, clamp, max, min, abs, sin, cos, acos, pow, exp, sqrt, fract, floor, mod, dot, cross, normalize, length, reflect, select, step, sign, atan, hash, positionGeometry, normalGeometry, positionLocal, positionWorld, normalWorld, cameraPosition, instancedArray, instanceIndex, mx_noise_float, mx_noise_vec3, mx_fractal_noise_float, floatBitsToUint, screenUV, screenCoordinate, reflector, getViewPosition, agxToneMapping } from 'three/tsl';
+import { Fn, If, Loop, Discard, uniform, texture, attribute, varying, uv, vec2, vec3, vec4, mat3, float, int, uint, mix, smoothstep, clamp, max, min, abs, sin, cos, acos, pow, exp, sqrt, fract, floor, mod, dot, cross, normalize, length, reflect, select, step, sign, atan, hash, positionGeometry, normalGeometry, positionLocal, positionWorld, normalWorld, cameraPosition, instancedArray, instanceIndex, mx_noise_float, mx_noise_vec3, mx_fractal_noise_float, floatBitsToUint, screenUV, screenCoordinate, reflector, getViewPosition, agxToneMapping, fwidth } from 'three/tsl';
 
 export const U = { t: uniform(0), day: uniform(1), hell: uniform(0), lines: uniform(1), logo: uniform(1), streak: uniform(1), cam: uniform(new THREE.Vector3()), dt: uniform(.016), pull: uniform(0), ptr: uniform(new THREE.Vector3(0, -50, 0)), calm: uniform(1), sp: uniform(new THREE.Vector4(0, 3, -26, 0)), wet: uniform(1) };
-export const LOGO = { c: [0, 27, -66], R: 18 };
-const T = {}, K = {}; export const setTex = o => Object.assign(T, o), setScale = o => Object.assign(K, o);
+export const LOGO = { c: [0, 70, -74], R: 22 }, BEAM = [.2122, -.9646, .1543];
+const T = {}, K = {}; export const TEX = T, setTex = o => Object.assign(T, o), setScale = o => Object.assign(K, o);
 const sat = x => clamp(x, 0, 1), LUM = vec3(.2126, .7152, .0722), basic = (color, o = {}) => { const m = new THREE.MeshBasicNodeMaterial({ fog: false, toneMapped: false, ...o }); m.colorNode = color; return m; };
 export const ADD = { transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide };
 
@@ -15,10 +15,10 @@ const gndE = () => mix(vec3(.030, .017, .034), vec3(.46, .35, .27), U.day);
 export const env = Fn(([d_, r_]) => { const d = normalize(d_).toVar(), lv = sat(r_).mul(7.4).toVar(); return mix(gndE(), skyL(vec3(d.x, max(d.y, .012), d.z), lv), smoothstep(r_.mul(-.45).sub(.02), r_.mul(.35).add(.01), d.y)); }); // 反射：上半球取天空，下半球取地面
 export const sky = Fn(([d]) => env(d, float(.30)));
 export const fogK = uniform(.0045);
-const fog = (c, k = 1) => Fn(() => { const v = positionWorld.sub(cameraPosition).toVar(), d = length(v).toVar(), h = normalize(vec3(v.x, .0, v.z)), hz = skyL(vec3(h.x, .030, h.z), float(5)).mul(mix(vec3(.50, .46, .62), vec3(.98), U.day)); return mix(hz, clamp(c, 0, 60), exp(pow(d.mul(fogK).mul(k), 1.35).negate())); })();
+export const fog = (c, k = 1, W) => W ? W.fog(c) : Fn(() => { const v = positionWorld.sub(cameraPosition).toVar(), d = length(v).toVar(), h = normalize(vec3(v.x, .0, v.z)), hz = skyL(vec3(h.x, .030, h.z), float(5)).mul(mix(vec3(.50, .46, .62), vec3(.98), U.day)); return mix(hz, clamp(c, 0, 60), exp(pow(d.mul(fogK).mul(k), 1.35).negate())); })();
 
 // 低頻雜訊取自可無縫拼接的貼圖，比逐像素計算便宜，也避免著色器過大
-const nz3 = (p, lv) => { const t = texture(T.nz, p.div(4)); return (lv == null ? t : t.level(lv)).rgb.sub(.5).mul(2.6); };
+export const nz3 = (p, lv) => { const t = texture(T.nz, p.div(4)); return (lv == null ? t : t.level(lv)).rgb.sub(.5).mul(2.6); };
 /* 極光：在高空一層一層往上走，垂簾是積分出來的，不是平面花紋 */
 export const auroraRT = new THREE.RenderTarget(640, 640, { type: THREE.HalfFloatType, depthBuffer: false });
 export function auroraQuad() {
@@ -47,16 +47,17 @@ export function skyMat() {
 /* ---------- PBR：GGX 環境項（分離求和的解析近似）＋烘焙的多次反彈輻照度 ---------- */
 const envBRDF = Fn(([r, nv]) => { const c0 = vec4(-1, -.0275, -.572, .022), c1 = vec4(1, .0425, 1.04, -.04), q = r.mul(c0).add(c1).toVar(), a = min(q.x.mul(q.x), exp(nv.mul(-9.28).mul(.6931))).mul(q.x).add(q.y); return vec2(-1.04, 1.04).mul(a).add(q.zw); });
 const ggx = (N, V, L, r) => { const H = normalize(L.add(V)), a = r.mul(r).max(.003), a2 = a.mul(a), nh = max(dot(N, H), 0), nl = max(dot(N, L), 0), nv = max(dot(N, V), .05), d = nh.mul(nh).mul(a2.sub(1)).add(1), D = a2.div(d.mul(d).mul(PI)), k = a.mul(.5), G = float(.25).div(nl.mul(k.oneMinus()).add(k).mul(nv.mul(k.oneMinus()).add(k))); return min(D.mul(G).mul(nl), 24); };
-function shade({ alb, rough, metal, N, V, E, A, lamp, occ, spec }) { // E：天光輻照度；A：燈光輻照度
+export function shade({ alb, rough, metal, N, V, E, A, lamp, occ, spec, W }) { // E：天光輻照度；A：燈光輻照度
   const F0 = mix(vec3(.04), alb, metal).toVar(), nv = max(dot(N, V), .02).toVar(), ab = envBRDF(rough, nv).toVar(), R = reflect(V.negate(), N), c = alb.mul(metal.oneMinus()).mul(E.add(A.mul(lamp))).toVar();
-  c.addAssign((spec || env(R, rough)).mul(F0.mul(ab.x).add(ab.y)).mul(occ)); c.addAssign(lamp.mul(A).mul(F0.mul(ab.x).add(ab.y)).mul(metal.mul(1.3).add(.35))); // 燈帶的鏡面以局部輻照度近似
+  c.addAssign((spec || (W ? W.env(R, rough) : env(R, rough))).mul(F0.mul(ab.x).add(ab.y)).mul(occ)); c.addAssign(lamp.mul(A).mul(F0.mul(ab.x).add(ab.y)).mul(metal.mul(1.3).add(.35))); // 燈帶的鏡面以局部輻照度近似
   const sv = U.sp.xyz.sub(positionWorld).toVar(), sd = length(sv), sl = sv.div(sd), si = vec3(1, .55, .26).mul(U.sp.w.div(sd.mul(sd).mul(.05).add(6))); c.addAssign(si.mul(alb.mul(metal.oneMinus()).mul(max(dot(N, sl), 0)).add(F0.mul(ggx(N, V, sl, rough.max(.18)))))); return c;
 }
 
 /* ---------- 龜裂沙漠：鹽殼、裂縫、積水 ---------- */
-const logoUV = Fn(([p]) => vec2(p.x.div(-38).add(.5), p.y.add(45).div(44).add(.5)));
+const logoUV = Fn(([p]) => vec2(p.x.sub(15.4).div(58).add(.5), p.y.add(74 - 11.2).div(-58).add(.5))); // 斜光把塔頂的玻璃投到沙地上
+export const roseWash = Fn(([P, N]) => { const D = vec3(...LOGO.c).sub(P).toVar(), l = length(D), q = P.xz.sub(vec2(LOGO.c[0], LOGO.c[2])).mul(vec2(1, -1)).div(124).add(.5), a = texture(T.logo, q).level(float(5.2)).toVar(), w = min(a.r, min(a.g, a.b)); const v = a.rgb.sub(w.mul(.6)); return mix(vec3(dot(v, vec3(.333))).mul(vec3(1.06, .98, .94)), v, .24).mul(.95).add(vec3(.07, .065, .07)).mul(max(dot(N, D.div(l)), 0).mul(.85).add(.15)).mul(float(1).div(l.mul(l).mul(.0011).add(1))).mul(U.logo); });
 const logoWash = Fn(([p, lod]) => { const q = logoUV(p).toVar(), a = texture(T.logo, q).level(lod).toVar(), e = smoothstep(.5, .40, max(abs(q.x.sub(.5)), abs(q.y.sub(.5)))); const w = min(a.r, min(a.g, a.b)); return a.rgb.sub(w.mul(.72)).mul(a.a).mul(e); });
-const floorE = tag => { const far = step(positionWorld.z, -150), rr = length(vec2(positionWorld.x, positionWorld.z.add(208))), q = mix(vec2(positionWorld.x.add(32).div(64), positionWorld.z.add(76).div(128)), mix(vec2(positionWorld.x.sub(9.6).add(32).div(64), positionWorld.z.add(228 + 76).div(128)), vec2(.02, .97), smoothstep(4.6, 6.4, rr)), far), s = texture(T['fl' + tag], clamp(q, .004, .996)).rgb; return s.mul(s).mul(K['fl' + tag]); };
+const floorE = tag => { const s = texture(T['fl' + tag], clamp(vec2(positionWorld.x.add(64).div(128), positionWorld.z.add(140).div(184)), .004, .996)).rgb; return s.mul(s).mul(K['fl' + tag]); };
 export function groundMat(hi) {
   const rf = hi ? reflector({ resolutionScale: .5, generateMipmaps: true, bounces: false }) : null; if (rf) rf.target.rotateX(-PI / 2);
   const m = basic(fog(Fn(() => {
@@ -64,12 +65,12 @@ export function groundMat(hi) {
     const q2 = vec2(p.x.mul(.819).sub(p.y.mul(.574)), p.x.mul(.574).add(p.y.mul(.819))).toVar(), mac = nz3(p.div(23)).x.mul(.8).toVar(), m1 = smoothstep(-.10, .10, mac).toVar();
     const alb = mix(texture(T.g, p.div(5.6)).rgb, texture(T.g, q2.div(8.7).add(.37)).rgb, m1).toVar(), nn = mix(texture(T.gn, p.div(5.6)), texture(T.gn, q2.div(8.7).add(.37)), m1).toVar(), st = texture(T.st, p.div(1.9)).toVar();
     alb.mulAssign(vec3(1.14, .93, .84)); alb.mulAssign(nz3(p.div(7.3)).y.mul(.22).add(.92).add(mac.mul(.35))); alb.assign(mix(alb, vec3(.62, .55, .48), smoothstep(.18, .42, mac).mul(.38))); alb.mulAssign(st.r.mul(.5).add(.75)); // 鹽霜與細砂
-    const crack = nn.b.toVar(), pud = nz3(p.div(vec2(8.5, 13)).add(3.1)).z.mul(.62).sub(.05).sub(smoothstep(9, 24, abs(p.x)).mul(.5)).sub(smoothstep(30, 50, p.y).mul(.6)).sub(smoothstep(-88, -100, p.y).mul(.5)).toVar();
+    const crack = nn.b.toVar(), pud = nz3(p.div(vec2(8.5, 13)).add(3.1)).z.mul(.62).sub(.05).sub(smoothstep(26, 50, abs(p.x)).mul(.5)).sub(smoothstep(30, 50, p.y).mul(.6)).sub(smoothstep(-112, -128, p.y).mul(.5)).toVar();
     const wet = smoothstep(.02, .15, pud.add(crack.mul(.10)).sub(st.b.mul(.05))).mul(U.wet).toVar(), damp = smoothstep(-.16, .06, pud).mul(U.wet).toVar(); alb.mulAssign(mix(1, .42, damp)); alb.mulAssign(mix(1, .45, wet)); // 濕土先變深，再積成水面
     const ripT = nz3(p.mul(1.1).add(U.t.mul(.10))).xy.add(nz3(p.yx.mul(1.7).sub(U.t.mul(.13))).yz).mul(.0055).mul(near), nx = nn.rg.sub(.5).mul(-1.7).mul(near.mul(.85).add(.15)), dn = texture(T.stn, p.div(1.9)).rg.sub(.5).mul(.7).mul(near);
     const N = normalize(vec3(mix(nx.x.add(dn.x), ripT.x, wet), 1, mix(nx.y.add(dn.y), ripT.y, wet))).toVar(), rough = mix(mix(float(.92), .55, damp), .045, wet).toVar();
     const E = floorE('D').mul(1.55).mul(dusk).add(floorE('Y').mul(U.day)).toVar(), A = floorE('A').mul(U.lines).mul(dusk).mul(2.2).mul(mix(1, .30, wet)).toVar(), bent = max(N.y, 0); E.mulAssign(mix(float(1), bent.mul(bent), near)); E.mulAssign(crack.mul(-.72).mul(wet.oneMinus()).add(1));
-    const nave = smoothstep(-6, -20, p.y).mul(smoothstep(-92, -74, p.y)); E.addAssign(logoWash(p, float(3.4)).mul(.34).mul(U.logo).mul(nave).mul(dusk));
+    const nave = smoothstep(-12, -22, p.y).mul(smoothstep(-134, -124, p.y)); E.addAssign(logoWash(p, float(3.0)).mul(.50).mul(U.logo).mul(nave).mul(dusk));
     const R = reflect(V.negate(), N).toVar(); let spec = env(R, rough); if (rf) { rf.uvNode = rf.uvNode.add(N.xz.mul(vec2(.9, .9)).mul(wet)); spec = mix(spec, clamp(rf.rgb, 0, 30), wet.mul(smoothstep(70, 46, abs(p.x)))); }
     const c = shade({ alb, rough, metal: float(0), N, V, E, A, lamp: vec3(1), occ: float(1).sub(crack.mul(.8).mul(wet.oneMinus())).mul(mix(.45, 1, wet)), spec }).toVar();
     const gd = length(vec2(p.x.mul(.62), p.y.sub(2))), pul = nz3(p.mul(.21).add(U.t.mul(.06))).x.mul(.5).add(.5); c.addAssign(vec3(1.5, .30, .07).mul(pow(crack, 2.2)).mul(exp(gd.mul(-.15))).mul(sat(pul)).mul(U.hell).mul(.55).mul(wet.oneMinus())); return c; // 門前裂縫的餘燼
@@ -79,39 +80,50 @@ export function groundMat(hi) {
 /* ---------- 建築與道具：依材質名稱取參數，三平面細部 ---------- */
 export const lineCol = Fn(([x]) => mix(vec3(1.0, .15, .22), vec3(.16, .16, 1.0), smoothstep(-13, 13, x)));
 const WARM = vec3(1.0, .70, .43), MATS = { // 反照率、粗糙、金屬、細部尺度
-  basalt: [[.082, .074, .086], .62, 0, .42], rock: [[.20, .145, .115], .88, 0, .55], sand: [[.50, .36, .25], .93, 0, .5], gilt: [[.86, .60, .27], .34, 1, .9], brass: [[.80, .58, .28], .30, 1, 1.2], iron: [[.17, .16, .165], .52, .85, 1.1], metal: [[.50, .50, .52], .42, .9, 1.1], canvas: [[.60, .53, .41], .90, 0, 1.6], wood: [[.26, .155, .085], .72, 0, 1.3], red: [[.50, .030, .035], .45, 0, 1.4], cloth: [[.075, .10, .17], .85, 0, 1.8], paper: [[.74, .68, .56], .9, 0, 1.5]
+  basalt: [[.082, .074, .086], .62, 0, .42], rock: [[.20, .145, .115], .88, 0, .55], sand: [[.50, .36, .25], .93, 0, .5], gilt: [[.86, .60, .27], .34, 1, .9], brass: [[.80, .58, .28], .30, 1, 1.2], iron: [[.17, .16, .165], .52, .85, 1.1], metal: [[.50, .50, .52], .42, .9, 1.1], canvas: [[.60, .53, .41], .90, 0, 1.6], wood: [[.26, .155, .085], .72, 0, 1.3], red: [[.50, .030, .035], .45, 0, 1.4], cloth: [[.075, .10, .17], .85, 0, 1.8], paper: [[.74, .68, .56], .9, 0, 1.5], paint: [[.56, .545, .50], .46, 0, 1.0], rubber: [[.030, .030, .034], .58, 0, 1.4], plant: [[.075, .19, .05], .62, 0, 1.6], soil: [[.060, .040, .028], .95, 0, 2], conc: [[.345, .330, .305], .84, 0, .80]
 };
 export function stoneMat(o) {
   const [c0, r0, m0, sc0] = MATS[o.mn] || MATS.basalt, sc = sc0 * (o.sc || 1), k = o.k, bob = o.bob ? bobPos() : null;
   const m = basic(fog(Fn(() => {
     const P = positionWorld, G = positionGeometry, ng = normalGeometry, N0 = normalize(normalWorld).toVar(), V = normalize(cameraPosition.sub(P)).toVar(), dusk = float(1).sub(U.day), dist = length(cameraPosition.sub(P)), near = smoothstep(46, 7, dist).toVar(); const flip = select(dot(N0, V).lessThan(0), float(-1), float(1)).toVar();
     const lp = G.mul(sc).toVar(), w = pow(abs(ng), vec3(6)).toVar(); w.divAssign(w.x.add(w.y).add(w.z)); const tri = (t, s) => texture(t, lp.zy.mul(s)).rgb.mul(w.x).add(texture(t, lp.xz.mul(s)).rgb.mul(w.y)).add(texture(t, lp.xy.mul(s)).rgb.mul(w.z)); const s = tri(T.st, 1).toVar(), big = tri(T.st, .13).toVar();
-    const tn = (q) => texture(T.stn, q).xy.sub(.5).mul(2), a = tn(lp.zy).mul(w.x), b = tn(lp.xz).mul(w.y), c1 = tn(lp.xy).mul(w.z), amt = near.mul(m0 ? .22 : .62).add(.10), dg = vec3(b.x.add(c1.x), a.y.add(c1.y), a.x.add(b.y)).mul(amt).toVar(), iR = attribute('iR', 'vec2'); // 局部法線 → 依實例的 Y 旋轉
+    const tn = (q) => texture(T.stn, q).xy.sub(.5).mul(2), a = tn(lp.zy).mul(w.x), b = tn(lp.xz).mul(w.y), c1 = tn(lp.xy).mul(w.z), amt = near.mul(m0 ? .22 : o.mn === 'conc' ? .26 : .62).add(o.mn === 'conc' ? .04 : .10), dg = vec3(b.x.add(c1.x), a.y.add(c1.y), a.x.add(b.y)).mul(amt).toVar(), iR = attribute('iR', 'vec2'); // 局部法線 → 依實例的 Y 旋轉
     const N = normalize(N0.add(vec3(dg.x.mul(iR.x).add(dg.z.mul(iR.y)), dg.y, dg.z.mul(iR.x).sub(dg.x.mul(iR.y))))).mul(flip).toVar();
     const alb = vec3(...c0).mul(s.r.mul(.95).add(.52)).mul(big.r.mul(1.1).add(.45)).toVar(), rough = clamp(float(r0).add(s.g.sub(.62).mul(.42)).add(big.g.sub(.62).mul(.35)), .08, 1).toVar(), metal = float(m0).toVar();
     if (m0) { const tar = smoothstep(.50, .78, big.b.add(s.b.sub(.5).mul(.6))).toVar(); alb.assign(mix(alb, vec3(.10, .066, .045), tar.mul(.75))); rough.assign(mix(rough, .82, tar)); metal.assign(mix(metal, metal.mul(.35), tar)); } // 氧化
-    if (o.mn === 'basalt' || o.mn === 'rock') { const streak = nz3(vec2(G.x.add(G.z).mul(1.9), G.y.mul(.16))).y.mul(.5).add(.5); alb.mulAssign(mix(1, .62, smoothstep(.55, .9, streak).mul(w.y.oneMinus()))); const du = smoothstep(.55, .92, ng.y).mul(smoothstep(.30, .62, big.b.add(.12))).toVar(); alb.assign(mix(alb, vec3(.34, .25, .185).mul(s.r.mul(.6).add(.7)), du.mul(.62))); rough.assign(mix(rough, .93, du)); } // 雨痕與落沙
+    if (!o.W && (o.mn === 'basalt' || o.mn === 'rock')) { const streak = nz3(vec2(G.x.add(G.z).mul(1.9), G.y.mul(.16))).y.mul(.5).add(.5); alb.mulAssign(mix(1, .62, smoothstep(.55, .9, streak).mul(w.y.oneMinus()))); const du = smoothstep(.55, .92, ng.y).mul(smoothstep(.30, .62, big.b.add(.12))).toVar(); alb.assign(mix(alb, vec3(.34, .25, .185).mul(s.r.mul(.6).add(.7)), du.mul(.62))); rough.assign(mix(rough, .93, du)); } // 雨痕與落沙
+    if (o.W && (o.mn === 'paint' || o.mn === 'red')) { const ch = smoothstep(.72, .84, s.b.mul(.55).add(big.b.mul(.62))).toVar(), gr = smoothstep(.35, .8, big.g); alb.mulAssign(gr.mul(.35).add(.72)); alb.assign(mix(alb, vec3(.16, .145, .135), ch.mul(.85))); rough.assign(mix(rough, .42, ch)); metal.assign(ch.mul(.75)); } // 烤漆磨到見底材
+    if (o.mn === 'conc') { // 清水混凝土：模板分割、木紋、繫桿孔、施工縫、雨痕
+      alb.assign(vec3(...c0).mul(s.r.mul(.30).add(.82)).mul(nz3(vec2(G.x.add(G.z).div(17), G.y.div(13))).z.mul(.22).add(1))); rough.assign(float(r0).add(s.g.sub(.62).mul(.18)));
+      const side = w.y.oneMinus().toVar(), hx = select(abs(ng.x).greaterThan(abs(ng.z)), G.z, G.x).toVar(), pv = vec2(hx.div(1.9), G.y.div(.95)).toVar(), c = floor(pv).toVar(), f = fract(pv).toVar(), fw = fwidth(pv).toVar(), h = hash(c.x.add(c.y.mul(57)).add(4096).abs().toUint()).toVar(), fd = smoothstep(.45, .06, max(fw.x, fw.y)).mul(side).toVar();
+      const ed = min(min(f.x, f.x.oneMinus()).mul(1.9), min(f.y, f.y.oneMinus()).mul(.95)), ln = smoothstep(.022, .004, ed).toVar(), tq = abs(f.sub(.5)).sub(vec2(.32, .26)).mul(vec2(1.9, .95)), hole = smoothstep(.042, .026, length(tq)).toVar(), bd = fract(G.y.mul(7.4)), bh = hash(floor(G.y.mul(7.4)).add(c.x.mul(31)).add(9000).abs().toUint());
+      alb.mulAssign(mix(1, h.mul(.34).add(.80), fd)); alb.mulAssign(mix(float(1), bh.mul(.20).add(.90).sub(smoothstep(.10, .0, bd).mul(.16)), near.mul(fd))); alb.mulAssign(mix(1, .42, ln.mul(fd))); alb.mulAssign(mix(1, .22, hole.mul(fd)));
+      const st1 = nz3(vec2(G.x.add(G.z).mul(.95), G.y.mul(.055))).y.mul(.5).add(.5), st2 = nz3(vec2(G.x.sub(G.z).mul(2.7), G.y.mul(.11)).add(.4)).x.mul(.5).add(.5); alb.mulAssign(mix(float(1), vec3(.40, .37, .35), smoothstep(.52, .92, st1).mul(side).mul(.85))); alb.assign(mix(alb, vec3(.46, .44, .41), smoothstep(.70, .95, st2).mul(side).mul(.30))); alb.assign(mix(alb, vec3(.21, .115, .06), smoothstep(.80, 1.0, st2.mul(st1).mul(1.5)).mul(side).mul(.5)));
+      const du = smoothstep(.55, .92, ng.y).mul(smoothstep(.0, .5, s.b.add(.2))); alb.assign(mix(alb, vec3(.34, .25, .185).mul(s.r.mul(.6).add(.7)), du.mul(.55))); rough.assign(clamp(rough.sub(smoothstep(.52, .92, st1).mul(side).mul(.22)), .35, 1));
+    }
     if (o.mn === 'wood') alb.mulAssign(nz3(vec2(G.x.add(G.z).mul(1.5), G.y.mul(18))).x.mul(.25).add(.92)); if (o.mn === 'canvas') alb.mulAssign(sin(G.x.mul(420)).mul(sin(G.y.mul(420))).mul(.05).add(.95));
-    const lm = uv(), dec = (t, kk) => { const x = texture(t, lm).rgb; return x.mul(x).mul(kk); }, E = (o.D ? dec(o.D, k.D) : vec3(.05, .042, .095)).mul(dusk).toVar(); if (o.Y) E.addAssign(dec(o.Y, k.Y).mul(U.day)); else E.addAssign(vec3(.42, .43, .47).mul(U.day)); const A = o.A ? pow(texture(o.A, lm).r, 2).mul(k.A).mul(o.gA ?? 1).mul(U.lines).mul(mix(1, .25, U.day)) : float(0);
-    E.mulAssign(s.b.mul(.5).add(.72)); const occ = sat(dot(E, LUM).mul(mix(float(26), 2.6, U.day))).mul(.9).add(.05), lamp = o.warm ? WARM : lineCol(P.x);
+    const lm = uv(), dec = (t, kk) => { const x = texture(t, lm).rgb; return x.mul(x).mul(kk); }, E = (o.D ? dec(o.D, k.D).mul(o.eg ?? 1) : vec3(.05, .042, .095)).mul(dusk).toVar(); if (o.Y) E.addAssign(dec(o.Y, k.Y).mul(U.day)); else E.addAssign(vec3(.42, .43, .47).mul(U.day)); const A = o.A ? pow(texture(o.A, lm).r, 2).mul(k.A).mul(o.gA ?? 1).mul(U.lines).mul(mix(1, .25, U.day)) : float(0);
+    E.mulAssign(s.b.mul(.5).add(.72)); const occ = sat(dot(E, LUM).mul(mix(float(26), 2.6, U.day))).mul(.9).add(.05), lamp = o.W ? o.W.lamp : o.warm ? WARM : lineCol(P.x);
+    if (o.rose) E.addAssign(roseWash(P, N).mul(o.rose).mul(dusk));
     if (o.wash) E.addAssign(logoWash(P.xz, float(4.6)).mul(max(N.y, 0).mul(.8).add(.10)).mul(.42).mul(U.logo).mul(dusk));
     const back = max(dot(N, vec3(0, .12, -.99)), 0); E.addAssign(vec3(.34, .10, .045).mul(back).mul(dusk).mul(o.rim ?? 0).mul(occ)); // 朝地平線那面吃到餘暉
-    const r = shade({ alb, rough, metal, N, V, E, A, lamp, occ }); if (o.mn === 'canvas') r.addAssign(vec3(1, .52, .20).mul(alb).mul(exp(length(G.sub(vec3(.35, .75, -.5))).pow(2).mul(-.75))).mul(1.1).mul(U.lines).mul(dusk)); return r; // 帳篷透光
-  })()), { side: THREE.DoubleSide }); if (bob) m.positionNode = bob; return m;
+    if (o.W) E.addAssign(o.W.sun(N, P).mul(occ.mul(.6).add(.4)));
+    const r = shade({ alb, rough, metal, N, V, E, A, lamp, occ, W: o.W }); if (o.mn === 'canvas') r.addAssign(vec3(1, .52, .20).mul(alb).mul(exp(length(G.sub(vec3(.35, .75, -.5))).pow(2).mul(-.75))).mul(1.1).mul(U.lines).mul(dusk)); return r; // 帳篷透光
+  })(), 1, o.W), { side: THREE.DoubleSide }); if (o.portal) { const C = cameraPosition, d = positionWorld.sub(C), t = float(-13).sub(C.z).div(d.z), h = C.add(d.mul(t)); m.maskNode = C.z.lessThan(-12.5).or(abs(h.x).lessThan(8.6).and(h.y.lessThan(10.5))); } if (bob) m.positionNode = bob; return m;
 }
 export const bobPos = () => { const ph = attribute('iPh', 'float'); return positionLocal.add(vec3(sin(U.t.mul(.31).add(ph.mul(2.3))).mul(.035), sin(U.t.mul(.52).add(ph)).mul(.085), 0).mul(U.calm)); };
 export const bobAt = (ph, t, calm, v) => v.set(Math.sin(t * .31 + ph * 2.3) * .035 * calm, Math.sin(t * .52 + ph) * .085 * calm, 0);
 export function lineMat(o = {}) {
-  const m = basic(fog(Fn(() => { const P = positionWorld, k = sin(P.y.mul(.35).sub(U.t.mul(.9)).add(P.z.mul(.42))).mul(.5).add(.5), c = o.warm ? vec3(1, .66, .36) : lineCol(P.x); return mix(c, vec3(1), o.warm ? .10 : .04).mul(o.warm ? float(1) : pow(k, 4).mul(.55).add(.78)).mul(o.gain ?? 2.2).mul(U.lines); })(), .6), { side: THREE.DoubleSide }); if (o.bob) m.positionNode = bobPos(); return m;
+  const m = basic(fog(Fn(() => { const P = positionWorld, k = sin(P.y.mul(.35).sub(U.t.mul(.9)).add(P.z.mul(.42))).mul(.5).add(.5), c = o.W ? o.W.lamp : o.warm ? vec3(1, .66, .36) : lineCol(P.x); return mix(c, vec3(1), o.warm ? .10 : .04).mul(o.warm ? float(1) : pow(k, 4).mul(.55).add(.78)).mul(o.gain ?? 2.2).mul(U.lines); })(), .6, o.W), { side: THREE.DoubleSide }); if (o.bob) m.positionNode = bobPos(); return m;
 }
 
 /* ---------- 頭頂的彩繪玻璃：官方 Logomark 原檔 ---------- */
 export function logoMat(layer) { // layer 0 為正面，其餘為玻璃厚度
   const m = basic(Fn(() => {
     const q = uv().toVar(), a = texture(T.logo, q).toVar(), ln = texture(T.logoLine, q).a.toVar(), s = texture(T.surf, q.mul(5)).toVar(), s2 = texture(T.surf, q.mul(17)).toVar();
-    const lum = dot(a.rgb, vec3(.333)), white = smoothstep(.86, 1.0, min(a.r, min(a.g, a.b))).toVar(), glassy = s.b.mul(.62).add(s2.b.mul(.34)).add(.50).toVar(), r = length(q.sub(.5)).mul(2);
+    const lum = dot(a.rgb, vec3(.333)), white = smoothstep(.86, 1.0, min(a.r, min(a.g, a.b))).toVar(), glassy = s.b.mul(.62).add(s2.b.mul(.34)).add(.50).toVar(), r = length(q.sub(.5)).mul(2 / .40);
     const flow = nz3(q.mul(5.5).add(U.t.mul(.05))).x.mul(.16).add(1);
-    const c = a.rgb.mul(glassy).mul(flow).mul(mix(float(1.22), float(.62), white)).toVar(); c.mulAssign(float(1).sub(ln.mul(.88))); if (layer) c.mulAssign(.34);
+    const inL = smoothstep(1.16, 1.12, r).toVar(); const c = a.rgb.mul(mix(vec3(.80), vec3(1), inL)).mul(glassy).mul(flow).mul(mix(float(1.22), float(.62), white)).toVar(); c.mulAssign(float(1).sub(ln.mul(.88))); if (layer) c.mulAssign(.34);
     // 中央白色是透光的白玻璃：看得見後方極光，表面有吹製玻璃的波紋
     const V = normalize(positionWorld.sub(cameraPosition)), rip = nz3(q.mul(9).add(U.t.mul(.03))).toVar(), through = env(vec3(V.x.add(rip.x.mul(.02)), V.y.add(rip.y.mul(.02)), V.z), float(.18)).mul(.75).add(aur(V).mul(1.6)), ring = pow(sat(sin(r.mul(38).add(rip.x.mul(.5))).mul(.5).add(.5)), 6).mul(.10);
     const moon = exp(r.mul(r).mul(-7)).mul(.035).add(exp(r.mul(r).mul(-70)).mul(.75)).toVar(), lens = through.add(vec3(.62, .74, 1).mul(moon)).add(vec3(.05, .055, .08).mul(ring)); // 中央是透明的吹製玻璃，月光從後面透過來
@@ -207,10 +219,10 @@ export function lightQuad(col, dep, ao, steps) { // 合成遮蔽並走一遍體�
   return quad(Fn(() => {
     const u = uv().toVar(), c = ok3(col.sample(u).rgb).toVar(), z = dep.sample(u).r.toVar(); if (ao) { const l = dot(c, LUM); c.mulAssign(mix(float(1), ao.sample(u).r, PU.ao.mul(smoothstep(1.4, .35, l)))); }
     If(PU.vol.greaterThan(.002), () => {
-      const Pv = getViewPosition(u, min(z, .99999), PU.pInv), W = PU.cam.mul(vec4(Pv, 1)).xyz.toVar(), O = PU.cam.element(3).xyz.toVar(), D = W.sub(O).toVar(), L = length(D).toVar(), rd = D.div(L).toVar(), s0 = float(-84).sub(O.z).div(rd.z), s1 = float(-16).sub(O.z).div(rd.z); const far = min(L, 86).toVar(), a = clamp(min(s0, s1), 0, far).toVar(), b = clamp(max(s0, s1), 0, far).toVar(), acc = vec3(0).toVar(), j = ign(screenCoordinate.xy, PU.fr), dt = b.sub(a).div(steps).toVar();
+      const Pv = getViewPosition(u, min(z, .99999), PU.pInv), W = PU.cam.mul(vec4(Pv, 1)).xyz.toVar(), O = PU.cam.element(3).xyz.toVar(), D = W.sub(O).toVar(), L = length(D).toVar(), rd = D.div(L).toVar(), s0 = float(-132).sub(O.z).div(rd.z), s1 = float(-15).sub(O.z).div(rd.z); const far = min(L, 118).toVar(), a = clamp(min(s0, s1), 0, far).toVar(), b = clamp(max(s0, s1), 0, far).toVar(), acc = vec3(0).toVar(), j = ign(screenCoordinate.xy, PU.fr), dt = b.sub(a).div(steps).toVar();
       Loop({ start: int(0), end: int(steps), type: 'int' }, ({ i }) => { const p = O.add(rd.mul(a.add(dt.mul(float(i).add(j))))).toVar(); // 沿光束方向 (0,-.737,.676) 投回玻璃平面
-        const rel = p.sub(vec3(...LOGO.c)).toVar(), nn = vec3(0, -.7071, .7071), Ld = vec3(0, -.80, .60), tt = dot(rel, nn).div(dot(Ld, nn)).toVar(), h = rel.sub(Ld.mul(tt)).toVar(), q = vec2(h.x.div(LOGO.R * 2.08).add(.5), float(.5).sub(dot(h, vec3(0, .7071, .7071)).div(LOGO.R * 2.08))).toVar(); // 玻璃局部座標
-        const inn = step(0, tt).mul(smoothstep(.5, .47, max(abs(q.x.sub(.5)), abs(q.y.sub(.5))))), s = texture(T.logo, q).level(sat(tt.div(34)).mul(2.6).add(1.6)).toVar(), mn = min(s.r, min(s.g, s.b)), du = nz3(vec2(p.x.mul(.22).add(p.y.mul(.13)).add(U.t.mul(.05)), p.z.mul(.22).sub(p.y.mul(.09))), 0).x.mul(.55).add(.75); acc.addAssign(s.rgb.sub(mn.mul(.72)).mul(s.a).mul(inn).mul(du).mul(exp(tt.mul(-.030))).mul(exp(max(p.y, 0).mul(-.02)))); });
+        const rel = p.sub(vec3(...LOGO.c)).toVar(), nn = vec3(0, -1, 0), Ld = normalize(vec3(float(BEAM[0]).add(sin(U.t.mul(.07)).mul(.07)), BEAM[1], float(BEAM[2]).add(cos(U.t.mul(.053)).mul(.06)))), tt = dot(rel, nn).div(dot(Ld, nn)).toVar(), h = rel.sub(Ld.mul(tt)).toVar(), q = vec2(h.x.div(LOGO.R * 2.08).add(.5), float(.5).sub(h.z.div(LOGO.R * 2.08))).toVar(); // 玻璃局部座標
+        const inn = step(0, tt).mul(smoothstep(.5, .47, max(abs(q.x.sub(.5)), abs(q.y.sub(.5))))), s = texture(T.logo, q).level(sat(tt.div(72)).mul(2.8).add(1.6)).toVar(), mn = min(s.r, min(s.g, s.b)), du = nz3(vec2(p.x.mul(.22).add(p.y.mul(.13)).add(U.t.mul(.05)), p.z.mul(.22).sub(p.y.mul(.09))), 0).x.mul(.55).add(.75); acc.addAssign(mix(vec3(dot(s.rgb, vec3(.333))), s.rgb.sub(mn.mul(.72)), .55).mul(s.a).mul(inn).mul(du).mul(exp(tt.mul(-.012))).mul(1)); });
       c.addAssign(acc.mul(dt).mul(PU.vol));
     }); return vec4(c, 1);
   }));

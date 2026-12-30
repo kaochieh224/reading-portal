@@ -119,3 +119,16 @@ export function drawInsert(poster) {
   // DVD 內頁：海報滿版
   const W = 700, H = 1000, c = canvas(W, H), g = c.getContext('2d'), k = Math.max(W / poster.width, H / poster.height); g.drawImage(poster, (W - poster.width * k) / 2, (H - poster.height * k) / 2, poster.width * k, poster.height * k); return c;
 }
+/* 塔頂的彩繪玻璃：中央是官方 Logomark 原檔（只等比縮小），外圈一道鉛框隔開，其餘用七彩玻璃拼滿 */
+export const LOGO_K = .40;
+export function windowGlass(logo, line, S) {
+  const c = canvas(S, S), l = canvas(S, S), g = c.getContext('2d'), h = l.getContext('2d'), R = S / 2, r = rng(77), TAU = Math.PI * 2; g.fillStyle = '#0a090c'; g.beginPath(); g.arc(R, R, R * .998, 0, TAU); g.fill();
+  const RG = [[.485, .575, 28], [.575, .70, 28], [.70, .83, 56], [.83, .985, 56]]; h.strokeStyle = '#fff'; h.lineJoin = 'round'; const P = (a, q) => [R + Math.cos(a) * q * R, R + Math.sin(a) * q * R];
+  const poly = (pts, hue, lt, wd) => { const m = pts.reduce((s, p) => [s[0] + p[0] / pts.length, s[1] + p[1] / pts.length], [0, 0]), q = g.createRadialGradient(m[0], m[1], 0, m[0], m[1], R * .10); q.addColorStop(0, `hsl(${hue} 88% ${lt + 9}%)`); q.addColorStop(1, `hsl(${hue + 7} 92% ${lt - 7}%)`); [g, h].forEach(x => { x.beginPath(); pts.forEach((p, i) => i ? x.lineTo(...p) : x.moveTo(...p)); x.closePath(); }); g.fillStyle = q; g.fill(); h.lineWidth = wd * R; h.stroke(); };
+  RG.forEach(([a, b, n], k) => { for (let i = 0; i < n; i++) { const t0 = i / n * TAU, t1 = (i + 1) / n * TAU, tm = (t0 + t1) / 2, w = (t1 - t0) / 2, hue = (tm / TAU * 360 + 360) % 360, H = () => hue + (r() - .5) * 26, L = () => 45 + (r() - .5) * 20, d = b - a, am = a + d * (k % 2 ? .42 : .55);
+    if (k === 1 || k === 3) { poly([P(t0, a), P(tm, a), P(t1, a), P(t1, am), P(tm, b), P(t0, am)], H(), L(), .006); poly([P(t0, am), P(tm, b), P(t0, b)], H() + 40, L() + 6, .005); poly([P(t1, am), P(tm, b), P(t1, b)], H() - 40, L() - 4, .005); } // 尖拱花窗
+    else { const s = tm + (r() - .5) * w * .8; poly([P(t0, a), P(s, a), P(s + w * .3, b), P(t0, b)], H(), L(), .005); poly([P(s, a), P(t1, a), P(t1, b), P(s + w * .3, b)], H() + 18, L() + 5, .005); } } });
+  h.lineWidth = R * .012; RG.forEach(([a]) => { h.beginPath(); h.arc(R, R, a * R, 0, TAU); h.stroke(); }); h.lineWidth = R * .010; for (let i = 0; i < 28; i++) { h.beginPath(); h.moveTo(...P(i / 28 * TAU, .485)); h.lineTo(...P(i / 28 * TAU, .985)); h.stroke(); }
+  [g, h].forEach(x => { x.globalCompositeOperation = 'destination-out'; x.beginPath(); x.arc(R, R, R * .455, 0, TAU); x.fill(); x.globalCompositeOperation = 'source-over'; }); g.fillStyle = '#0a090c'; g.beginPath(); g.arc(R, R, R * .47, 0, TAU); g.fill(); h.lineWidth = R * .034; h.beginPath(); h.arc(R, R, R * .468, 0, TAU); h.stroke(); // 鉛框
+  const w = S * LOGO_K; g.drawImage(logo, R - w / 2, R - w / 2, w, w); h.drawImage(line, R - w / 2, R - w / 2, w, w); return [c, l];
+}

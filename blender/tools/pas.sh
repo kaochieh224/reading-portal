@@ -1,0 +1,2 @@
+P=$1; shift; S='[{"n":"_a","js":"__p.st.open=1;__p.st.u=__p.st.uT=.06;__p.frame(.03);__p.enter()"}'; for t in $@; do S+=",{\"n\":\"$P$t\",\"js\":\"__p.pas.t=$t-.03;for(let i=0;i<3;i++){__p.pas.t=$t-.03;__p.frame(.03)}\"}"; done; S+=']'
+cd /tmp/w3; SITE=/tmp/site3 GL=1 QS="&still&q=${Q:-0}" W=${W:-800} H=${H:-450} LT=90000 STEPS="$S" timeout 190 node shot.mjs /tmp/s4 | grep -v "^shot\|ERR_FAILED\|404 (Not" | cut -c1-900

@@ -22,9 +22,9 @@ export function initUI({ RM }) {
     return { read: get(D.books, 6, same), watch: get(D.films, 4, same).concat(get(D.docs, 2, same)).sort((a, b) => b.v - a.v).slice(0, 6) };
   }
   const act = (l, v, sub, href, copy) => `<a class="act" href="${esc(href)}" target="_blank" rel="noopener"${copy ? ` data-copy="${esc(copy)}"` : ''}><b>${l}</b><span>${esc(v)}${sub ? `<small>${esc(sub)}</small>` : ''}</span><i aria-hidden="true">↗</i></a>`;
-  function show(o) {
+  function show(o, sym) {
     sel = o; const rel = related(o), [zh, en] = o.k === 'f' ? A.splitFilm(o.t) : [o.t, ''], c = o.k === 'f' ? genreName(o.c) : o.c;
-    let h = `<div class="meta">${KN[o.k]}${o.k === 'd' || c === '未分類' ? '' : '　' + esc(c)}</div><h2>${esc(zh || en)}${zh && en ? `<span lang="en">${esc(en)}</span>` : ''}${o.a ? `<span>${esc(o.a)}</span>` : ''}</h2><div class="acts">`;
+    let h = `<div class="meta">${KN[o.k]}${o.k === 'd' || c === '未分類' ? '' : '　' + esc(c)}</div><h2>${esc(zh || en)}${zh && en ? `<span lang="en">${esc(en)}</span>` : ''}${o.a ? `<span>${esc(o.a)}</span>` : ''}</h2>${sym ? `<p class="sym"><b>${esc(sym.o)}</b>${esc(sym.y)}</p>` : ''}<div class="acts">`;
     if (o.k === 'b') { h += act('借閱', '實踐大學圖書館', '書名已複製，開啟後貼上查詢', LIB, A.mainTitle(o.t)); if (o.buy) h += act('購買', site(o.buy), /search/.test(o.buy) ? '以書名搜尋' : '商品頁', o.buy); if (o.src) h += act('出處', site(o.src) + ' 貼文', '推薦這本書的原文', o.src); }
     else if (o.url) h += act('觀看', site(o.url), o.k === 'f' ? '片頁，可查上架平台' : '播放頁', o.url);
     h += '</div>'; if (rel.read.length) h += `<h3>相關閱讀</h3><div class="rel">${rel.read.map(q => card(q.x, q.why)).join('')}</div>`; if (rel.watch.length) h += `<h3>相關觀看</h3><div class="rel">${rel.watch.map(q => card(q.x, q.why)).join('')}</div>`;
@@ -58,14 +58,24 @@ export function initUI({ RM }) {
   $('px').onclick = () => H.release ? H.release() : hide(); $('ch').onclick = e => { const b = e.target.closest('button'); if (b) H.go?.(b.dataset.c); };
   addEventListener('keydown', e => { if (e.key !== 'Escape') return; if (!$('list').hidden) closeList(); else if (sel) H.release ? H.release() : hide(); });
 
-  let hudK = '', tipO = null;
+  /* 世界選單 */
+  let W0 = [], here = 0; const READY = new Set([0, 8]);
+  const drawW = () => { $('wl').innerHTML = [['入口', '沙漠中的教堂，全部作品都在這裡'], ...W0].map(([n, d], i) => `<button data-w="${i}" ${READY.has(i) ? '' : 'disabled'} class="${i === here ? 'on' : ''}"><i>${i || ''}</i><b>${esc(n)}</b><span>${esc(d)}</span><small>${i === here ? '目前在這裡' : READY.has(i) ? `${i ? D.ITEMS.filter(o => o.w === i).length + ' 件' : ''}` : '建造中'}</small></button>`).join(''); };
+  const openW = v => { if (v) { drawW(); $('worlds').hidden = false; $('wl').querySelector('button:not([disabled]):not(.on)')?.focus(); } else $('worlds').hidden = true; };
+  $('wbtn').onclick = () => openW($('worlds').hidden); $('wx').onclick = () => openW(false); $('wl').onclick = e => { const b = e.target.closest('button'); if (!b || b.disabled) return; openW(false); if (+b.dataset.w !== here) H.travel?.(+b.dataset.w); }; $('skip').onclick = () => H.skip?.();
+  addEventListener('keydown', e => { if (e.key !== 'Escape') return; if (!$('worlds').hidden) openW(false); else if (document.body.classList.contains('warp')) H.skip?.(); });
+
+  let hudK = '', tipO = null, wK = '';
   return window.__ui = {
     canvas: $('gl'), show, hide, lock, locked: () => lockN || !$('list').hidden, on: h => H = h,
     progress(p, t) { $('lb').firstChild.style.width = p * 100 + '%'; if (t) $('lt').textContent = t; }, ready() { document.body.classList.remove('loading'); },
-    setData(d) { D = d; D.by = new Map(d.ITEMS.map(o => [o.id, o])); $('count').textContent = `${d.books.length} 本書　${d.films.length} 部電影　${d.docs.length} 部紀錄片`; },
+    world(i) { here = i; hudK = wK = ''; document.body.classList.toggle('w8', !!i); document.body.classList.toggle('intro', !i); $('sec').classList.remove('on'); $('sec').innerHTML = ''; $('wn').innerHTML = i ? `<b>${esc(W0[i - 1][0])}</b><span>${esc(W0[i - 1][1])}</span>` : ''; $('ch').querySelectorAll('button').forEach(b => b.classList.toggle('on', !i && b.dataset.c === 'intro')); },
+    hudW(lv, s) { const k = (lv || '') + !!s; if (k === wK) return; wK = k; document.body.classList.toggle('arr', !lv && !s); if (lv) $('sec').innerHTML = `<span>${esc(W0[here - 1][0])}</span><span>${lv}</span>`; $('sec').classList.toggle('on', !!lv); },
+    warp(v) { document.body.classList.toggle('warp', v); }, busy(t) { $('busy').textContent = t || ''; $('busy').classList.toggle('on', !!t); }, fade(v) { document.body.classList.toggle('fade', v); }, toast,
+    setData(d) { D = d; W0 = d.WORLDS || []; D.by = new Map(d.ITEMS.map(o => [o.id, o])); $('count').textContent = `${d.books.length} 本書　${d.films.length} 部電影　${d.docs.length} 部紀錄片`; },
     noWebGL() { document.body.classList.remove('loading'); document.body.classList.add('flat'); openList(); $('lx').hidden = true; toast('這個瀏覽器無法顯示 3D，已改用清單'); },
     tip(o, x, y) { const t = $('tip'); if (o !== tipO) { tipO = o; if (o) t.innerHTML = esc(o.t) + `<small>${KN[o.k]}${o.a ? '　' + esc(o.a) : ''}</small>`; t.classList.toggle('on', !!o); } if (o) { const w = t.offsetWidth, h = t.offsetHeight; t.style.transform = `translate(${Math.min(innerWidth - w - 8, x + 16)}px,${Math.min(innerHeight - h - 8, y + 18)}px)`; } },
-    hud(u, sec, s, CH) { const c = u < .11 ? 'intro' : u < .47 ? 'books' : u < .83 ? 'films' : 'docs', k = c + (sec || '') + !!s; if (k === hudK) return; hudK = k; document.body.classList.toggle('intro', c === 'intro'); $('ch').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.c === c)); if (sec) $('sec').innerHTML = sec.map(x => `<span>${esc(x)}</span>`).join(''); $('sec').classList.toggle('on', !!sec); },
+    hud(u, sec, s, CH) { const c = u < .11 ? 'intro' : u < CH.films - .008 ? 'books' : u < CH.docs - .01 ? 'films' : 'docs', k = c + (sec || '') + !!s; if (k === hudK) return; hudK = k; document.body.classList.toggle('intro', c === 'intro'); $('ch').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.c === c)); if (sec) $('sec').innerHTML = sec.map(x => `<span>${esc(x)}</span>`).join(''); $('sec').classList.toggle('on', !!sec); },
     panelOffset: () => innerWidth > 760 ? [Math.min(404, innerWidth * .5) / 2, 0] : [0, innerHeight * .26]
   };
 }

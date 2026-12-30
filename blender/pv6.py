@@ -1,0 +1,10 @@
+import sys,os,math,time; sys.path.insert(0,os.path.dirname(__file__)); import bpy,random; from mathutils import Vector
+import geo,models6 as m
+geo.reset(); geo.PARTS.clear(); T0=__import__('time').time(); m.ASSETS[sys.argv[2]](); print('## build',time.time()-T0); print('## parts',len(geo.PARTS),'tris',sum(len(p.data.loop_triangles) or sum(len(f.vertices)-2 for f in p.data.polygons) for p in geo.PARTS)); geo.box('g',-300,300,-300,300,-1,-.02,'sand',0)
+l=bpy.data.materials['lamp'].node_tree.nodes['Principled BSDF'].inputs; l['Emission Color'].default_value=(1,.62,.4,1); l['Emission Strength'].default_value=6
+sc=bpy.context.scene #OCU
+if sys.argv[2]=='hall': a=bpy.data.lights.new('a','AREA'); a.shape='DISK'; a.size=44; a.energy=60000; a.color=(.8,.85,1); ao=bpy.data.objects.new('a',a); ao.location=(0,74,69.5); bpy.context.collection.objects.link(ao)
+sc.render.engine='CYCLES'; sc.cycles.samples=14; sc.cycles.use_denoising=False; w=bpy.data.worlds.new('w'); sc.world=w; w.use_nodes=True; w.node_tree.nodes['Background'].inputs[0].default_value=(.35,.38,.55,1); w.node_tree.nodes['Background'].inputs[1].default_value=.55
+s=bpy.data.lights.new('s','SUN'); s.energy=3; s.angle=.03; s.color=(1,.8,.6); o=bpy.data.objects.new('s',s); o.rotation_euler=Vector((.62,.50,-.45)).to_track_quat('-Z','Y').to_euler(); bpy.context.collection.objects.link(o)
+c=bpy.data.cameras.new('c'); co=bpy.data.objects.new('c',c); bpy.context.collection.objects.link(co); sc.camera=co; sc.render.resolution_x,sc.render.resolution_y=960,540
+i=int(sys.argv[1]); p,q,f=dict(gate=[((0,-118,1.2),(0,0,24),46),((1,-30,1.0),(0,3,14),64),((-46,-62,3),(4,0,20),52)],hall=[((0,16,3),(0,74,30),78),((-26,74,24),(10,66,16),72),((0,82,60),(0,66,0),84)],ledge=[((0,-9,2.6),(0,2,1.6),60),((-9,-7,-2),(0,2,1),55),((8,-6,6),(0,2,1),50)])[sys.argv[2]][i]; co.location=p; co.rotation_euler=(Vector(q)-Vector(p)).to_track_quat('-Z','Y').to_euler(); c.angle=2*math.atan(math.tan(math.radians(f)/2)*16/9); sc.render.filepath=f'/tmp/s4/pv{sys.argv[2]}{i}.png'; bpy.ops.render.render(write_still=True)

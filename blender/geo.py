@@ -11,6 +11,10 @@ def mat(n):
         b=m.node_tree.nodes['Principled BSDF']; b.inputs['Base Color'].default_value=(*MATS[n],1)
         b.inputs['Roughness'].default_value=.55; b.inputs['Metallic'].default_value=.0
     return m
+LAZY=False
+def relink():
+    for o in PARTS:
+        if not o.users_collection: bpy.context.collection.objects.link(o)
 def finish(name,me,material,bevel=0,seg=2,smooth=True,ang=32):
     ob=bpy.data.objects.new(name,me); bpy.context.collection.objects.link(ob)
     idx=[p.material_index for p in me.polygons]; me.materials.clear(); me.materials.append(mat(material)); [setattr(p,'material_index',i) for p,i in zip(me.polygons,idx)]
@@ -19,7 +23,9 @@ def finish(name,me,material,bevel=0,seg=2,smooth=True,ang=32):
         dg=bpy.context.evaluated_depsgraph_get(); me2=bpy.data.meshes.new_from_object(ob.evaluated_get(dg)); ob.modifiers.clear(); ob.data=me2; me=me2
     if smooth:
         me.shade_smooth(); me.set_sharp_from_angle(angle=math.radians(ang))
-    PARTS.append(ob); return ob
+    PARTS.append(ob)
+    if LAZY: bpy.context.collection.objects.unlink(ob)
+    return ob
 def bm_mesh(bm,recalc=True):
     bmesh.ops.remove_doubles(bm,verts=bm.verts,dist=1e-6)
     if recalc: bmesh.ops.recalc_face_normals(bm,faces=bm.faces)
