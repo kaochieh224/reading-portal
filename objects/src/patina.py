@@ -652,6 +652,25 @@ def stripart():
     pbr("stripart",colour,fibre-.18*ink,.86+.05*N(512)-.14*ink,intensity=.63)
 
 
+def salame():
+    """Dry, cured salami. Flecks of fat, pepper seeds and blistered meat."""
+    x,y,N=layers()
+    fine=N(512)
+    grain=.38*N(137)+.22*fine+.21*N(47)
+    coarse=N(32)+.57*N(71)+.41*N(108)
+    rendered=ramp(.69,1.33,N(9)+.39*grain)
+    fatty=ramp(.98,1.45,coarse+.22*grain)
+    skin=ramp(.96,1.78,N(15)+.44*N(37)+.33*fine)
+    pepper=ramp(1.94,2.7,N(58)+.34*N(127)+.11*fine)
+    colour=light((151,49,27),.89+.21*N(19)+.16*grain)
+    colour=mix(colour,(221,155,100),fatty*.81)
+    colour=mix(colour,(67,26,17),skin*.86)
+    colour=mix(colour,(43,27,15),pepper)
+    colour=mix(colour,(217,104,57),rendered*.31)
+    pbr("salame",colour,.26*coarse+.42*grain-.31*fatty+.61*pepper-.39*rendered,
+        .49+.12*skin+.087*grain-.19*rendered+.06*pepper,intensity=.65)
+
+
 if __name__=="__main__":
     stock()
     skins()
@@ -673,3 +692,4 @@ if __name__=="__main__":
     nacre()
     wallpaper()
     stripart()
+    salame()

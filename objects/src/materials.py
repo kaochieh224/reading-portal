@@ -387,3 +387,8 @@ FINISHES["Paper.InkStrip"]=surface("stripart",0,.57)
 
 FINISHES["Cloth.Jersey"]=surface("mesh",37,.63,"D6C9B8",0,.94)
 
+
+FINISHES["Organic.Salami"]=surface("salame",83,.74)
+
+FINISHES["Glass.Foiled"]=surface("lacquer",107,.23,"AC562C",.59,.56)
+
