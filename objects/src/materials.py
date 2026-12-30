@@ -474,3 +474,106 @@ FINISHES.update({
 })
 EMITTERS.update({"Light.Azure":[.009,.086,.48], "Light.Pixel":[.08,.57,1.],
                  "Light.Celadon":[.14,.77,.43]})
+
+# Clear gel shells and the glass-fronted illuminators in the revised set.
+@dataclass(frozen=True)
+class Sheer(Finish):
+    opacity: float = 1.
+
+    @property
+    def linear(self):
+        return super().linear[:3]+[self.opacity]
+
+
+FINISHES.update({
+    "Glass.Cornea":Finish("FDFDFC",0,.074),
+    "Glass.Obsidian":Finish("242330",.78,.095),
+    "Light.Retina":Finish("EEBEAF",.08,.24,"retina"),
+    "Light.Pilot":Finish("FFCA44",.03,.15),
+    "Light.Carmine":Finish("D32219",.16,.28),
+    "Light.Capsule":Finish("1339B6",.09,.23),
+    "Gel.Ruby":Sheer("CA1722",.09,.14,opacity=.48),
+    "Gel.Cobalt":Sheer("1549CB",.11,.17,opacity=.51),
+    "Air.Mist":Sheer("DADFDB",0,.98,"slip",pitch=176000,opacity=.067),
+    "Skin.Umber":Finish("875943",0,.98,"slip","slip-n",.54,36,"velvet-mr"),
+    "Skin.Palm":Finish("C88E71",0,.98,"slip","slip-n",.46,48,"velvet-mr"),
+    "Skin.Nail":Finish("AF7760",0,.48),
+    "Lacquer.Rose":Finish("BB2A2D",0,.86,"slip","timber-n",.71,258,"lacquer-mr"),
+})
+OPTICAL["Glass.Cornea"]={"KHR_materials_ior":{"ior":1.51},
+    "KHR_materials_transmission":{"transmissionFactor":.982},
+    "KHR_materials_volume":{"thicknessFactor":.0026,"attenuationDistance":.22,
+        "attenuationColor":[.96,.99,1.]}}
+BLENDED.update(("Gel.Ruby","Gel.Cobalt","Air.Mist"))
+EMITTERS.update({"Light.Retina":[1.,1.,1.],"Light.Pilot":[1.,.56,.021],
+    "Light.Carmine":[.83,.009,.005],"Light.Capsule":[.005,.052,.91]})
+EMISSIVE_MAPS["Light.Retina"]="retina"
+for key,strength in [("Light.Retina",2.4),("Light.Pilot",4.7)]:
+    OPTICAL[key]={"KHR_materials_emissive_strength":{"emissiveStrength":strength}}
+
+
+FINISHES.update({
+    "Timber.Bath":Finish("E8DCC2",0,.91,"slip","timber-n",.33,431,"twill-mr"),
+    "Timber.Rebate":Finish("C9B897",0,.89,"slip","timber-n",.38,357,"twill-mr"),
+    "Timber.Pine":Finish("CEA370",0,.93,"timber","timber-n",.71,312,"timber-mr"),
+})
+
+FINISHES["Print.Sled"]=Finish("FFFFFF",0,.93,"petal","timber-n",.48,419,"lacquer-mr")
+
+FINISHES.update({
+    "Nap.Caramel":surface("mohair",43,1.14,"B47846",0,.94),
+    "Nap.Muzzle":surface("mohair",33,.94,"F1CF96",0,.96),
+    "Nap.Ear":surface("mohair",41,.76,"916045",0,.93),
+    "Nap.Dense":surface("mohair",37,.9,"E0AA6B",0,1),
+    "Nap.Toe":surface("felt",56,.91,"BA8964",0,.98),
+    "Nap.Russet":surface("mohair",57,.89,"E07638",0,.94),
+    "Nap.White":surface("mohair",46,.72,"FFFDF8",0,.97),
+    "Nap.Ink":surface("mohair",44,.93,"29272A",0,.92),
+})
+
+FINISHES["Leaf.Shoot"]=Finish("94DC58",0,.76,"slip","slip-n",.37,55,"slip-mr")
+
+FINISHES.update({
+    "Water.Lagoon":Sheer("4D9FAC",.53,.24,"slip","slip-n",.34,2648,"slip-mr",.72),
+    "Water.Shingle":Finish("336071",.3,.4,"aggregate","aggregate-n",.18,3112,"slip-mr"),
+    "Water.Crest":Finish("9BC9CE",.51,.2,"slip",pitch=1556),
+    "Water.Pool":Finish("748E99",.7,.16,"slip","slip-n",.25,716,"slip-mr"),
+    "Light.Shade":Finish("FFD691",.02,.18),
+    "Light.Wave":Finish("D6AF73",.39,.15),
+    "Paper.Umbrella":Finish("CD332D",0,.86,"slip","twill-n",.15,577,"twill-mr")
+})
+BLENDED.add("Water.Lagoon")
+EMITTERS.update({"Light.Shade":[1.,.547,.112],"Light.Wave":[.25,.123,.031]})
+OPTICAL["Light.Shade"]={"KHR_materials_emissive_strength":{"emissiveStrength":3.2}}
+
+
+FINISHES.update({
+    "Silk.Camellia":Finish("F7FFFE",.03,.81,"camellia","twill-n",.27,473,"velvet-mr"),
+    "Silk.Piping":Finish("22534C",0,.74,"twill","twill-n",.24,103,"velvet-mr"),
+    "Silk.Knot":Finish("A83138",.04,.62,"twill","twill-n",.3,118,"velvet-mr"),
+})
+
+for name,rgb in zip(("Violet","Iris","Marine","Jade","Lemon","Orange","Red"),
+                    ("733EA5","4A57CD","289BD3","3FAB68","FBC945","EC7635","DA3937")):
+    FINISHES["Satin."+name]=Finish(rgb,.034,.74,"slip","twill-n",.21,232,"velvet-mr")
+
+
+FINISHES.update({
+    "Rock.Shell":Finish("585E63",.084,.95,"aggregate","bark-n",.49,34562,"aggregate-mr"),
+    "Rock.Lip":Finish("686D69",.17,.91,"aggregate","aggregate-n",.85,22750,"slip-mr"),
+    "Sward.Hill":Finish("75AD53",0,.98,"slip","aggregate-n",.84,24380,"aggregate-mr"),
+    "Earth.Bluff":Finish("737267",0,.91,"aggregate","aggregate-n",.95,12100,"aggregate-mr"),
+})
+
+FINISHES.update({
+    "Hide.Pearl":Finish("F2E9D6",0,.91,"slip","pullup-n",.38,148,"pullup-mr"),
+    "Hide.Scuffed":Finish("B3A791",0,.92,"aggregate","pullup-n",.52,83,"twill-mr"),
+    "Wheel.Clay":Finish("A23E2B",.01,.91,"slip","rubber-n",.28,87,"rubber-mr"),
+    "Enamel.Sand":Finish("BD9B67",.43,.87,"aggregate","lacquer-n",.46,2571,"lacquer-mr"),
+    "Metal.Dust":Finish("776756",.54,.95,"aggregate","slip-n",.37,1270,"satinmill-mr"),
+    "Glass.Scout":Finish("405462",.61,.14,"slip","slip-n",.065,1811,"slip-mr"),
+    "Canvas.Wing":Finish("B2AE93",.21,.98,"aggregate","twill-n",.21,1431,"slip-mr"),
+    "Paint.Field":Finish("646345",.25,.94,"aggregate","lacquer-n",.31,2875,"lacquer-mr"),
+    "Paint.Earth":Finish("876343",.28,.95,"aggregate","lacquer-n",.34,2476,"lacquer-mr"),
+    "Paint.Soot":Finish("39342F",.27,.91,"aggregate","slip-n",.19,733,"satinmill-mr"),
+})

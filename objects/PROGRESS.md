@@ -1,6 +1,6 @@
 # 象徵物件製作紀錄
 
-[清單](objects.json) 的 406 件都已通過驗收，包含 386 部電影、19 部紀錄片和保留的玫瑰。其餘書籍暫停製作。下表列出 403 件，另 3 件見[樣品原始紀錄](#樣品原始紀錄)。各批的列序見[批次清單](src/batches/__init__.py)。62 件依片名、分類或主題發想，清單已標示 `confidence: low`。
+[清單](objects.json) 的 406 件都已通過驗收，包含 386 部電影、19 部紀錄片和保留的玫瑰。其餘書籍暫停製作。下表列出 403 件，另 3 件見[樣品原始紀錄](#樣品原始紀錄)。各批的列序見[批次清單](src/batches/__init__.py)。60 件依片名、分類或主題發想，清單已標示 `confidence: low`。
 
 | 批次 | 驗收圖 | 件數 | 實際檢查與修正 |
 | --- | --- | ---: | --- |
@@ -29,6 +29,7 @@
 | 輪次 | 件數 | 重跑批次 | 全庫模型與共用貼圖合計（位元組） |
 | --- | ---: | --- | ---: |
 | 01 | 17 | 03、05、07、08、09、11、12、13、14、15 | 234,423,024 |
+| 02 | 12 | 01、02、04、05、13 | 235,946,915 |
 <!-- rework -->
 
 ## 初次交付時的全庫複查
@@ -46,7 +47,7 @@
 2. 用 `python -B objects/src/studio.py --batch 01 --render` 依[原鏡位](src/batches/framing.json)算圖。只重做部分列時加上 `--ids 2 5`，數字從 1 起算。
 3. 用裝有 Pillow 的 Python 執行 `python -B objects/src/boards.py 01`。已通過的批次會在 `objects/.work/boards/01/preview.jpg` 產生預覽，保留正式驗收圖。
 
-共用貼圖可直接使用。若要重算，請在 `objects/src/` 依序執行 `textures.py`、`finishes.py`、`lettering.py`、`patina.py` 和 `restoration.py`，各用獨立的 Python 程序，套件版本見下方樣品紀錄。
+共用貼圖可直接使用。若要重算，請在 `objects/src/` 依序執行 `textures.py`、`finishes.py`、`lettering.py`、`patina.py`、`restoration.py`、`pile.py` 和 `lenses.py`，各用獨立的 Python 程序，套件版本見下方樣品紀錄。印花和插圖在同一目錄執行 `python -B -m batches.art02`。
 
 ## 樣品原始紀錄
 

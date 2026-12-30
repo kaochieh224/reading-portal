@@ -43,7 +43,7 @@ def artwork(code, items, partial):
             pen.text((16,y+47+i*25),line,INK,font(18,bold=True))
         pen.text((16,y+114)," / ".join(map(str,info["tris"])),QUIET,font(14,True))
         dims=" × ".join(f"{v*1000:.0f}" for v in info["size_m"])
-        pen.text((16,y+141),dims,QUIET,font(14,True))
+        pen.text((16,y+141),dims,QUIET,font(12 if len(dims)>19 else 14,True))
         for i,v in enumerate(ANGLES):
             path=folder/(v+".png")
             require(digest(path)==stamp[v], "Changed shot "+path.name)

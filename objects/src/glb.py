@@ -245,6 +245,11 @@ def pack_model(asset, levels):
     for i, parts in enumerate(levels):
         batches = collect(parts, asset.scale)
         lo, hi = bounds(v for b in batches.values() for v, *_ in b.rows)
+        # For scene-sized objects, round the bounds to the encoded POSITION values
+        # first. A binary32 step can exceed the catalogue tolerance at this scale.
+        if max(map(abs, (*lo, *hi))) >= 16:
+            lo = struct.unpack("<3f", struct.pack("<3f", *lo))
+            hi = struct.unpack("<3f", struct.pack("<3f", *hi))
         sizes.append([round(b-a, 7) for a, b in zip(lo, hi)])
         counts.append(sum(len(b.indices)//3 for b in batches.values()))
         primitives = []

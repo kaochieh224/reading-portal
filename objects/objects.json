@@ -102,62 +102,65 @@
   },
   {
     "id": "dc580713",
-    "object": "太空艙氣閘手輪",
-    "why": "太空人回到艙門前，掌管氣閘的電腦卻拒絕開門。",
+    "object": "HAL 9000 的紅色鏡眼",
+    "why": "戴夫要求開啟艙門，紅色鏡眼一動也不動，喇叭裡傳來 HAL 平靜的拒絕。",
     "confidence": "high",
     "size_m": [
-      0.306,
-      0.07392,
-      0.306
+      0.12272,
+      0.342,
+      0.0747
     ],
     "tris": [
-      11336,
-      1096,
-      220
+      10920,
+      2188,
+      358
     ],
     "materials": [
-      "Steel.Blue",
-      "Metal.BlackOxide",
-      "Steel.Worn",
-      "Paint.Garnet",
-      "Alloy.Tin",
-      "Paint.Primer",
-      "Steel.Rust",
-      "Steel.Cast",
-      "Metal.Satin",
-      "Alloy.Pitted",
+      "Aluminium.Dark",
+      "Nickel.Cold",
       "Enamel.Carbon",
-      "Rubber.Soot",
-      "Alloy.Blackened"
+      "Resin.Graphite",
+      "Alloy.Woven",
+      "Nickel.Smoked",
+      "Enamel.Cinder",
+      "Aluminium.Hairline",
+      "Aluminium.Edge",
+      "Light.Retina",
+      "Light.Pilot",
+      "Glass.Cornea",
+      "Hide.Slate",
+      "Hide.Saddle",
+      "Metal.BlackOxide"
     ],
     "seed": 3696756499,
     "status": "passed"
   },
   {
     "id": "800b0110",
-    "object": "刻著字母的積木塔",
-    "why": "積木上拼出的「媽媽」，是機器小孩大衛最想留在身邊的人。",
-    "confidence": "low",
+    "object": "磨禿的棕絨毛熊",
+    "why": "大衛一路尋找能讓他變成真人的藍仙女，陪他走到最後的是一隻舊玩具熊。",
+    "confidence": "high",
     "size_m": [
-      0.1342304,
-      0.1316,
-      0.0478562
+      0.2501271,
+      0.3652421,
+      0.2411964
     ],
     "tris": [
-      10452,
-      756,
-      144
+      10228,
+      2710,
+      394
     ],
     "materials": [
-      "Timber.Drift",
-      "Paint.Petrol",
-      "Steel.Cast",
-      "Timber.Scrape",
-      "Timber.Walnut",
-      "Paint.Burgundy",
-      "Paint.Forest",
-      "Paint.Primer",
-      "Timber.Red"
+      "Nap.Caramel",
+      "Nap.Dense",
+      "Nap.Ear",
+      "Nap.Toe",
+      "Wax.Thread",
+      "Glass.Obsidian",
+      "Nickel.Smoked",
+      "Paper.Ivory",
+      "Nap.Muzzle",
+      "Hide.Charred"
     ],
     "seed": 2148204816,
     "status": "passed"
@@ -271,71 +274,67 @@
   },
   {
     "id": "ab7fa529",
-    "object": "稜鏡吊墜",
-    "why": "光穿過稜鏡會分成七色，讓人想到男孩穿越時空時劃過天空的彩虹。",
-    "confidence": "low",
+    "object": "七色連帽飛行披風",
+    "why": "來自未來的男孩披著彩虹飛過天空，穿越時空的旅程也讓他遇見了小女孩。",
+    "confidence": "high",
     "size_m": [
-      0.043,
-      0.05429,
-      0.0108381
+      1.2440233,
+      1.6166528,
+      0.8659485
     ],
     "tris": [
-      5368,
-      760,
-      176
+      8172,
+      2748,
+      362
     ],
     "materials": [
-      "Crystal.Flint",
-      "Crystal.Optical",
-      "Alloy.OldNickel",
-      "Alloy.Tin",
-      "Alloy.Bare",
-      "Metal.Satin",
-      "Metal.BlackOxide",
-      "Alloy.Blackened",
-      "Hide.Tobacco",
-      "Alloy.File",
-      "Steel.Blue",
-      "Paper.Aged",
-      "Print.Stencil"
+      "Timber.Walnut",
+      "Nickel.Smoked",
+      "Timber.Ash",
+      "Cloth.Muslin",
+      "Satin.Violet",
+      "Cloth.Flax",
+      "Satin.Iris",
+      "Satin.Marine",
+      "Satin.Jade",
+      "Satin.Lemon",
+      "Satin.Orange",
+      "Satin.Red",
+      "Cloth.Indigo",
+      "Aluminium.Dark",
+      "Glass.Opal"
     ],
     "seed": 2877269289,
     "status": "passed"
   },
   {
     "id": "86701f98",
-    "object": "寫著圓環的白板",
-    "why": "語言學家從外星人畫出的墨圈裡，讀出一套不分先後的文字。",
+    "object": "草地上空的貝殼形飛船",
+    "why": "巨大的黑色飛船停在草地上空，露易絲進入船艙，試著讀懂外星人畫出的墨圈。",
     "confidence": "high",
     "size_m": [
-      0.56,
-      0.392,
-      0.076
+      111.5565071,
+      207.3314514,
+      81.0607796
     ],
     "tris": [
-      8248,
-      712,
-      80
+      11036,
+      2294,
+      302
     ],
     "materials": [
-      "Alloy.Blackened",
-      "Paint.Ivory",
-      "Steel.Cast",
-      "Print.Inkwash",
-      "Timber.Drift",
-      "Alloy.Tin",
-      "Resin.Moulded",
-      "Paint.Garnet",
-      "Metal.Satin",
-      "Metal.BlackOxide",
-      "Paper.Tide",
-      "Steel.Blue",
-      "Enamel.Carbon",
-      "Cloth.Coal",
-      "Timber.Ash",
-      "Paper.Aged",
-      "Print.Stencil",
-      "Timber.Ebony"
+      "Rock.Lip",
+      "Rock.Shell",
+      "Earth.Bluff",
+      "Sward.Hill",
+      "Air.Mist",
+      "Stone.Tuff",
+      "Cloth.Olive",
+      "Cloth.Canvas",
+      "Resin.Graphite",
+      "Aluminium.Dark",
+      "Light.Carmine",
+      "Nickel.Cold"
     ],
     "seed": 2255495064,
     "status": "passed"
@@ -900,31 +899,34 @@
   },
   {
     "id": "c4488538",
-    "object": "公用電話聽筒",
-    "why": "電話鈴一響，接起聽筒的人就有機會離開電腦模擬的世界。",
+    "object": "攤在掌心的紅藍藥丸",
+    "why": "墨菲斯攤開雙手讓尼歐選擇，吞下藍色藥丸就能回到原來的生活，紅色藥丸會讓他看見真相。",
     "confidence": "high",
     "size_m": [
-      0.2991846,
-      0.06971,
-      0.1157165
+      0.308,
+      0.2042978,
+      0.2259582
     ],
     "tris": [
-      11052,
-      1578,
-      188
+      9336,
+      2164,
+      400
     ],
     "materials": [
-      "Resin.Moulded",
-      "Alloy.Blackened",
-      "Metal.BlackOxide",
+      "Cloth.Night",
+      "Hide.Charred",
       "Enamel.Carbon",
-      "Dust.Seam",
-      "Resin.Polish",
-      "Rubber.Fretted",
-      "Steel.Worn",
-      "Print.Stencil",
-      "Alloy.Pitted",
-      "Alloy.OldNickel"
+      "Skin.Palm",
+      "Skin.Umber",
+      "Skin.Nail",
+      "Gel.Ruby",
+      "Light.Carmine",
+      "Glass.Obsidian",
+      "Aluminium.Dark",
+      "Nickel.Smoked",
+      "Resin.Graphite",
+      "Gel.Cobalt",
+      "Light.Capsule"
     ],
     "seed": 3293087032,
     "status": "passed"
@@ -996,18 +998,18 @@
   },
   {
     "id": "8a6ac7c5",
-    "object": "長出嫩芽的舊靴",
-    "why": "垃圾堆裡的一株幼苗被種進舊靴，成了人類可以重返地球的證據。",
+    "object": "廢鐵方塊上的舊靴與嫩芽",
+    "why": "瓦力在垃圾堆裡找到一株嫩芽，把它種進舊靴，這株植物成了人類能夠重返地球的證據。",
     "confidence": "high",
     "size_m": [
-      0.2930396,
-      0.3224328,
-      0.1134864
+      0.2841208,
+      0.5304328,
+      0.2430634
     ],
     "tris": [
-      12134,
-      2786,
-      384
+      10818,
+      2514,
+      348
     ],
     "materials": [
       "Rubber.Fretted",
@@ -1019,12 +1021,20 @@
       "Rubber.Soot",
       "Earth.Loam",
       "Flora.Stalk",
-      "Flora.Leaf",
+      "Leaf.Shoot",
       "Flora.Margin",
       "Flora.Vein",
-      "Alloy.OldNickel",
+      "Nickel.Smoked",
       "Enamel.Carbon",
-      "Wax.Thread"
+      "Wax.Thread",
+      "Steel.Spalled",
+      "Aluminium.Hairline",
+      "Steel.Ferrous",
+      "Enamel.Taillight",
+      "Steel.Rust",
+      "Alloy.Pitted",
+      "Aluminium.Dark",
+      "Steel.Cast"
     ],
     "seed": 2322253765,
     "status": "passed"
@@ -1245,36 +1255,31 @@
   },
   {
     "id": "ea7fc5f6",
-    "object": "雪地木橇",
-    "why": "凱恩臨終說出的那個名字，早就寫在童年玩過的雪橇上。",
+    "object": "ROSEBUD雪橇",
+    "why": "凱恩臨終說出的「玫瑰花蕾」，就寫在童年離開家那天玩過的雪橇上。",
     "confidence": "high",
     "size_m": [
-      0.928299,
-      0.195602,
-      0.472864
+      0.433,
+      1.119,
+      0.2393929
     ],
     "tris": [
-      8628,
-      994,
-      292
+      8624,
+      1374,
+      188
     ],
     "materials": [
-      "Paint.Carmine",
-      "Alloy.Boiler",
-      "Steel.Cast",
-      "Alloy.Tin",
-      "Metal.BlackOxide",
-      "Timber.Beam",
-      "Timber.Ash",
-      "Timber.Plank",
+      "Timber.Pine",
       "Alloy.Pitted",
-      "Timber.Scrape",
-      "Dust.Seam",
-      "Enamel.Carbon",
-      "Print.Stencil",
-      "Alloy.Blackened",
-      "Cloth.Canvas",
-      "Hide.Charred"
+      "Timber.Ash",
+      "Timber.Oiled",
+      "Nickel.Smoked",
+      "Aluminium.Dark",
+      "Metal.BlackOxide",
+      "Timber.Oak",
+      "Lacquer.Rose",
+      "Print.Sled",
+      "Cloth.Jute"
     ],
     "seed": 3934242294,
     "status": "passed"
@@ -3032,28 +3037,42 @@
   },
   {
     "id": "cf8d9f8c",
-    "object": "葉包橡實",
-    "why": "姊妹倆把收到的橡實種進土裡，每天都跑去看它們發芽了沒。",
+    "object": "雨中公車站的紅紙傘",
+    "why": "姊妹倆在站牌下等爸爸的公車，借出一把傘，換來一包用葉子裹好的種子。",
     "confidence": "high",
     "size_m": [
-      0.1003972,
-      0.028753,
-      0.0832765
+      1.6956198,
+      2.29,
+      1.274511
     ],
     "tris": [
-      10934,
-      2662,
-      344
+      8066,
+      2208,
+      396
     ],
     "materials": [
+      "Earth.Humus",
+      "Water.Pool",
+      "Stone.Tuff",
+      "Timber.Drift",
+      "Pigment.Cobalt",
+      "Enamel.Ivory",
+      "Timber.Oiled",
+      "Timber.Ash",
+      "Paper.Aged",
+      "Steel.Cast",
+      "Alloy.Pitted",
+      "Timber.Handle",
+      "Aluminium.Dark",
+      "Enamel.Cinder",
+      "Paper.Umbrella",
+      "Timber.Salt",
+      "Glass.Cornea",
+      "Water.Crest",
       "Flora.Wilt",
       "Flora.Margin",
       "Skin.Chestnut",
-      "Timber.Husk",
-      "Skin.Bark",
-      "Flora.Thorn",
-      "Flora.Vein",
-      "Flora.Bast"
+      "Timber.Husk"
     ],
     "seed": 3482165132,
     "status": "passed"
@@ -3303,28 +3322,40 @@
   },
   {
     "id": "154353ac",
-    "object": "木製藥浴牌",
-    "why": "千尋得拿到藥浴牌，才能替澡堂裡那位滿身汙泥的客人放一池熱水。",
+    "object": "淺海中的電車月台",
+    "why": "千尋拿著鍋爐爺爺珍藏的車票，從海面上的小月台搭車去找錢婆婆。",
     "confidence": "high",
     "size_m": [
-      0.078,
-      0.2146417,
-      0.0429569
+      8.28,
+      3.93653,
+      4.52
     ],
     "tris": [
-      8394,
-      1880,
-      336
+      8296,
+      1696,
+      248
     ],
     "materials": [
+      "Water.Shingle",
+      "Water.Lagoon",
+      "Alloy.Pitted",
+      "Nickel.Cold",
+      "Steel.Cast",
+      "Timber.Drift",
+      "Timber.Salt",
+      "Stone.Waterline",
+      "Stone.Ash",
+      "Paper.Saffron",
+      "Stone.Tuff",
+      "Timber.Ash",
       "Timber.Oiled",
-      "Timber.Plank",
-      "Timber.Scrape",
-      "Timber.Incision",
-      "Pigment.Print",
-      "Enamel.Carbon",
-      "Print.Stencil",
-      "Cloth.Plum"
+      "Enamel.Verdant",
+      "Enamel.Cinder",
+      "Paper.Ivory",
+      "Light.Shade",
+      "Alloy.Blackened",
+      "Light.Wave",
+      "Water.Crest"
     ],
     "seed": 356733868,
     "status": "passed"
@@ -3492,30 +3523,35 @@
   },
   {
     "id": "a3bcf810",
-    "object": "旅館鑰匙牌",
-    "why": "父親帶著一家人看守整座空旅館，偏有一間客房再三交代孩子別進去。",
+    "object": "斧頭劈開的浴室門",
+    "why": "溫蒂躲進浴室，傑克一斧一斧劈開木門，她和丈夫之間只剩幾片裂開的木板。",
     "confidence": "high",
     "size_m": [
-      0.205077,
-      0.0215315,
-      0.06
+      0.9301226,
+      2.03,
+      0.5566814
     ],
     "tris": [
-      5184,
-      852,
-      200
+      7776,
+      2178,
+      332
     ],
     "materials": [
-      "Paint.Garnet",
-      "Alloy.Patina",
-      "Alloy.Tin",
-      "Alloy.OldNickel",
-      "Alloy.Pitted",
-      "Alloy.File",
-      "Paper.Cut",
-      "Paper.Aged",
-      "Print.Stencil",
-      "Alloy.Bare"
+      "Timber.Ash",
+      "Timber.Bath",
+      "Timber.Rebate",
+      "Timber.Pine",
+      "Timber.Birch",
+      "Nickel.Smoked",
+      "Aluminium.Dark",
+      "Nickel.Cold",
+      "Alloy.Blackened",
+      "Steel.Cast",
+      "Aluminium.Hairline",
+      "Timber.Handle",
+      "Timber.Oiled",
+      "Timber.Oak",
+      "Hide.Charred"
     ],
     "seed": 2747070480,
     "status": "passed"
@@ -3772,31 +3808,28 @@
   },
   {
     "id": "f9757e9d",
-    "object": "搪瓷提鍋",
-    "why": "蘇麗珍提著飯盒下樓買麵，常在狹窄的樓梯間和周慕雲擦身而過。",
+    "object": "青綠底紅花旗袍",
+    "why": "蘇麗珍一次次走過狹窄的樓梯去買麵，觀眾從她身上換過的幾件花旗袍，看出日子過了多久。",
     "confidence": "high",
     "size_m": [
-      0.1854231,
-      0.26872,
-      0.1588663
+      0.5824199,
+      1.682,
+      0.354
     ],
     "tris": [
-      7566,
-      1676,
-      336
+      9694,
+      2594,
+      258
     ],
     "materials": [
-      "Alloy.Pitted",
-      "Paint.SageMilk",
-      "China.Ink",
-      "Alloy.Tin",
-      "Paint.Cream",
-      "Alloy.OldNickel",
-      "Metal.Satin",
-      "Metal.BlackOxide",
-      "Alloy.Blackened",
-      "Resin.Polish",
-      "Metal.Stained"
+      "Timber.Ebony",
+      "Nickel.Smoked",
+      "Aluminium.Dark",
+      "Timber.Walnut",
+      "Timber.Oiled",
+      "Silk.Camellia",
+      "Silk.Piping",
+      "Silk.Knot"
     ],
     "seed": 4185226909,
     "status": "passed"
@@ -10706,42 +10739,35 @@
   },
   {
     "id": "5e11410c",
-    "object": "雞舍孵蛋箱",
-    "why": "母雞每天都得交出足夠的蛋，為了逃離農場，牠們決定一起學飛。",
+    "object": "母雞們拼裝的腳踏飛行機",
+    "why": "母雞們把雞舍拆成木料，合力踩動自己拼出的飛行機，飛越農場的圍籬。",
     "confidence": "high",
     "size_m": [
-      0.481,
-      0.364,
-      0.4195115
+      4.6030958,
+      1.3215278,
+      2.576
     ],
     "tris": [
-      9026,
-      1414,
-      308
+      8612,
+      1980,
+      356
     ],
     "materials": [
-      "Timber.Beam",
-      "Timber.Ash",
       "Timber.Plank",
-      "Paint.Havana",
-      "Paint.SageMilk",
+      "Timber.Oiled",
+      "Timber.Birch",
+      "Timber.Ash",
+      "Timber.Red",
       "Steel.Cast",
-      "Crystal.Optical",
-      "Timber.Spruce",
-      "Hide.Raw",
-      "China.Bone",
-      "Timber.Scrape",
-      "Metal.Stained",
-      "Paper.Tide",
-      "Enamel.Carbon",
-      "Paint.Burgundy",
-      "Steel.Blue",
-      "Metal.Satin",
-      "Metal.BlackOxide",
-      "Alloy.Blackened",
+      "Aluminium.Dark",
+      "Cloth.Canvas",
+      "Cloth.Saffron",
+      "Rubber.Charcoal",
       "Alloy.Pitted",
-      "Timber.Incision",
-      "Oxide.Wash"
+      "Nickel.Smoked",
+      "Alloy.Blackened",
+      "Enamel.Carbon",
+      "Metal.Satin"
     ],
     "seed": 1578189068,
     "status": "passed"
