@@ -6,7 +6,7 @@ import os
 import struct
 
 from config import LODS, SCENES, MM, TEXTURES, PACK_DIRECTIONS
-from materials import FINISHES, OPTICAL
+from materials import FINISHES, OPTICAL, EMITTERS
 from parts import O, WHITE, sub, add, mul, dot, cross, length, unit, polygon_normal
 
 
@@ -196,6 +196,7 @@ def pack_model(asset, levels):
                 pbr["metallicRoughnessTexture"] = texture(f.response)
             if f.normal:
                 record["normalTexture"] = {**texture(f.normal), "scale": f.relief}
+            if name in EMITTERS:record["emissiveFactor"] = EMITTERS[name]
             if name in OPTICAL:
                 record["extensions"] = OPTICAL[name]
                 for ext in OPTICAL[name]:

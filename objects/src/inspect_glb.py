@@ -5,7 +5,7 @@ import json
 import struct
 
 from config import MM, LODS, SCENES, TRI_LIMIT, POSITION_EPS_M, CONTACT_EPS_MM, TEXTURES
-from materials import FINISHES, OPTICAL
+from materials import FINISHES, OPTICAL, EMITTERS
 from parts import sub, cross, dot, length
 
 TYPES = {5120: "b", 5121: "B", 5122: "h", 5123: "H", 5125: "I", 5126: "f"}
@@ -55,6 +55,7 @@ class Glb:
             name = m["name"]
             require(name in FINISHES, "Unknown finish "+name)
             finish = FINISHES[name]
+            require(m.get("emissiveFactor") == EMITTERS.get(name), "Emission "+name)
             require(m.get("extensions", {}) == OPTICAL.get(name, {}), "Glass parameters "+name)
             require(set(m.get("extensions", {})) <= set(doc.get("extensionsUsed", ())), "Extension list")
             pbr = m["pbrMetallicRoughness"]

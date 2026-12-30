@@ -85,3 +85,30 @@ def long_grain(part, pitch=420, cross_pitch=None):
         f.uv=tuple((vs[i][a]/pitch,-vs[i][b]/(cross_pitch or pitch)) for i in f.ids)
     return part
 
+
+def seal_ends(part):
+    """Triangulate the two end sections of a loft with a concave cross-section."""
+    from parts import polygon_normal
+    caps=part.faces[-2:]
+    del part.faces[-2:]
+    for face in caps:
+        n=polygon_normal(part.vertices,face.ids)
+        axis=max(range(3),key=lambda i:abs(n[i]))
+        u,v=(axis+1)%3,(axis+2)%3
+        pts=part.vertices
+        def turn(i,j,k):
+            a,b,c=pts[i],pts[j],pts[k]
+            return (b[u]-a[u])*(c[v]-a[v])-(b[v]-a[v])*(c[u]-a[u])
+        order=list(face.ids if n[axis]>0 else reversed(face.ids))
+        while len(order)>2:
+            for j,b in enumerate(order):
+                a,c=order[j-1],order[(j+1)%len(order)]
+                if turn(a,b,c)<=1e-7:continue
+                if any(min(turn(a,b,i),turn(b,c,i),turn(c,a,i))>=-1e-6
+                       for i in order if i not in (a,b,c)):continue
+                part.face((a,b,c))
+                order.pop(j)
+                break
+            else:raise ValueError("degenerate end section")
+    return part
+

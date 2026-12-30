@@ -445,6 +445,31 @@ def opal():
         .085+.74*mask,intensity=.93,wrap=False)
 
 
+def roast():
+    """Overlapping coffee beans and their furrows, painted in height on the sack interior."""
+    x,y,N=layers()
+    rand=np.random.default_rng(77190)
+    n=512
+    z=np.zeros((n,n))
+    v=np.ones_like(z)*.27
+    for _ in range(690):
+        i,j=rand.integers(0,n,2)
+        r=rand.uniform(14,24)
+        b=rand.uniform(0,TAU)
+        row,col=np.mgrid[-25:26,-25:26]
+        a=(row*np.cos(b)+col*np.sin(b))/r
+        c=(row*np.sin(b)-col*np.cos(b))/(r*.69)
+        d=np.maximum(0,1-a*a-c*c)**.65
+        seam=np.exp(-112*(c+.12*np.sin(a*4+.81))**2)*d
+        q=(d-.35*seam)*rand.uniform(.54,1.13)
+        ids=((i+row)%n,(j+col)%n)
+        mask=q>z[ids]
+        v[ids]=np.where(mask,rand.uniform(.71,1.21)*(.57+.56*d-.52*seam),v[ids])
+        z[ids]=np.maximum(q,z[ids])
+    pigment=light((97,56,37),v+.065*N(217)+.044*N(35))
+    pbr("roast",pigment,z*7+.074*N(431),.74-.22*z+.03*N(36),intensity=1.2)
+
+
 if __name__=="__main__":
     stock()
     skins()
@@ -460,3 +485,4 @@ if __name__=="__main__":
     bark()
     press()
     opal()
+    roast()

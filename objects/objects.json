@@ -5377,253 +5377,757 @@
     "object": "磨舊的小提琴",
     "why": "所羅門原靠拉琴養家，被擄去做奴隸後，還得在莊園裡替人伴奏。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.5872033,
+      0.0848271,
+      0.205125
+    ],
+    "tris": [
+      10524,
+      2884,
+      296
+    ],
+    "materials": [
+      "Timber.Violin",
+      "Timber.Incision",
+      "Timber.Beam",
+      "Timber.Handle",
+      "Hide.Charred",
+      "Timber.Fingerboard",
+      "Timber.Birch",
+      "Alloy.Bare"
+    ],
     "seed": 1895015469,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "d94529fd",
     "object": "片場手電筒",
     "why": "小四從片場拿走的手電筒，照過眷村少年在夜裡摸索的巷子。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.3170504,
+      0.072753,
+      0.0742745
+    ],
+    "tris": [
+      8372,
+      1792,
+      248
+    ],
+    "materials": [
+      "Alloy.OldNickel",
+      "Paint.Asphalt",
+      "Alloy.Pitted",
+      "Alloy.Bare",
+      "Glass.Silvered",
+      "Metal.Dull",
+      "Alloy.Blackened",
+      "Crystal.Optical",
+      "Glass.Opal",
+      "Alloy.Patina",
+      "Alloy.Tin",
+      "Hide.Black",
+      "Metal.Grey",
+      "Metal.BlackOxide",
+      "Alloy.Foxed",
+      "Hide.Pullup",
+      "Hide.RawSeam",
+      "Rubber.Fretted"
+    ],
     "seed": 3645188605,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "b0868636",
     "object": "卡車排檔桿",
     "why": "卡車司機到唐人街幫朋友接人，轉眼間連自己的大卡車也得設法搶回來。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.2365,
+      0.528075,
+      0.172
+    ],
+    "tris": [
+      8210,
+      2066,
+      164
+    ],
+    "materials": [
+      "Alloy.Pitted",
+      "Rubber.Case",
+      "Alloy.Foxed",
+      "Metal.BlackOxide",
+      "Rubber.Fretted",
+      "Resin.Polish",
+      "Alloy.OldNickel",
+      "Alloy.Blackened",
+      "Alloy.Tin",
+      "Rubber.Pebble",
+      "Paint.Oxide",
+      "Enamel.Carbon",
+      "Paper.Ivory"
+    ],
     "seed": 2961606198,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "c83e3706",
     "object": "封存礦石的試樣管",
     "why": "瓦干達把珍貴的礦藏藏了幾代，年輕國王得決定要和外界分享多少。",
     "confidence": "low",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.068,
+      0.1731305,
+      0.0690407
+    ],
+    "tris": [
+      7634,
+      1648,
+      212
+    ],
+    "materials": [
+      "Alloy.Blackened",
+      "Rubber.Soot",
+      "Alloy.Tempered",
+      "Regolith.Soot",
+      "Metal.Dull",
+      "Rubber.Backing",
+      "Crystal.Optical",
+      "Stone.Shale",
+      "Optics.Iris",
+      "Glass.Mirror",
+      "Paint.Midnight",
+      "Alloy.Pitted",
+      "Rubber.Fretted",
+      "Alloy.Tin",
+      "Enamel.Carbon",
+      "Metal.Satin",
+      "Metal.BlackOxide",
+      "Paper.Return",
+      "Pigment.Print",
+      "Alloy.Bare"
+    ],
     "seed": 3359520518,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "b40ed798",
     "object": "跨洋旅行皮箱",
     "why": "愛爾蘭女孩提著行李到紐約謀生，回鄉後才發現自己已經有了兩個家。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.656,
+      0.484,
+      0.2340853
+    ],
+    "tris": [
+      8280,
+      1388,
+      164
+    ],
+    "materials": [
+      "Alloy.Pitted",
+      "Hide.Porter",
+      "Hide.Lining",
+      "Hide.Saddle",
+      "Hide.Oxblood",
+      "Hide.Black",
+      "Alloy.OldNickel",
+      "Alloy.Patina",
+      "Alloy.Foxed",
+      "Steel.Blue",
+      "Metal.Satin",
+      "Metal.BlackOxide",
+      "Hide.Tobacco",
+      "Steel.Worn",
+      "Hide.Blonde",
+      "Paper.Teal",
+      "Paper.Return",
+      "Paper.Ruby",
+      "Enamel.Carbon",
+      "Paper.Ivory",
+      "Paper.Kraft"
+    ],
     "seed": 3020871576,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "9f402d88",
     "object": "國際航班登機梯",
     "why": "卡洛斯在幾個國家之間轉移人質，機場成了他和各國政府談判的地方。",
     "confidence": "low",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      6.1277681,
+      4.2341868,
+      1.899
+    ],
+    "tris": [
+      8828,
+      1440,
+      284
+    ],
+    "materials": [
+      "Metal.Stained",
+      "Steel.Cast",
+      "Paint.Fog",
+      "Alloy.Tin",
+      "Paint.Midnight",
+      "Alloy.Pipe",
+      "Rubber.Case",
+      "Paint.Cream",
+      "Rubber.Fretted",
+      "Alloy.Pitted",
+      "Alloy.Foxed",
+      "Steel.Worn",
+      "Alloy.Zinc",
+      "Alloy.OldNickel"
+    ],
     "seed": 2671783304,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "24e575c4",
     "object": "綠穗長劍",
     "why": "一把交給友人保管的寶劍遭人夜盜，牽出玉嬌龍不願照著婚約過的人生。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      1.0041626,
+      0.158,
+      0.2272075
+    ],
+    "tris": [
+      9498,
+      2352,
+      394
+    ],
+    "materials": [
+      "Timber.Ebony",
+      "Timber.Fingerboard",
+      "Hide.Charred",
+      "Hide.Saddle",
+      "Alloy.File",
+      "Alloy.Tempered",
+      "Hide.Oxblood",
+      "Alloy.Patina",
+      "Alloy.Blackened",
+      "Pigment.Green",
+      "Cloth.Olive",
+      "Alloy.Foxed",
+      "Alloy.Pitted",
+      "Alloy.OldNickel",
+      "Alloy.Bare"
+    ],
     "seed": 619017668,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "58475dc0",
     "object": "披薩店的外送盒",
     "why": "穆奇替義大利裔老闆送披薩，每天在店裡和布魯克林街坊之間來來回回。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.415,
+      0.4433539,
+      0.5005468
+    ],
+    "tris": [
+      10076,
+      1810,
+      224
+    ],
+    "materials": [
+      "Paper.Kraft",
+      "Paper.Return",
+      "Paper.Tide",
+      "Paper.Cut",
+      "Pigment.Print",
+      "Paper.Ruby",
+      "Organic.Crust",
+      "Skin.Tomato",
+      "Organic.Seed",
+      "Skin.Caramel",
+      "Skin.Chestnut"
+    ],
     "seed": 1481072064,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "cd788045",
     "object": "水上避難帆船",
     "why": "洪水淹過陸地，一隻貓和幾種平常互相躲避的動物只好同搭一艘小船。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      4.7002927,
+      4.814,
+      1.8563923
+    ],
+    "tris": [
+      10076,
+      2956,
+      292
+    ],
+    "materials": [
+      "Timber.Beam",
+      "Timber.Ash",
+      "Timber.Salt",
+      "Timber.Incision",
+      "Timber.Drift",
+      "Timber.Handle",
+      "Timber.Fingerboard",
+      "Cloth.Kapok",
+      "Cloth.Khaki",
+      "Flora.Bast",
+      "Cloth.Flax"
+    ],
     "seed": 3447226437,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "c56d1976",
     "object": "東德酸黃瓜罐",
     "why": "兒子四處找舊罐子裝進新買的酸黃瓜，好讓剛醒來的母親相信東德還在。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.0943076,
+      0.1520058,
+      0.0914396
+    ],
+    "tris": [
+      9966,
+      2828,
+      296
+    ],
+    "materials": [
+      "Crystal.Flint",
+      "Skin.Green",
+      "Organic.Courgette",
+      "Glass.Amber",
+      "Paper.Return",
+      "Paper.Kraft",
+      "Pigment.Green",
+      "Enamel.Carbon",
+      "Paint.Moss",
+      "Alloy.Pitted",
+      "Alloy.OldNickel",
+      "Alloy.Bare",
+      "Paint.Asphalt"
+    ],
     "seed": 3312261494,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "21cf504f",
     "object": "太空衣安全繫索扣",
     "why": "太空站被碎片擊中後，太空人只靠一條繫索就能在失重中拉住彼此。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.3051447,
+      0.0275663,
+      0.0958203
+    ],
+    "tris": [
+      6088,
+      2392,
+      246
+    ],
+    "materials": [
+      "Alloy.Tin",
+      "Alloy.Pitted",
+      "Enamel.Carbon",
+      "Paint.Garnet",
+      "Metal.Grey",
+      "Alloy.Foxed",
+      "Alloy.Bare",
+      "Metal.BlackOxide",
+      "Metal.Dull",
+      "Cloth.Duck",
+      "Cloth.Kapok",
+      "Cloth.Khaki",
+      "Cloth.Melon",
+      "Cloth.Olive",
+      "Alloy.File"
+    ],
     "seed": 567234639,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "c7926310",
     "object": "公路旅館霓虹招牌",
     "why": "種族隔離下，黑人鋼琴家巡演到一個城鎮，得先查清楚哪家旅館肯收他。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      2.768654,
+      2.8978272,
+      0.712
+    ],
+    "tris": [
+      7592,
+      2020,
+      100
+    ],
+    "materials": [
+      "Stone.Ash",
+      "Alloy.Pitted",
+      "Paint.Asphalt",
+      "Alloy.Foxed",
+      "Alloy.Tin",
+      "Paint.Burgundy",
+      "Steel.Cast",
+      "Paint.Petrol",
+      "Light.NeonMilk",
+      "Alloy.Zinc",
+      "Metal.BlackOxide",
+      "Light.NeonRose",
+      "Alloy.Blackened",
+      "Metal.Satin",
+      "Glass.Opal",
+      "Rubber.Soot",
+      "Paint.Cream",
+      "Oxide.Wash"
+    ],
     "seed": 3348259600,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "fafaa5e0",
     "object": "巴黎郊區的公共長椅",
     "why": "三個青年在社區裡消磨暴動後的一天，警察和鄰居都緊盯著他們的一舉一動。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      1.921,
+      0.844,
+      0.905
+    ],
+    "tris": [
+      9000,
+      1384,
+      264
+    ],
+    "materials": [
+      "Alloy.Blackened",
+      "Alloy.Foxed",
+      "Paint.Green",
+      "Steel.Cast",
+      "Timber.Scrape",
+      "Metal.BlackOxide",
+      "Paint.Moss",
+      "Alloy.OldNickel",
+      "Timber.Drift"
+    ],
     "seed": 4210730464,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "c44df672",
     "object": "溪邊的水芹",
     "why": "外婆把從韓國帶來的水芹種在溪邊，一家人還在適應美國的生活，水芹已經長成一片。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.3073761,
+      0.3681323,
+      0.2104136
+    ],
+    "tris": [
+      10946,
+      2590,
+      388
+    ],
+    "materials": [
+      "Earth.Humus",
+      "Flora.Stalk",
+      "Flora.Leaf",
+      "Flora.Margin",
+      "Flora.Vein",
+      "Stone.Tuff",
+      "Stone.Waterline",
+      "Stone.Ash",
+      "Flora.Bast"
+    ],
     "seed": 3293443698,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "f385d2c5",
     "object": "剪髮剪刀",
     "why": "父親被捕後，帕瓦娜剪短頭髮扮成男孩，才能獨自上街替家人買食物。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.214,
+      0.0159537,
+      0.110067
+    ],
+    "tris": [
+      6444,
+      1560,
+      344
+    ],
+    "materials": [
+      "Cloth.Plum",
+      "Cloth.Binding",
+      "Alloy.Bare",
+      "Alloy.Tin",
+      "Rubber.Case",
+      "Alloy.Pitted",
+      "Alloy.OldNickel",
+      "Alloy.Blackened",
+      "Alloy.Patina",
+      "Metal.BlackOxide",
+      "Hide.Charred"
+    ],
     "seed": 4085633733,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "68447d39",
     "object": "三折施工圖",
     "why": "工人每天照圖拼裝城市，後來卻得自己想辦法把手邊的零件拼在一起。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.6118028,
+      0.0544334,
+      0.3188734
+    ],
+    "tris": [
+      5032,
+      1152,
+      128
+    ],
+    "materials": [
+      "Paper.Teal",
+      "Paper.Fuzz",
+      "Paper.Ivory",
+      "Timber.Handle",
+      "Timber.Ash",
+      "Alloy.Zinc",
+      "Enamel.Carbon"
+    ],
     "seed": 1749318969,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "d4989c29",
     "object": "火星馬鈴薯栽培槽",
     "why": "受困火星的太空人把配給的馬鈴薯切塊種下，想撐到救援抵達。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      1.1546536,
+      0.4158222,
+      0.7426538
+    ],
+    "tris": [
+      10404,
+      2940,
+      364
+    ],
+    "materials": [
+      "Rubber.Case",
+      "Alloy.Zinc",
+      "Earth.Humus",
+      "Alloy.OldNickel",
+      "Metal.Stained",
+      "Rubber.Fretted",
+      "Paint.Slate",
+      "Paint.Carmine",
+      "Steel.Cast",
+      "Skin.Russet",
+      "Organic.Seed",
+      "Flora.Stalk",
+      "Flora.Leaf",
+      "Flora.Margin",
+      "Flora.Vein",
+      "Earth.Alluvium"
+    ],
     "seed": 3566771241,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "8b077aba",
     "object": "木造帆船錨",
     "why": "英國船隊沿河下錨，岸上的原住民從此得面對一群打算長住的陌生人。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      1.6370274,
+      0.813,
+      1.104
+    ],
+    "tris": [
+      8508,
+      1392,
+      332
+    ],
+    "materials": [
+      "Timber.Salt",
+      "Steel.Cast",
+      "Metal.Satin",
+      "Alloy.Pitted",
+      "Metal.BlackOxide",
+      "Alloy.Blackened",
+      "Alloy.Foxed",
+      "Flora.Bast",
+      "Cloth.Straw"
+    ],
     "seed": 2332523194,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "d1b41cd7",
     "object": "蘆葦編嬰兒籃",
     "why": "母親把摩西放進籃子順水送走，他被王室收養後在宮中長大。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.906028,
+      0.3423832,
+      0.5192105
+    ],
+    "tris": [
+      9166,
+      2734,
+      270
+    ],
+    "materials": [
+      "Cloth.Straw",
+      "Cloth.Khaki",
+      "Flora.Bast",
+      "Cloth.Duck",
+      "Cloth.Kapok",
+      "Cloth.Olive",
+      "Cloth.Linen"
+    ],
     "seed": 3518242007,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "02f465a7",
     "object": "地質用小石鎚",
     "why": "安迪託人弄來一把小石鎚，獄友怎麼也想不到他能靠它挖穿牢房。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.24,
+      0.03195,
+      0.129
+    ],
+    "tris": [
+      5270,
+      1252,
+      120
+    ],
+    "materials": [
+      "Alloy.Tin",
+      "Alloy.Tempered",
+      "Alloy.Pitted",
+      "Alloy.File",
+      "Timber.Handle",
+      "Hide.Charred",
+      "Hide.Saddle",
+      "Hide.Black",
+      "Metal.Dull",
+      "Timber.Scrape",
+      "Timber.Ash",
+      "Steel.Cast",
+      "Stone.Gypsum",
+      "Hide.Lining",
+      "Alloy.Foxed",
+      "Enamel.Carbon"
+    ],
     "seed": 49571239,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "a192ae30",
     "object": "黃銅時光撥桿",
     "why": "發明家只要扳動座椅旁的控制桿，就能坐在原地看著幾百年過去。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.274,
+      0.2605931,
+      0.13
+    ],
+    "tris": [
+      6266,
+      1350,
+      378
+    ],
+    "materials": [
+      "Timber.Beam",
+      "Alloy.Blackened",
+      "Alloy.Patina",
+      "Metal.BlackOxide",
+      "Alloy.Foxed",
+      "Alloy.Pitted",
+      "Alloy.OldNickel",
+      "Metal.Satin",
+      "Alloy.Gilt",
+      "Alloy.Trumpet",
+      "Hide.Oxblood",
+      "Alloy.Leaf",
+      "Paint.Cream"
+    ],
     "seed": 2710744624,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "a06d6c4e",
     "object": "空球門",
     "why": "武裝分子禁止踢足球，年輕人便在球場上追逐一顆想像中的球。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      6.0812067,
+      2.275,
+      1.9655771
+    ],
+    "tris": [
+      8702,
+      2340,
+      156
+    ],
+    "materials": [
+      "Stone.Waterline",
+      "Paint.Fog",
+      "Alloy.Pipe",
+      "Alloy.Zinc",
+      "Oxide.Crust",
+      "Alloy.Pitted",
+      "Metal.Satin",
+      "Metal.BlackOxide",
+      "Cloth.Kapok",
+      "Cloth.Duck",
+      "Cloth.Wine"
+    ],
     "seed": 2691525710,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "9b5c353c",
     "object": "咖啡豆麻布袋",
     "why": "內戰逼近農場，白人女園主仍一心想趕在收成泡湯前把咖啡豆運出去。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.2457408,
+      0.254284,
+      0.1994156
+    ],
+    "tris": [
+      8704,
+      1874,
+      210
+    ],
+    "materials": [
+      "Cloth.Warp",
+      "Cloth.Duck",
+      "Flora.Bast",
+      "Cloth.Jute",
+      "Organic.Roast",
+      "Paper.Carbon",
+      "Enamel.Carbon",
+      "Paper.Ruby",
+      "Timber.Fingerboard",
+      "Timber.Husk",
+      "Timber.Incision",
+      "Wax.Thread"
+    ],
     "seed": 2606511420,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "6549a5eb",

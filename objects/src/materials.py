@@ -322,3 +322,12 @@ FINISHES["Skin.Grilled"]=surface("peel",91,.64,"C38763",0,.67)
 FINISHES["Skin.Caramel"]=surface("peel",88,.69,"A15D36",0,.62)
 
 FINISHES["Mineral.Opal"]=surface("opal",0,.77,"FFFFFF",.53)
+FINISHES["Timber.Violin"]=surface("timber",473,.61,"AD926E")
+EMITTERS = {"Light.NeonRose":[.78,.088,.051],"Light.NeonMilk":[.46,.41,.28]}
+FINISHES["Light.NeonRose"]=Finish("B64637",.04,.28)
+FINISHES["Light.NeonMilk"]=Finish("CFBD95",.06,.31)
+FINISHES["Hide.Porter"]=surface("hide",238,.77,"8E7159")
+
+FINISHES["Organic.Roast"]=surface("roast",137,.94)
+FINISHES["Cloth.Warp"]=surface("twill",79,.94,"877453")
+FINISHES["Cloth.Jute"]=surface("twill",108,.88,"AC906D")
