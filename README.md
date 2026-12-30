@@ -3,9 +3,14 @@
 網頁：https://claude.ai/artifact/YTnht3zGUyQ95KnaP1Vevz
 
 ## 資料夾
-- `site/` 網頁原始檔：`main.js` 場景、鏡頭與畫面管線；`mats.js` TSL 材質（WebGPU，備援 WebGL2）；`art.js` 書衣、書頁與片名字卡；`ui.js` 介面；`data.json` 清單與 11 個世界分類；`assets/` 模型、光照貼圖、天空全景
-- `blender/` 產生模型與光照的程式：`models4.py` 入口造型、`bake5.py` 建築烘焙、`bakeg.py` 地面光照、`collect5.py` 打包、`terrain.py`／`render.py`／`compose.py` 地形與天空、`stone.py`／`noise.py`／`ground.py` 材質貼圖、`qa4.py` 驗收、`worlds.py` 世界分類
-- `qa/` 每輪算圖、差異熱力圖與前後對比
+- `site/` 網頁原始檔：`main.js` 場景、鏡頭與畫面管線；`tower.js` 塔內配置；`passage.js` 走進金字塔的 10 秒過場；`w8.js`、`warp.js` 第 8 世界與蟲洞；`mats.js` 材質與後製；`objects.js` 象徵物件與片盒；`art.js` 書衣、字卡、彩繪玻璃；`ui.js` 介面；`data.json` 清單與 11 個世界分類
+- `blender/` 產生模型與光照的程式；`HANDOFF-pyramid.md` 是金字塔的交接說明（重建步驟、固定鏡頭、渲染技術與限制）；`tools/` 截圖與打包工具；`pano/` 烘焙用的天空
+- `qa/` 每輪算圖、差異熱力圖與前後對比；`preview/` 給高捷看的截圖
+
+## 入口第三版：金字塔中樞（2026-12-30）
+粗獷主義金字塔取代三角巨門，內部是中空巨塔，書櫃與 405 部影片的元件沿螺旋動線錯落。清掉門前的帳篷、燈、鷹架、石碑。彩繪玻璃的 logo 縮到四成，周圍填滿七彩玻璃。走進金字塔與進入第 8 世界的過場都是 10 秒，可略過。
+驗收（`qa/r14`）：金字塔輪廓與設計輪廓 IoU 0.915（舊版 0.216）；1425 個零件沒有懸空。固定鏡頭基準在 `qa/r14/fixed`。
+檢查過：WebGPU 與 WebGL2、手機直式、減少動態、捲動觸發與略過、點選書與影片、往返第 8 世界。都是軟體算圖，真實顯示卡的 FPS 沒有量測。
 
 ## 入口第二版（2026-12-30）
 光照貼圖三份：`_A` 燈光、`_D` 暮色天光、`_Y` 日光；數值存平方根編碼，倍率在 `assets/meta.json`。

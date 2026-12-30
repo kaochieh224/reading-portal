@@ -23,12 +23,17 @@
     <input id="q" type="search" placeholder="搜尋書名、片名、作者" aria-label="搜尋書名、片名、作者" autocomplete="off" spellcheck="false">
     <div id="res" role="listbox"></div>
   </div>
+  <button id="wbtn">世界</button>
   <button id="lbtn">清單</button>
 </header>
 
 <h1 id="title">高捷的視閱清單</h1>
 <p id="count"></p>
 <div id="sec" aria-live="polite"></div>
+<div id="wn"></div>
+<div id="busy" role="status"></div>
+<button id="skip">略過</button>
+<section id="worlds" aria-label="世界" hidden><div id="wh"><h2>世界</h2><button id="wx">關閉</button></div><div id="wl"></div></section>
 <div id="tip" aria-hidden="true"></div>
 
 <aside id="panel" aria-label="介紹與連結" tabindex="-1">
