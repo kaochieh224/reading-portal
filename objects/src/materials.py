@@ -656,3 +656,61 @@ EMITTERS["Light.Chart"]=[.75,.39,.011]
 
 FINISHES["Resin.Block"]=Finish("8C9097",.05,.78,"slip","slip-n",.27,31,"satinmill-mr")
 
+
+FINISHES.update({
+    "Wool.Chestnut":Finish("96654C",0,1,"knit","knit-n",.92,73,"knit-mr"),
+    "Wool.Bark":Finish("75503C",0,1,"knit","knit-n",.95,72,"knit-mr"),
+    "Wool.Rose":Finish("ED559B",0,1,"knit","knit-n",.85,51,"knit-mr"),
+    "Canvas.Patch":Finish("C82F2C",.03,.99,"slip","twill-n",.81,177,"twill-mr"),
+    "Canvas.Rib":Finish("762623",.013,.99,"pullup","twill-n",.55,134,"twill-mr"),
+    "Hide.Bat":Finish("383739",.07,.83,"hide","hide-n",.73,232,"pullup-mr"),
+    "Spar.Horn":Finish("433F3B",.19,.72,"bark","slip-n",.68,287,"bark-mr"),
+    "Pigment.Bone":Finish("F7E8C7",.01,.99,"slip","twill-n",.7,180,"twill-mr"),
+})
+
+
+FINISHES.update({
+    "Shell.Elytron":Finish("93623C",.53,.66,"pullup","slip-n",.42,236,"satinmill-mr"),
+    "Shell.Pronotum":Finish("574C3F",.43,.5,"slip","hide-n",.57,124,"satinmill-mr"),
+    "Shell.Olive":Finish("697261",.4,.71,"pullup","slip-n",.56,151,"satinmill-mr"),
+    "Mask.Gesso":Finish("F0DFB9",.03,.89,"peel","slip-n",.65,171,"peel-mr"),
+    "Mask.Undercoat":Finish("935240",.08,.93,"pullup","slip-n",.33,179,"pullup-mr"),
+    "Alloy.Primer":Finish("7C796C",.58,.84,"sheetiron","sheetiron-n",.28,527,"satinmill-mr"),
+})
+
+
+FINISHES.update({
+    "Felt.Traveller":Finish("383336",0,1,"mohair","felt-n",.48,82,"mohair-mr"),
+    "Feather.Saffron":Finish("F4C138",.018,.93,"slip","mohair-n",.43,92,"twill-mr"),
+    "Felt.Cabernet":Finish("6F2333",0,.96,"mohair","felt-n",.34,85,"mohair-mr"),
+    "Hide.Calf":Finish("995835",0,.95,"pullup","hide-n",.51,94,"pullup-mr"),
+    "Binding.Night":Finish("334164",.13,.78,"pullup","hide-n",.44,192,"pullup-mr"),
+    "Light.BlueLeaf":Finish("9EDEFA",0,.83,"washi","washi-n",.17,152,"washi-mr"),
+})
+EMITTERS["Light.BlueLeaf"]=[.092,.423,.96]
+
+
+FINISHES["Wool.Berry"]=Finish("BE3672",0,1,"knit","knit-n",.76,38,"knit-mr")
+
+
+FINISHES.update({
+    "Trim.Checker":Finish("F6F4EE",.08,.91,"checker","slip-n",.16,104,"satinmill-mr"),
+    "Timber.Coach":Finish("8C4330",.14,.89,"slip","timber-n",.54,741,"timber-mr"),
+    "Timber.Wheel":Finish("B78652",.15,.94,"slip","timber-n",.47,423,"timber-mr"),
+    "Felt.Velvet":Finish("832D35",0,.95,"mohair","mohair-n",.86,189,"mohair-mr"),
+})
+
+
+FINISHES.update({
+    "Wool.Dinner":Finish("303136",.01,.99,"slip","twill-n",.63,136,"twill-mr"),
+    "Silk.Lapel":Finish("383942",.16,.66,"slip","twill-n",.34,122,"satinmill-mr"),
+    "Cotton.Collar":Finish("F1E8D8",0,.98,"slip","twill-n",.42,89,"twill-mr"),
+    "Bouquet.Garnet":Finish("C22735",.008,.93,"slip","washi-n",.63,49,"washi-mr"),
+    "Bouquet.Shade":Finish("7B1325",.014,1,"slip","washi-n",.59,58,"washi-mr"),
+    "Tweed.Malt":Finish("BDA070",0,.98,"mohair","twill-n",1.2,111,"mohair-mr"),
+    "Tweed.Caramel":Finish("97734E",0,.95,"mohair","twill-n",.77,102,"mohair-mr"),
+    "Paper.Pastel":Finish("F7BECC",.009,.99,"washi","washi-n",.39,121,"washi-mr"),
+    "Silk.Ice":Finish("81B0D1",.14,.8,"slip","twill-n",.64,62,"twill-mr"),
+})
+
+FINISHES["Print.Sugar"]=Finish("FFFAF3",.019,.96,"sugarwork","washi-n",.34,212,"washi-mr")
