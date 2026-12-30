@@ -113,6 +113,8 @@ def shoot(asset, args):
     stamp=target/"capture.json"
     keys=dict(id=asset.id,model=digest(asset.path),camera=camdata,size=args.size,samples=args.spp,
               textures={p.name:digest(p) for p in sorted(maps)})
+    if 3.5*min(asset.fields)<.74*max(asset.fields):
+        keys['orthographic_clearance']=True
     if stamp.is_file():
         previous=read(stamp)
         if all(previous.get(k)==v for k,v in keys.items()) and all(

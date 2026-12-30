@@ -135,7 +135,10 @@ def aim(cam, lights, asset, view, studio):
     cam.data.ortho_scale = field
     cam.data.lens = 72 if i == 4 else 82
     cam.data.sensor_width = 36
-    cam.location = target+d*(field*(cam.data.lens/36 if i >= 4 else 3.5))
+    # A side view of a long object can put the camera inside the near end.
+    # Pull the orthographic eye clear, without changing the framing or field.
+    distance = field*cam.data.lens/36 if i>=4 else max(3.5*field, .74*max(asset.fields)*MM*asset.scale)
+    cam.location = target+d*distance
     cam.rotation_mode = 'QUATERNION'
     cam.rotation_quaternion = rotation
     # Soft cards, normalized by subject size. Rotate with the inspection camera

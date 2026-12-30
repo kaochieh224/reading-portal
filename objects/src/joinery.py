@@ -84,3 +84,74 @@ def footing(p,w,d,h,mat,cap,foot=0):
     if p.hi and foot:
         p.pads((0,.01,0),(.77*w,.76*d),foot,h*.24)
 
+
+def mark(p,c,word,h,mat=INK,axis=Z,angle=0,thick=.11,pitch=.89):
+    """Raised, single-stroke type with no backing plate. Use on flat stock."""
+    if not p.near:return
+    from lettering import GLYPHS, PATHS
+    loc=frame(c,axis,radians(angle))
+    w=h*thick
+    for j,ch in enumerate(word):
+        for stroke in PATHS[GLYPHS.index(ch)].split():
+            points=[((j-(len(word)-1)/2)*h*pitch+(int(a)-2)*h*.158,(3-int(b))*h/6)
+                    for a,b in zip(stroke[::2],stroke[1::2])]
+            for (x,y),(u,v) in zip(points,points[1:]):
+                p.b(mat,loc(.5*(x+u),.5*(y+v),0),(hypot(u-x,v-y)+.71*w,w,.31*w),
+                    0,0,roll=angle+atan2(v-y,u-x)*180/pi,axis=axis)
+
+
+def pot(p,c,r,axis=Z,mat="Alloy.Tin",knob="Resin.Polish",value=30):
+    """Panel-mounted potentiometer with knurled edge and enamel index."""
+    face=frame(c,axis)
+    p.d(mat,c,1.14*r,.35*r,axis,n=(30,13,5))
+    p.d(knob,face(0,0,.45*r),r,.75*r,axis,n=(29,13,5))
+    if p.near:
+        flutes(p,face(0,0,.43*r),r,.49*r,19,axis,mat,.049)
+        u,v=radial(value,360,r*.64)
+        p.b(IVORY,face(u,v,.824*r),(.13*r,.58*r,.043*r),.03*r,roll=-value,axis=axis,steps=1)
+        tarnish(p,face(0,0,.16*r),1.08*r,axis,fill="Dust.Seam",steps=5)
+
+
+def flange(p,c,r,axis=Z,n=6,mat="Alloy.Pitted",hole=.55):
+    """A drilled flange for a spigot, pipe, wheel or inspection window."""
+    p.r(mat,c,r,r*hole,.165*r,axis,n=(46,18,7))
+    if p.near:
+        face=frame(c,axis)
+        for i in range(n):
+            x,y=radial(i,n,(1+hole)*.5*r)
+            p.d("Alloy.OldNickel",face(x,y,.112*r),r*.068,.085*r,axis,n=6)
+            tarnish(p,face(x,y,.0825*r),r*.089,axis,steps=3)
+
+
+def lens(p,c,r,length,axis=Z,barrel="Alloy.Blackened",glass=LENS,trim="Alloy.Tin"):
+    """Optical cell, external focus tube and nested retaining rings."""
+    loc=frame(c,axis)
+    contour=[(.84,-.08),(.98,.02),(1,.19),(.96,.23),(.92,.27),(.93,.65),
+             (1,.69),(1,.96),(.96,1),(.81,1),(.78,.92),(.74,.76)]
+    if p.far:contour=[(1,-.05),(1,.99)]
+    p.l(barrel,c,[(r*x,length*h) for x,h in contour],axis,n=(42,18,7),bands={2:trim,6:GRIP,8:trim})
+    if p.hi:
+        p.d(glass,loc(0,0,length*.776),.755*r,.095*length,axis,n=(42,16,7))
+        p.t(trim,loc(0,0,length*.24),.961*r,r*.044,axis,n=(38,16,5),m=(6,4,3))
+        if p.near:
+            p.t("Optics.Blue",loc(0,0,length*.824),r*.59,.043*r,axis,n=38,m=6)
+            p.t("Dust.Seam",loc(0,0,length*.896),r*.766,.032*r,axis,n=38,m=6)
+            flutes(p,loc(0,0,length*.813),r,length*.21,33,axis,"Resin.Polish",.029)
+
+
+def blade(p,x,y,z,stations,mat=IRON,edge="Alloy.File",grain=.2):
+    """Section drawing of a blade on its side. The ridge softens towards the point."""
+    sections=[]
+    for u,w,h,d in stations:
+        if p.far:
+            loop=[(-w,-.01*h),(0,-h),(w,.02*h),(0,h)]
+        else:
+            loop=[(-w,-.06*h),(-.84*w,-.38*h),(-grain*w,-h),(w,-h*.67),
+                  (w,h*.67),(-grain*w,h),(-.84*w,.38*h),(-w,.06*h)]
+        sections.append([(x+u,y+b,z+d+a) for a,b in loop])
+    item=p.loft(mat,sections,crease=29)
+    if p.hi:
+        for i,f in enumerate(item.faces[:-2]):
+            if i%8 in (0,6,7):f.mat=edge
+    return item
+

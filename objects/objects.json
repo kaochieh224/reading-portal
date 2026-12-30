@@ -1069,7 +1069,7 @@
       "Dust.Seam"
     ],
     "seed": 1999910682,
-    "status": "built"
+    "status": "passed"
   },
   {
     "id": "595f53f3",
@@ -1105,7 +1105,7 @@
       "Paper.Cut"
     ],
     "seed": 1499419635,
-    "status": "built"
+    "status": "passed"
   },
   {
     "id": "81e77b75",
@@ -1135,7 +1135,7 @@
       "Oxide.Crust"
     ],
     "seed": 2179431285,
-    "status": "built"
+    "status": "passed"
   },
   {
     "id": "2dba8aa6",
@@ -1171,7 +1171,7 @@
       "Alloy.Tin"
     ],
     "seed": 767199910,
-    "status": "built"
+    "status": "passed"
   },
   {
     "id": "237481c8",
@@ -1207,7 +1207,7 @@
       "Print.Stencil"
     ],
     "seed": 594837960,
-    "status": "built"
+    "status": "passed"
   },
   {
     "id": "c68c7d9c",
@@ -1241,194 +1241,579 @@
       "Paper.Cut"
     ],
     "seed": 3331095964,
-    "status": "built"
+    "status": "passed"
   },
   {
     "id": "ea7fc5f6",
     "object": "雪地木橇",
     "why": "凱恩臨終說出的那個名字，早就寫在童年玩過的雪橇上。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.928299,
+      0.195602,
+      0.472864
+    ],
+    "tris": [
+      8628,
+      994,
+      292
+    ],
+    "materials": [
+      "Paint.Carmine",
+      "Alloy.Boiler",
+      "Steel.Cast",
+      "Alloy.Tin",
+      "Metal.BlackOxide",
+      "Timber.Beam",
+      "Timber.Ash",
+      "Timber.Plank",
+      "Alloy.Pitted",
+      "Timber.Scrape",
+      "Dust.Seam",
+      "Enamel.Carbon",
+      "Print.Stencil",
+      "Alloy.Blackened",
+      "Cloth.Canvas",
+      "Hide.Charred"
+    ],
     "seed": 3934242294,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "cf616d3f",
     "object": "射擊攤翻倒的鐵靶",
     "why": "兩人在遊樂場比槍法結識，後來一起帶著槍上路搶劫。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.519,
+      0.2241611,
+      0.2417302
+    ],
+    "tris": [
+      7924,
+      1192,
+      220
+    ],
+    "materials": [
+      "Timber.Beam",
+      "Timber.Ash",
+      "Steel.Cast",
+      "Paint.Green",
+      "Alloy.Boiler",
+      "Alloy.Pitted",
+      "Alloy.Tin",
+      "Paint.Linseed",
+      "Paint.Carmine",
+      "Alloy.Blackened",
+      "Alloy.File",
+      "Metal.Satin",
+      "Metal.BlackOxide",
+      "Timber.Plank",
+      "Dust.Seam",
+      "Enamel.Carbon",
+      "Print.Stencil"
+    ],
     "seed": 3479268671,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "eb77f025",
     "object": "加長禮車的梳妝箱",
     "why": "男人每次下車都換了一張臉，載著他穿梭巴黎的禮車也是他的化妝間。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.3517938,
+      0.327011,
+      0.2803824
+    ],
+    "tris": [
+      8804,
+      1588,
+      108
+    ],
+    "materials": [
+      "Hide.Oxblood",
+      "Hide.Saddle",
+      "Hide.Charred",
+      "Alloy.Pitted",
+      "Cloth.Plum",
+      "Alloy.Blackened",
+      "Glass.Silvered",
+      "Alloy.OldNickel",
+      "Metal.Satin",
+      "Metal.BlackOxide",
+      "Enamel.Carbon",
+      "Print.Stencil",
+      "Alloy.Tin",
+      "Steel.Blue",
+      "Paint.Fog",
+      "Organic.Blush",
+      "Resin.Moulded",
+      "Paint.Burgundy",
+      "Paint.Oxide",
+      "Paint.Peach",
+      "Paint.Aubergine",
+      "Hide.Black",
+      "Cloth.Canvas",
+      "Hide.Lining",
+      "Cloth.Linen",
+      "Hide.Pullup"
+    ],
     "seed": 3950506021,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "7ed332a4",
     "object": "缺弦的木吉他",
     "why": "強尼揹著吉他來到酒館，鎮上的人卻都在等著看他拔槍。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.4284134,
+      0.9855,
+      0.13707
+    ],
+    "tris": [
+      9784,
+      1872,
+      248
+    ],
+    "materials": [
+      "Timber.Red",
+      "Timber.Beam",
+      "Timber.Ebony",
+      "Timber.Salt",
+      "Timber.Spruce",
+      "Timber.Oak",
+      "Timber.Walnut",
+      "Timber.Ash",
+      "Hide.Charred",
+      "Enamel.Ivory",
+      "Alloy.File",
+      "Alloy.Tin",
+      "Alloy.Pitted",
+      "Paint.Ivory",
+      "Steel.Cast",
+      "Timber.Plank",
+      "Dust.Seam"
+    ],
     "seed": 2127770276,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "6796d14e",
     "object": "繞繩刀鞘",
     "why": "新娘遠赴沖繩求刀，帶回的武士刀伴她一路追查當年的仇人。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.80452,
+      0.0833791,
+      0.0706631
+    ],
+    "tris": [
+      7874,
+      1738,
+      192
+    ],
+    "materials": [
+      "Paint.Petrol",
+      "Alloy.Pitted",
+      "Alloy.Blackened",
+      "Hide.Lining",
+      "Hide.Saddle",
+      "Hide.Charred",
+      "Cloth.Wine",
+      "Cloth.Plum",
+      "Alloy.OldNickel",
+      "Metal.Satin",
+      "Metal.BlackOxide",
+      "Alloy.File",
+      "Timber.Beam",
+      "Alloy.Tin"
+    ],
     "seed": 1737937230,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "4493404e",
     "object": "藍色鎖盒",
     "why": "藍鑰匙插進盒子轉了一下，洛杉磯的故事就換了一組身分重新展開。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.114,
+      0.10835,
+      0.1174708
+    ],
+    "tris": [
+      5982,
+      442,
+      56
+    ],
+    "materials": [
+      "Paint.Navy",
+      "Alloy.Blackened",
+      "Steel.Cast",
+      "Paint.Midnight",
+      "Enamel.Carbon",
+      "Alloy.Tin",
+      "Alloy.File",
+      "Steel.Blue",
+      "Metal.BlackOxide",
+      "Paint.Petrol",
+      "Metal.Satin",
+      "Resin.Polish",
+      "Oxide.Crust"
+    ],
     "seed": 1150500942,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "f0cdd795",
     "object": "特技演員的皮護肘",
     "why": "鏡頭前的明星靠替身挨打、摔落，兩人離開片場後也得彼此照應。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.2093005,
+      0.08672,
+      0.1551705
+    ],
+    "tris": [
+      6890,
+      962,
+      170
+    ],
+    "materials": [
+      "Cloth.Wool",
+      "Hide.Charred",
+      "Hide.Pullup",
+      "Hide.Tobacco",
+      "Hide.Lining",
+      "Hide.Saddle",
+      "Alloy.Blackened",
+      "Metal.Satin",
+      "Metal.BlackOxide",
+      "Wax.Thread",
+      "Alloy.Pitted",
+      "Cloth.Khaki"
+    ],
     "seed": 4040021909,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "84448f02",
     "object": "金扣公事包",
     "why": "兩名殺手奉命取回公事包，觀眾只看見開蓋時映在臉上的金光。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.451,
+      0.3768,
+      0.1355132
+    ],
+    "tris": [
+      8316,
+      1088,
+      160
+    ],
+    "materials": [
+      "Hide.Lining",
+      "Hide.Charred",
+      "Hide.Tobacco",
+      "Hide.Black",
+      "Hide.Saddle",
+      "Alloy.Patina",
+      "Steel.Blue",
+      "Metal.Satin",
+      "Metal.BlackOxide",
+      "Alloy.Pitted",
+      "Resin.Polish",
+      "Enamel.Carbon",
+      "Print.Stencil",
+      "Dust.Seam",
+      "Hide.Pullup"
+    ],
     "seed": 2219085570,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "bf4f84f6",
     "object": "鍍金畫框",
     "why": "鏡頭一路穿過冬宮的展間，畫框前的訪客也隨著腳步換了好幾個世紀。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.584,
+      0.726,
+      0.1015561
+    ],
+    "tris": [
+      9468,
+      536,
+      144
+    ],
+    "materials": [
+      "Timber.Beam",
+      "Timber.Ash",
+      "Alloy.Gilt",
+      "Alloy.Leaf",
+      "Cloth.Duck",
+      "Timber.Ebony",
+      "Timber.Plank",
+      "Metal.Satin",
+      "Metal.BlackOxide",
+      "Alloy.Pitted",
+      "Steel.Worn",
+      "Alloy.Patina",
+      "Enamel.Carbon",
+      "Print.Stencil",
+      "Alloy.Foxed"
+    ],
     "seed": 3209659638,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "7a6bb545",
     "object": "驛馬車輻條輪",
     "why": "陌生旅客擠在同一輛驛馬車上，得靠這幾只木輪一起穿過險地。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      1.22,
+      0.2635,
+      1.22
+    ],
+    "tris": [
+      10672,
+      1728,
+      332
+    ],
+    "materials": [
+      "Timber.Beam",
+      "Alloy.Hot",
+      "Timber.Plank",
+      "Timber.Salt",
+      "Alloy.Pitted",
+      "Oxide.Wash",
+      "Timber.Ebony",
+      "Alloy.Tin",
+      "Alloy.Blackened",
+      "Steel.Worn"
+    ],
     "seed": 2053879109,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "7b06f74c",
     "object": "湖上划艇",
     "why": "丈夫划船載妻子到湖心，這趟渡湖原本藏著一個殺人的打算。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      4.1246484,
+      0.584,
+      1.2076572
+    ],
+    "tris": [
+      7754,
+      1662,
+      352
+    ],
+    "materials": [
+      "Timber.Plank",
+      "Paint.Green",
+      "Timber.Salt",
+      "Paint.Carmine",
+      "Timber.Beam",
+      "Timber.Ash",
+      "Hide.Lining",
+      "Alloy.Pitted",
+      "Metal.BlackOxide",
+      "Timber.Scrape",
+      "Dust.Seam",
+      "Alloy.Tin"
+    ],
     "seed": 2064054092,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "9525e6ab",
     "object": "層層套疊的舞台模型",
     "why": "導演把生活搬進倉庫排演，舞台裡又得蓋一座容得下這齣戲的舞台。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.511,
+      0.34902,
+      0.40428
+    ],
+    "tris": [
+      9564,
+      1832,
+      204
+    ],
+    "materials": [
+      "Timber.Beam",
+      "Timber.Plank",
+      "Timber.Ash",
+      "Timber.Ebony",
+      "Timber.Red",
+      "Cloth.Plum",
+      "Cloth.Wool",
+      "Alloy.Leaf",
+      "Enamel.Carbon",
+      "Print.Stencil",
+      "Timber.Salt",
+      "Metal.Satin",
+      "Metal.BlackOxide"
+    ],
     "seed": 2502289067,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "78dd8f93",
     "object": "直立式錄音麥克風",
     "why": "有聲電影進了片場，靠表情和動作成名的默片明星突然得開口說話。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.1977459,
+      0.41252,
+      0.1918434
+    ],
+    "tris": [
+      10010,
+      1368,
+      248
+    ],
+    "materials": [
+      "Alloy.Blackened",
+      "Alloy.Pitted",
+      "Alloy.Tin",
+      "Resin.Moulded",
+      "Alloy.OldNickel",
+      "Cloth.Coal",
+      "Resin.Polish",
+      "Enamel.Carbon",
+      "Print.Stencil",
+      "Metal.Satin",
+      "Metal.BlackOxide",
+      "Oxide.Crust"
+    ],
     "seed": 2027786131,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "a623b910",
     "object": "斜角木櫃",
     "why": "博士打開歪斜的木櫃，讓觀眾看見他帶著四處展演的夢遊者。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      1.0796549,
+      2.176781,
+      0.6053177
+    ],
+    "tris": [
+      6528,
+      706,
+      260
+    ],
+    "materials": [
+      "Timber.Ebony",
+      "Timber.Ash",
+      "Alloy.Hot",
+      "Timber.Beam",
+      "Timber.Plank",
+      "Timber.Salt",
+      "Steel.Worn",
+      "Metal.BlackOxide",
+      "Alloy.Pitted",
+      "Alloy.Foxed",
+      "Alloy.Blackened",
+      "Timber.Scrape",
+      "Dust.Seam",
+      "Metal.Satin"
+    ],
     "seed": 2787358992,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "5cd66b6e",
     "object": "蒸汽火車頭煙囪",
     "why": "火車司機一路追趕被劫走的列車，遠處升起的煙也暴露了行蹤。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.8687654,
+      1.201,
+      0.878
+    ],
+    "tris": [
+      9172,
+      2112,
+      208
+    ],
+    "materials": [
+      "Alloy.Hot",
+      "Alloy.Blackened",
+      "Resin.Moulded",
+      "Alloy.Pitted",
+      "Oxide.Crust"
+    ],
     "seed": 1557556078,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "0a73cf7d",
     "object": "盛在盤裡的皮鞋",
     "why": "淘金客餓到煮皮鞋吃，還把鞋帶捲得像盤裡的麵條。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.33,
+      0.1213099,
+      0.33
+    ],
+    "tris": [
+      8642,
+      1932,
+      344
+    ],
+    "materials": [
+      "China.Bone",
+      "China.Cobalt",
+      "Hide.Black",
+      "Hide.Tobacco",
+      "Hide.Lining",
+      "Hide.Charred",
+      "Hide.Saddle",
+      "Alloy.OldNickel",
+      "Hide.Pullup",
+      "Alloy.Tin",
+      "Wax.Thread"
+    ],
     "seed": 175361917,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "8e5016a8",
     "object": "維也納下水道井蓋",
     "why": "戰後維也納的追捕一路鑽進地下，井蓋縫隙成了逃亡者最後看見的街面。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.6958754,
+      0.057236,
+      0.6957507
+    ],
+    "tris": [
+      9784,
+      1132,
+      280
+    ],
+    "materials": [
+      "Alloy.Hot",
+      "Alloy.Blackened",
+      "Alloy.Pitted",
+      "Enamel.Carbon",
+      "Print.Stencil",
+      "Alloy.Tin",
+      "Metal.BlackOxide",
+      "Oxide.Crust",
+      "Dust.Seam",
+      "Metal.Satin"
+    ],
     "seed": 2387613352,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "5b5942f8",
