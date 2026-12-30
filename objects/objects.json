@@ -533,36 +533,36 @@
   },
   {
     "id": "6f2e6fc3",
-    "object": "指尖採血器",
-    "why": "文森每天用別人的血通過身分檢查，才有機會登上太空船。",
+    "object": "雙燈指尖採血盒",
+    "why": "文森每天靠別人的血讓採血盒亮起綠燈，才有機會登上太空船。",
     "confidence": "high",
     "size_m": [
-      0.024893,
-      0.1043106,
-      0.0248462
+      0.12,
+      0.0489869,
+      0.159
     ],
     "tris": [
-      9792,
-      904,
-      108
+      7824,
+      1300,
+      224
     ],
     "materials": [
-      "Paint.Fog",
-      "Alloy.OldNickel",
-      "Alloy.Tin",
-      "Steel.Worn",
-      "Metal.BlackOxide",
-      "Paint.Garnet",
-      "Steel.Blue",
-      "Enamel.Carbon",
-      "Print.Stencil",
-      "Alloy.Pitted",
-      "Rubber.Fretted",
-      "Resin.Polish",
+      "Resin.Graphite",
+      "Aluminium.Dark",
+      "Steel.Lancet",
       "Metal.Satin",
-      "Residue.Oil",
       "Alloy.Blackened",
-      "Alloy.File"
+      "Nickel.Cold",
+      "Steel.Cast",
+      "Enamel.Taillight",
+      "Light.Accept",
+      "Nickel.Smoked",
+      "Enamel.Carbon",
+      "Aluminium.Hairline",
+      "Rubber.Charcoal",
+      "Metal.BlackOxide",
+      "Alloy.Pitted",
+      "Paint.Garnet"
     ],
     "seed": 1865314243,
     "status": "passed"
@@ -706,34 +706,34 @@
   },
   {
     "id": "b1c54378",
-    "object": "綁在腰帶上的銀條",
+    "object": "綁在外套裡的銀條",
     "why": "殺手每次收工都從目標身上取下銀條，換成金條的那天就得結束這份工作。",
     "confidence": "high",
     "size_m": [
-      0.333,
-      0.094,
-      0.053128
+      0.8920163,
+      0.6729899,
+      0.2273489
     ],
     "tris": [
-      9428,
-      856,
-      292
+      9304,
+      2180,
+      300
     ],
     "materials": [
+      "Wool.Chestnut",
       "Hide.Lining",
-      "Hide.Charred",
-      "Alloy.OldNickel",
+      "Hide.Saddle",
+      "Hide.Porter",
+      "Cloth.Vest",
+      "Hide.Piping",
+      "Resin.Horn",
+      "Nickel.Smoked",
+      "Steel.Spun",
       "Metal.Satin",
-      "Enamel.Carbon",
-      "Print.Stencil",
-      "Wax.Thread",
-      "Dust.Seam",
-      "Alloy.Blackened",
-      "Metal.BlackOxide",
-      "Hide.Black",
-      "Steel.Blue",
-      "Alloy.Tin",
-      "Alloy.Pitted"
+      "Aluminium.Dark",
+      "Aluminium.Hairline",
+      "Hide.Charred",
+      "Wax.Thread"
     ],
     "seed": 2982495096,
     "status": "passed"
@@ -1290,45 +1290,43 @@
   },
   {
     "id": "eb77f025",
-    "object": "加長禮車的梳妝箱",
+    "object": "禮車裡的燈泡化妝鏡",
     "why": "男人每次下車都換了一張臉，載著他穿梭巴黎的禮車也是他的化妝間。",
     "confidence": "high",
     "size_m": [
-      0.3517938,
-      0.327011,
-      0.2803824
+      0.53,
+      0.4315272,
+      0.3704535
     ],
     "tris": [
-      8804,
-      1588,
-      108
+      10498,
+      2772,
+      240
     ],
     "materials": [
-      "Hide.Oxblood",
-      "Hide.Saddle",
       "Hide.Charred",
-      "Alloy.Pitted",
+      "Hide.Saddle",
+      "Hide.Oxblood",
       "Cloth.Plum",
-      "Alloy.Blackened",
       "Glass.Silvered",
-      "Alloy.OldNickel",
+      "Nickel.Smoked",
       "Metal.Satin",
       "Metal.BlackOxide",
-      "Enamel.Carbon",
-      "Print.Stencil",
-      "Alloy.Tin",
-      "Steel.Blue",
-      "Paint.Fog",
+      "Aluminium.Dark",
+      "Light.Room",
+      "Light.NeonMilk",
+      "Glass.Halo",
+      "Nickel.Cold",
+      "Resin.Graphite",
       "Organic.Blush",
-      "Resin.Moulded",
       "Paint.Burgundy",
-      "Paint.Oxide",
-      "Paint.Peach",
+      "Enamel.Taillight",
       "Paint.Aubergine",
-      "Hide.Black",
-      "Cloth.Canvas",
-      "Hide.Lining",
-      "Cloth.Linen",
+      "Timber.Ebony",
+      "Aluminium.Hairline",
+      "Fur.Coffee",
+      "Hide.Piping",
+      "Resin.Cream",
       "Hide.Pullup"
     ],
     "seed": 3950506021,
@@ -1410,33 +1408,25 @@
   },
   {
     "id": "4493404e",
-    "object": "藍色鎖盒",
+    "object": "方形藍盒與藍鑰匙",
     "why": "藍鑰匙插進盒子轉了一下，洛杉磯的故事就換了一組身分重新展開。",
     "confidence": "high",
     "size_m": [
-      0.114,
-      0.10835,
-      0.1174708
+      0.1207116,
+      0.0842461,
+      0.0894865
     ],
     "tris": [
-      5982,
-      442,
-      56
+      3592,
+      684,
+      264
     ],
     "materials": [
-      "Paint.Navy",
-      "Alloy.Blackened",
-      "Steel.Cast",
-      "Paint.Midnight",
-      "Enamel.Carbon",
-      "Alloy.Tin",
-      "Alloy.File",
-      "Steel.Blue",
-      "Metal.BlackOxide",
-      "Paint.Petrol",
-      "Metal.Satin",
-      "Resin.Polish",
-      "Oxide.Crust"
+      "Resin.Azurite",
+      "Resin.Ultramarine",
+      "Glass.Obsidian",
+      "Alloy.Lapis",
+      "Nickel.Cold"
     ],
     "seed": 1150500942,
     "status": "passed"
@@ -2060,38 +2050,38 @@
   },
   {
     "id": "96074e19",
-    "object": "手搖攝影機",
+    "object": "木腳架上的手搖攝影機",
     "why": "攝影師扛著機器在城市裡跑，觀眾既看見街景，也看見他怎麼拍。",
     "confidence": "high",
     "size_m": [
-      0.3724,
-      0.3894,
-      0.3645
+      1.1252234,
+      1.71,
+      0.9851663
     ],
     "tris": [
-      9472,
-      1724,
-      192
+      9522,
+      1546,
+      246
     ],
     "materials": [
-      "Alloy.Blackened",
-      "Timber.Beam",
+      "Aluminium.Dark",
+      "Timber.Handle",
       "Timber.Ash",
-      "Rubber.Fretted",
-      "Alloy.Tin",
-      "Paint.Petrol",
-      "Alloy.Pitted",
+      "Steel.Cast",
       "Metal.Satin",
-      "Metal.BlackOxide",
-      "Alloy.OldNickel",
-      "Optics.Iris",
-      "Optics.Blue",
-      "Dust.Seam",
-      "Resin.Polish",
-      "Steel.Worn",
+      "Nickel.Smoked",
+      "Alloy.Pitted",
+      "Aluminium.Hairline",
+      "Veneer.Nut",
+      "Enamel.Cinder",
+      "Alloy.Blackened",
+      "Nickel.Cold",
+      "Glass.Obsidian",
       "Timber.Walnut",
-      "Enamel.Carbon",
-      "Print.Stencil"
+      "Glass.Mirror",
+      "Timber.Willow",
+      "Metal.BlackOxide",
+      "Steel.Blue"
     ],
     "seed": 2517061145,
     "status": "passed"
@@ -4682,28 +4672,28 @@
   },
   {
     "id": "bd1696fe",
-    "object": "銀匙與瓷茶杯",
+    "object": "青花瓷茶杯與銀匙",
     "why": "女主人用銀匙輕敲杯緣，克里斯聽著聽著就失去了對身體的控制。",
     "confidence": "high",
     "size_m": [
-      0.1619385,
+      0.1619555,
       0.1124485,
-      0.161877
+      0.161911
     ],
     "tris": [
-      10740,
-      2862,
-      390
+      10094,
+      2532,
+      388
     ],
     "materials": [
+      "China.Pearl",
       "Clay.Foot",
-      "China.Bone",
       "China.Cobalt",
-      "Alloy.Leaf",
-      "China.Ochre",
+      "China.Meadow",
       "Glass.Amber",
-      "Alloy.Tin",
-      "Metal.Dull"
+      "China.Ochre",
+      "Nickel.Cold",
+      "Nickel.Smoked"
     ],
     "seed": 3172374270,
     "status": "passed"
@@ -4883,40 +4873,36 @@
   },
   {
     "id": "04a0b2c6",
-    "object": "陽台望遠鏡",
+    "object": "陽台短架上的望遠鏡",
     "why": "革命後留在哈瓦那的男人，常從高樓陽台用望遠鏡打量街上的人。",
     "confidence": "high",
     "size_m": [
-      0.8882054,
-      1.4141815,
-      0.7213178
+      0.4346718,
+      0.3432598,
+      0.218
     ],
     "tris": [
-      8754,
-      1720,
-      184
+      10902,
+      2160,
+      248
     ],
     "materials": [
-      "Timber.Handle",
-      "Timber.Ash",
-      "Rubber.Fretted",
-      "Timber.Salt",
-      "Alloy.OldNickel",
-      "Alloy.Pitted",
-      "Steel.Worn",
-      "Alloy.Tin",
-      "Metal.Satin",
-      "Metal.BlackOxide",
+      "Steel.Cast",
+      "Aluminium.Hairline",
       "Alloy.Blackened",
+      "Enamel.Cinder",
+      "Alloy.Pitted",
+      "Nickel.Smoked",
+      "Resin.Graphite",
+      "Aluminium.Dark",
+      "Glass.Obsidian",
+      "Glass.Scout",
       "Steel.Blue",
-      "Paint.SageMilk",
-      "Rubber.Case",
-      "Optics.Violet",
-      "Optics.Iris",
-      "Rubber.Soot",
-      "Optics.Cyan",
-      "Alloy.File",
-      "Timber.Fingerboard"
+      "Aluminium.Edge",
+      "Glass.Cornea",
+      "Paint.Dove",
+      "Nickel.Cold",
+      "Rubber.Charcoal"
     ],
     "seed": 77640390,
     "status": "passed"
@@ -5680,33 +5666,29 @@
   },
   {
     "id": "c56d1976",
-    "object": "東德酸黃瓜罐",
+    "object": "紅綠標的東德酸黃瓜罐",
     "why": "兒子四處找舊罐子裝進新買的酸黃瓜，好讓剛醒來的母親相信東德還在。",
     "confidence": "high",
     "size_m": [
-      0.0943076,
-      0.1520058,
-      0.0914396
+      0.0965059,
+      0.1395258,
+      0.0954281
     ],
     "tris": [
-      9966,
-      2828,
-      296
+      10886,
+      1940,
+      392
     ],
     "materials": [
-      "Crystal.Flint",
-      "Skin.Green",
-      "Organic.Courgette",
-      "Glass.Amber",
+      "Glass.Preserve",
+      "Water.Brine",
+      "Food.Dill",
+      "Food.Crinkle",
+      "Tin.Malty",
+      "Print.Dill",
       "Paper.Return",
-      "Paper.Kraft",
-      "Pigment.Green",
-      "Enamel.Carbon",
-      "Paint.Moss",
-      "Alloy.Pitted",
-      "Alloy.OldNickel",
-      "Alloy.Bare",
-      "Paint.Asphalt"
+      "Paper.Cut",
+      "Alloy.Tin"
     ],
     "seed": 3312261494,
     "status": "passed"
@@ -6342,37 +6324,37 @@
   },
   {
     "id": "15ae470f",
-    "object": "走廊數學黑板",
-    "why": "清潔工經過大學走廊時，順手解開教授留給學生挑戰的黑板習題。",
+    "object": "畫滿樹狀圖的走廊黑板",
+    "why": "清潔工經過大學走廊時，順手解開教授寫在黑板上考學生的數學題。",
     "confidence": "high",
     "size_m": [
-      1.995,
-      1.172,
-      0.2247577
+      2.592,
+      1.526,
+      0.328
     ],
     "tris": [
-      6020,
-      1052,
-      96
+      6148,
+      624,
+      48
     ],
     "materials": [
-      "Timber.Ash",
-      "Timber.Ply",
-      "Stone.Classroom",
-      "Timber.Walnut",
-      "Timber.Oak",
-      "Timber.Handle",
-      "Timber.Oiled",
+      "Plaster.Rim",
+      "Aluminium.Hairline",
+      "Steel.Cast",
+      "Paint.Slate",
+      "Slate.Seminar",
+      "Nickel.Smoked",
+      "Nickel.Cold",
+      "Aluminium.Dark",
       "Alloy.Pitted",
-      "Metal.BlackOxide",
-      "Steel.Worn",
-      "Metal.Satin",
-      "Cloth.Felted",
-      "Timber.Maple",
+      "Felt.Soil",
+      "Timber.Birch",
+      "Timber.Ash",
       "Stone.Chalk",
-      "Clay.Bisque",
-      "Dust.Talc",
-      "Timber.Scrape"
+      "Paper.Saffron",
+      "Metal.BlackOxide",
+      "Stone.Plaster",
+      "Cloth.Felted"
     ],
     "seed": 363742991,
     "status": "passed"
@@ -6445,26 +6427,21 @@
   },
   {
     "id": "5fc89261",
-    "object": "金屬陀螺",
+    "object": "銀灰色金屬陀螺",
     "why": "柯布把陀螺往桌上一轉，等著看它會不會像在現實裡那樣倒下。",
     "confidence": "high",
     "size_m": [
-      0.0386451,
-      0.03109,
-      0.03868
+      0.03644,
+      0.04081,
+      0.03644
     ],
     "tris": [
-      9280,
-      1948,
-      304
+      5884,
+      1556,
+      348
     ],
     "materials": [
-      "Alloy.OldNickel",
-      "Metal.Grey",
-      "Alloy.Tempered",
-      "Alloy.File",
-      "Alloy.Pitted",
-      "Alloy.Tin"
+      "Steel.Spun"
     ],
     "seed": 1606980193,
     "status": "passed"
@@ -7215,25 +7192,28 @@
   },
   {
     "id": "27a809f5",
-    "object": "門口的彩繩",
+    "object": "泥牆院門前的彩繩",
     "why": "女人在院門前拉起一道繩子，宣告跑來求助的女孩在她家受保護，誰也不能帶走。",
     "confidence": "high",
     "size_m": [
-      1.2304325,
-      0.9250715,
-      0.2053462
+      3.1,
+      1.6239418,
+      0.7406982
     ],
     "tris": [
-      9802,
-      2056,
-      164
+      9796,
+      2440,
+      192
     ],
     "materials": [
-      "Bark.Oak",
-      "Cloth.Wine",
-      "Cloth.Straw",
-      "Cloth.Indigo",
-      "Cloth.Jute"
+      "Earth.Toe",
+      "Earth.Adobe",
+      "Timber.Drift",
+      "Cloth.Strap",
+      "Cloth.Flax",
+      "Sport.Blue",
+      "Timber.Ash",
+      "Canvas.Patch"
     ],
     "seed": 665324021,
     "status": "passed"
@@ -7273,30 +7253,33 @@
   },
   {
     "id": "c01ab4fb",
-    "object": "騎士的斷劍",
-    "why": "一名遭到王國通緝的騎士和會變身的少女結伴，劍指向的敵人也跟著換了邊。",
-    "confidence": "low",
+    "object": "刻著菱格紋的騎士劍",
+    "why": "授勳典禮上，騎士的劍突然射出一道光殺死女王，剛受封的他轉眼成了通緝犯。",
+    "confidence": "high",
     "size_m": [
-      0.626967,
-      0.0518385,
-      0.307
+      1.1295,
+      0.274,
+      0.114
     ],
     "tris": [
-      7012,
-      1668,
-      244
+      10036,
+      1256,
+      140
     ],
     "materials": [
-      "Steel.Blue",
-      "Alloy.OldNickel",
-      "Hide.Charred",
+      "Nickel.Cold",
+      "Nickel.Smoked",
+      "Aluminium.Edge",
+      "Aluminium.Dark",
+      "Aluminium.Hairline",
+      "Steel.Lancet",
       "Alloy.Pitted",
-      "Hide.Tobacco",
-      "Hide.Nap",
-      "Alloy.Foxed",
-      "Alloy.Tempered",
-      "Alloy.File",
-      "Alloy.Blackened"
+      "Steel.Cast",
+      "Hide.Lounge",
+      "Hide.Saddle",
+      "Hide.Piping",
+      "Hide.Slate",
+      "Hide.Charred"
     ],
     "seed": 3222975739,
     "status": "passed"
@@ -8045,80 +8028,66 @@
   },
   {
     "id": "8a432b1b",
-    "object": "投幣式點唱機",
-    "why": "殺手留下一首歌給搭檔，讓她戴上耳機聽完兩人難以當面說出的告別。",
+    "object": "亮著暖黃燈的拱頂點唱機",
+    "why": "殺手在點唱機留了一首歌給搭檔，讓她戴上耳機聽完兩人難以當面說出的告別。",
     "confidence": "high",
     "size_m": [
-      0.726,
-      1.2935,
-      0.6785
+      0.748,
+      1.3306234,
+      0.708715
     ],
     "tris": [
-      8068,
-      1792,
-      216
+      9604,
+      1720,
+      240
     ],
     "materials": [
-      "Hide.Charred",
-      "Hide.Saddle",
-      "Timber.Walnut",
-      "Paint.Garnet",
-      "Steel.Cast",
-      "Metal.Grey",
-      "Cloth.Grille",
-      "Glass.Smoke",
-      "Resin.Polish",
-      "Alloy.OldNickel",
-      "Light.NeonRose",
       "Alloy.Blackened",
-      "Light.NeonMilk",
-      "Alloy.Foxed",
-      "Enamel.Carbon",
-      "Pigment.Print",
-      "Paper.Tide",
-      "Paper.Carbon",
+      "Veneer.Nut",
+      "Aluminium.Dark",
+      "Light.Room",
+      "Light.Parchment",
+      "Steel.Cast",
+      "Metal.Satin",
+      "Resin.Graphite",
+      "Nickel.Smoked",
+      "Nickel.Cold",
+      "Paper.Ivory",
+      "Alloy.Pitted",
+      "Aluminium.Hairline",
       "Paper.Aged",
-      "Paper.Return",
-      "Paint.Burgundy",
-      "Paint.Cream",
-      "Steel.Worn",
-      "Metal.BlackOxide",
-      "Resin.Moulded",
-      "Alloy.Pipe",
-      "Paint.Coal",
-      "Paint.Ivory"
+      "Resin.Cream",
+      "Enamel.Carbon",
+      "Enamel.Taillight",
+      "Alloy.OldNickel",
+      "Timber.Incision",
+      "Metal.BlackOxide"
     ],
     "seed": 2319657755,
     "status": "passed"
   },
   {
     "id": "3722c162",
-    "object": "週年紀念尋寶信封",
+    "object": "手寫「Clue One」的白信封",
     "why": "妻子失蹤後，丈夫沿著結婚週年留下的線索找下去，每一步都讓自己更可疑。",
     "confidence": "high",
     "size_m": [
-      0.197,
-      0.0116,
-      0.1875267
+      0.174,
+      0.004529,
+      0.103
     ],
     "tris": [
-      6508,
-      796,
-      212
+      6708,
+      1996,
+      376
     ],
     "materials": [
-      "Paper.Tide",
-      "Paper.Kraft",
-      "Paper.Fuzz",
       "Paper.Ivory",
-      "Enamel.Carbon",
-      "Pigment.Print",
-      "Paint.Midnight",
       "Paper.Return",
+      "Paper.Fuzz",
+      "Paper.Fold",
       "Paper.Cut",
-      "Paint.Carmine",
-      "Paint.Wine",
-      "Paint.Burgundy"
+      "Enamel.Carbon"
     ],
     "seed": 925024610,
     "status": "passed"
@@ -8985,46 +8954,37 @@
   },
   {
     "id": "243414ee",
-    "object": "公車司機帽",
+    "object": "公車司機的米色牛仔帽",
     "why": "女孩追著公車想問司機哪裡買得到那頂帽子，轉眼就目睹一場致命車禍。",
     "confidence": "high",
     "size_m": [
-      0.236941,
-      0.1194848,
-      0.2858861
+      0.319949,
+      0.150064,
+      0.3999253
     ],
     "tris": [
-      8824,
-      2156,
-      220
+      7808,
+      2260,
+      380
     ],
     "materials": [
-      "Cloth.Coal",
-      "Hide.Black",
+      "Felt.Oat",
       "Hide.Porter",
-      "Cloth.Night",
-      "Cloth.Indigo",
-      "Hide.Charred",
-      "Hide.Nap",
-      "Cloth.Ranch",
-      "Cloth.Strap",
+      "Cloth.Linen",
+      "Hide.Lining",
+      "Hide.Saddle",
+      "Nickel.Smoked",
+      "Hide.Tobacco",
       "Cloth.Binding",
-      "Alloy.Foxed",
-      "Alloy.OldNickel",
-      "Alloy.Pitted",
-      "Resin.Polish",
-      "Alloy.Tin",
-      "Wax.Thread",
-      "Cloth.Khaki",
-      "Alloy.File"
+      "Timber.Incision"
     ],
     "seed": 607393006,
     "status": "passed"
   },
   {
     "id": "853f1e20",
-    "object": "寫著註記的拍立得相紙",
-    "why": "藍納記不住剛發生的事，只能翻看相片背面的字，決定下一步該相信誰。",
+    "object": "拍下汽車旅館招牌的拍立得",
+    "why": "藍納記不住剛發生的事，只能靠拍立得和手寫的註記找回落腳處。",
     "confidence": "high",
     "size_m": [
       0.088,
@@ -9032,9 +8992,9 @@
       0.107
     ],
     "tris": [
-      9638,
-      1940,
-      324
+      8160,
+      2224,
+      340
     ],
     "materials": [
       "Paper.Ivory",
@@ -9042,8 +9002,8 @@
       "Paper.Fuzz",
       "Paper.Carbon",
       "Paper.Tide",
+      "Film.Vacancy",
       "Film.Instant",
-      "Paint.Garnet",
       "Enamel.Carbon",
       "Alloy.File",
       "Paper.Aged"
@@ -10850,33 +10810,31 @@
   },
   {
     "id": "70eb945f",
-    "object": "潛水面鏡",
-    "why": "潛水員丟下的面鏡上寫著雪梨的地址，魚爸爸靠這條線索游過大海找兒子。",
+    "object": "寫著雪梨地址的潛水面鏡",
+    "why": "潛水員掉了面鏡，鏡帶上那行雪梨地址成了魚爸爸渡海找兒子的線索。",
     "confidence": "high",
     "size_m": [
-      0.1753477,
-      0.0736074,
-      0.2007663
+      0.1901341,
+      0.0839485,
+      0.1976816
     ],
     "tris": [
-      9752,
-      2996,
-      388
+      7200,
+      1020,
+      220
     ],
     "materials": [
-      "Rubber.Soot",
-      "Paint.Midnight",
-      "Rubber.Case",
-      "Alloy.Tin",
-      "Crystal.Optical",
-      "Alloy.Pitted",
-      "Alloy.OldNickel",
-      "Steel.Cast",
-      "Alloy.File",
+      "Rubber.Reed",
+      "Resin.Citron",
+      "Rubber.Charcoal",
+      "Glass.Shield",
+      "Strap.Address",
+      "Resin.Graphite",
+      "Nickel.Smoked",
       "Metal.BlackOxide",
-      "Paint.Navy",
-      "Paint.Linseed",
-      "Paint.Primer"
+      "Aluminium.Dark",
+      "Rubber.Soot",
+      "Glass.Halo"
     ],
     "seed": 1894487135,
     "status": "passed"
@@ -10977,32 +10935,23 @@
   },
   {
     "id": "3f45e201",
-    "object": "滾入軌道的記憶珠",
+    "object": "染上藍色的金黃記憶珠",
     "why": "女孩搬家後，原本快樂的記憶也染上了思念舊家的顏色。",
     "confidence": "high",
     "size_m": [
-      0.2302728,
-      0.092,
-      0.0887008
+      0.083892,
+      0.084017,
+      0.0839998
     ],
     "tris": [
-      10014,
-      1742,
-      298
+      9106,
+      2084,
+      296
     ],
     "materials": [
-      "Metal.Stained",
-      "Resin.Polish",
-      "Alloy.Pitted",
-      "Alloy.Zinc",
-      "Paint.Aubergine",
-      "Steel.Cast",
-      "Crystal.Flint",
-      "Glass.Opal",
-      "Light.NeonMilk",
-      "Optics.Blue",
-      "Optics.Cyan",
-      "Light.Amber"
+      "Glass.Marble",
+      "Glass.Veil",
+      "Light.Ivory"
     ],
     "seed": 1061544449,
     "status": "passed"
@@ -11124,30 +11073,24 @@
   },
   {
     "id": "4305bb2f",
-    "object": "打著石膏的手臂吊帶",
-    "why": "女孩和母親在車上吵到開門跳車，手臂上的石膏成了新學期最顯眼的記號。",
+    "object": "簽滿名字的粉紅石膏",
+    "why": "女孩和母親在車上吵到開門跳車，手臂上的粉紅石膏成了新學期最顯眼的記號。",
     "confidence": "high",
     "size_m": [
-      0.3683213,
-      0.346,
-      0.1609665
+      0.3053316,
+      0.1048184,
+      0.1013515
     ],
     "tris": [
-      6212,
-      2164,
-      324
+      10530,
+      1980,
+      352
     ],
     "materials": [
-      "Stone.Gypsum",
-      "Cloth.Sacking",
-      "Cloth.Indigo",
-      "Cloth.Binding",
-      "Cloth.Night",
-      "Cloth.Wool",
-      "Cloth.Kapok",
-      "Pigment.Dry",
-      "Alloy.OldNickel",
-      "Pigment.Print"
+      "Gauze.Fuchsia",
+      "Paper.Fuzz",
+      "Gauze.Binding",
+      "Cloth.Linen"
     ],
     "seed": 1124449071,
     "status": "passed"
@@ -11302,33 +11245,26 @@
   },
   {
     "id": "bd482392",
-    "object": "馬拉松跑鞋",
+    "object": "磨舊的網布跑鞋",
     "why": "母親陪兒子練習長跑，到了馬拉松賽場，他得自己決定要不要跑下去。",
     "confidence": "high",
     "size_m": [
       0.303,
-      0.1249266,
-      0.1206584
+      0.1189953,
+      0.1162464
     ],
     "tris": [
-      8852,
-      2412,
+      9308,
+      2664,
       276
     ],
     "materials": [
-      "Rubber.Case",
-      "Hide.Raw",
-      "Cloth.Wool",
-      "Hide.Porter",
-      "Cloth.Ranch",
-      "Cloth.Jersey",
-      "Cloth.Night",
-      "Cloth.Binding",
-      "Cloth.Strap",
-      "Hide.Charred",
-      "Cloth.Duck",
-      "Alloy.Foxed",
-      "Rubber.Fretted"
+      "Rubber.Charcoal",
+      "Sport.EVA",
+      "Sport.Silver",
+      "Sport.Mesh",
+      "Sport.Blue",
+      "Cloth.Muslin"
     ],
     "seed": 3175621522,
     "status": "passed"

@@ -894,3 +894,88 @@ FINISHES.update({
     "China.Pearl":Finish("ECEFF3",.08,.54,"","slip-n",.135,86,"satinmill-mr"),
 })
 
+
+
+FINISHES.update({
+    "Print.Dill":Finish("FFF3D1",.029,.937,"pickles","washi-n",.25,126,"washi-mr"),
+    "Glass.Preserve":Sheer("E8F5E7",.23,.213,"slip","slip-n",.045,154,"slip-mr",.192),
+    "Water.Brine":Sheer("DBD274",.031,.244,"slip","slip-n",.024,145,"slip-mr",.165),
+    "Food.Dill":Finish("8EB949",.037,.66,"slip","aggregate-n",.731,57,"slip-mr"),
+    "Food.Crinkle":Finish("458534",.023,.63,"slip","aggregate-n",.84,68,"slip-mr"),
+    "Tin.Malty":Finish("D69E33",.45,.85,"slip","lacquer-n",.32,99,"satinmill-mr"),
+})
+BLENDED.update(("Glass.Preserve","Water.Brine"))
+
+
+
+FINISHES["Paper.Fold"]=Finish("E8E3E1",.001,.976,"kozo","washi-n",.23,77,"washi-mr")
+
+
+
+FINISHES["Slate.Seminar"]=Finish("F4F6FA",.001,.978,"chalktrees","slip-n",.27,2774,"slip-mr")
+
+
+
+FINISHES.update({
+    "Steel.Spun":Finish("DCDAD5",.955,.73,"satinmill","slip-n",.04,27,"satinmill-mr"),
+    "Glass.Marble":Sheer("F4F9FC",.38,.084,"","",.02,57,"satinmill-mr",.227),
+    "Glass.Veil":Sheer("FFFFF7",.068,.314,"memories","",.02,57,"satinmill-mr",.772),
+})
+BLENDED.update(("Glass.Marble","Glass.Veil"))
+EMITTERS["Glass.Veil"]=[1.,1.,1.]
+EMISSIVE_MAPS["Glass.Veil"]="memories"
+OPTICAL["Glass.Veil"]={"KHR_materials_emissive_strength":{"emissiveStrength":1.46}}
+
+
+
+FINISHES.update({
+    "Gauze.Fuchsia":Finish("FFF4EE",0,.977,"autographs","mesh-n",.47,274,"mesh-mr"),
+    "Gauze.Binding":Finish("EE548A",0,.981,"slip","twill-n",.87,97,"twill-mr"),
+})
+
+
+
+FINISHES.update({
+    "Sport.Mesh":Finish("F5F6F3",.008,.964,"airmesh","mesh-n",.51,66,"mesh-mr"),
+    "Sport.EVA":Finish("F8F5EC",.007,.975,"slip","felt-n",.27,87,"felt-mr"),
+    "Sport.Silver":Finish("B7C1CB",.239,.839,"slip","hide-n",.31,131,"slip-mr"),
+    "Sport.Blue":Finish("265587",.081,.897,"slip","hide-n",.42,104,"slip-mr"),
+    "Felt.Oat":Finish("E3D4B4",.009,.98,"slip","felt-n",.88,163,"felt-mr"),
+})
+
+
+
+FINISHES["Film.Vacancy"]=Finish("FFF5E5",.014,.95,"vacancy","instant-n",.24,77,"instant-mr")
+
+
+
+FINISHES.update({
+    "Earth.Adobe":Finish("DFAD63",.005,.966,"slip","aggregate-n",1.08,941,"aggregate-mr"),
+    "Earth.Toe":Finish("BF8B50",.013,.96,"slip","aggregate-n",1,398,"aggregate-mr"),
+    "Resin.Azurite":Finish("1958C7",.045,.926,"slip","slip-n",.32,82,"felt-mr"),
+    "Resin.Ultramarine":Finish("174188",.055,.8,"slip","slip-n",.18,74,"satinmill-mr"),
+    "Alloy.Lapis":Finish("2651B0",.56,.85,"satinmill","slip-n",.16,41,"satinmill-mr"),
+})
+
+
+
+# Round 09. Suiting, sound equipment and satin steel share existing grain maps.
+FINISHES.update({
+    "Luggage.Midnight": Finish("353A42",0,.98,"twill","twill-n",.86,133,"twill-mr"),
+    "Wire.Voile": Finish("474243",.21,.89,"mesh","mesh-n",.51,100,"mesh-mr"),
+    "Steel.Vault": Finish("E4E2DC",.93,.74,"satinmill","slip-n",.097,246,"satinmill-mr"),
+    "Stone.Quartz": Finish("998E7D",.02,.92,"aggregate","aggregate-n",1.09,81,"aggregate-mr"),
+})
+
+
+FINISHES.update({
+    "Light.Lining":Finish("FFDC98",.09,.75,"insideglow","twill-n",.21,464,"twill-mr"),
+    "Light.Satin":Finish("9B7651",.03,.91,"insideglow","twill-n",.44,464,"twill-mr"),
+    "Glass.Honey":Sheer("FFBD60",.1,.254,"slip","slip-n",.23,376,"slip-mr",.183),
+})
+BLENDED.add("Glass.Honey")
+for _shade,_strength in (("Light.Lining",3.4),("Light.Satin",.78)):
+    EMITTERS[_shade]=[1.,1.,1.]
+    EMISSIVE_MAPS[_shade]="insideglow"
+    OPTICAL[_shade]={"KHR_materials_emissive_strength":{"emissiveStrength":_strength}}
+

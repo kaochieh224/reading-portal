@@ -4,7 +4,7 @@ import os,json,sys,glob,base64,zlib,numpy as np
 from concurrent.futures import ProcessPoolExecutor
 def parse(q):
     b=base64.b64decode(q['d']); n=q['n']; w=2 if n<65536 else 4
-    return [np.frombuffer(b,'u1',n*t,o*n).reshape(n,t)[:,:s] for o,t,s in((0,8,6),(8,4,3),(12,4,4),(16,4,3),(20,4,4))],np.frombuffer(b,'<u%d'%w,q['i'],24*n).astype(np.int64)
+    return [np.frombuffer(b,'u1',n*t,o*n).reshape(n,t)[:,:s] for o,t,s in((0,8,6),(8,4,3),(12,4,4),(16,4,4),(20,4,4))],np.frombuffer(b,'<u%d'%w,q['i'],24*n).astype(np.int64)
 def planes(a,w):  # a: n×k 整數，w 位元組寬；逐頂點差值後拆成位元組平面
     d=np.diff(a,axis=0,prepend=np.zeros((1,a.shape[1]),a.dtype)); 
     d=((d.astype(np.int64)+(1<<(8*w-1)))%(1<<(8*w)))-(1<<(8*w-1)); z=np.where(d>=0,2*d,-2*d-1).astype(np.uint32)
