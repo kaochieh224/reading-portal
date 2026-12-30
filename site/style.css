@@ -150,3 +150,85 @@ body.fade::before{opacity:1}
 @media (max-width:760px){#ch button,#lbtn,#wbtn{height:40px;line-height:40px}#wbtn{order:1}#wn{left:16px}#skip{right:16px}#busy{left:16px}#worlds{padding:12px 16px 28px}}
 .sym{margin:16px 0 0;font-size:15px;line-height:1.6}
 .sym b{display:block;font-weight:700}
+
+/* 裂縫介面：只留文字，沒有面板、沒有白底 */
+body.magic header,body.magic #panel,body.magic #list,body.magic #worlds,body.magic #count{display:none!important}
+#sg{position:fixed;inset:0;z-index:9;pointer-events:none;font-family:"Noto Serif TC","Songti TC","PMingLiU",serif;color:#f6ead6;text-shadow:0 0 14px #000,0 1px 3px #000c;user-select:none;-webkit-user-select:none}
+#sgv{position:absolute;inset:0}
+body[data-sg="w"] #sgv,body[data-sg="g"] #sgv{pointer-events:auto;touch-action:none}
+body[data-sg="g"] #sg{touch-action:none}
+#sgh{position:absolute;inset:0}
+.sgb{position:absolute;left:0;top:0;padding:0;background:none;border:0;color:inherit;text-decoration:none;cursor:pointer;pointer-events:auto;font:inherit;text-align:center;touch-action:none}
+.sgb:focus-visible{outline:1px solid #ffc88a;outline-offset:4px}
+.sgk{cursor:grab}
+.sgk:active{cursor:grabbing}
+.lb{position:absolute;left:50%;top:100%;transform:translateX(-50%);white-space:nowrap;font-weight:700;font-size:16px;line-height:1.35;pointer-events:none}
+.lb kbd,#sgx kbd{font:400 13px/1 "Noto Sans TC",sans-serif;color:#d8c3a2;margin-left:9px;border:0;opacity:.85}
+.lb small{font-weight:400;font-size:14px;margin-left:6px;color:#d8c3a2}
+.sgw .lb{transition:color .2s;font-size:15px}
+.sgw.no .lb{color:#b3a48d;font-weight:400}
+.sgw.on .lb{color:#fff}
+.sgw.here .lb::after{content:"　你在這裡";font-weight:400;font-size:13px;color:#ffb469}
+.sgy .lb{color:#cdbb9c}
+.sgy.on .lb{color:#fff}
+.sga .lb{font-weight:400;font-size:14px;color:#d8c3a2;line-height:1.45;padding-top:4px}
+.sga .lb b{display:block;font-size:18px;color:#fff}
+#sgn{position:absolute;opacity:0;transition:opacity .5s .25s}
+#sgn b{display:block;font-weight:700}
+body[data-sg="w"] #sgn{opacity:1;left:50%;top:50%;transform:translate(-50%,-50%);width:min(420px,60vw);text-align:center}
+body[data-sg="w"] #sgn b{font-size:30px;line-height:1.3}
+body[data-sg="w"] #sgn span{display:block;font-size:16px}
+body[data-sg="w"] #sgn small{display:block;margin-top:8px;font-size:15px;color:#ffc88a}
+body[data-sg="d"] #sgn{opacity:1;left:66.5vw;top:14vh;width:28.5vw;max-width:470px}
+body[data-sg="d"] #sgn i{font-style:normal;font-size:15px;color:#ffc88a}
+body[data-sg="d"] #sgn b{font-size:clamp(24px,2.35vw,38px);line-height:1.3;margin:6px 0 4px;text-wrap:balance;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+body[data-sg="d"] #sgn span{display:block;font-size:16px;color:#e4d6bf}
+body[data-sg="d"] #sgn .st{font-family:"Noto Sans TC",sans-serif;font-size:15.5px;line-height:1.65;margin:2px 0 10px;color:#efe2cc}
+body[data-sg="d"] #sgn p{margin:16px 0 0;font-size:16px;line-height:1.7;color:#efe2cc}
+body[data-sg="d"] #sgn em{display:block;font-style:normal;font-weight:700;color:#fff}
+#sgi{position:absolute;left:50%;top:4.2vh;transform:translateX(-50%);width:min(330px,56vw);opacity:0;visibility:hidden;transition:opacity .5s .4s}
+body[data-sg="g"] #sgi{opacity:1;visibility:visible;pointer-events:auto}
+#sgq{width:100%;border:0;background:none;outline:0;color:#fff;font:700 24px/1.6 "Noto Serif TC","Songti TC",serif;text-align:center;text-shadow:inherit;caret-color:#c98bff;user-select:text;-webkit-user-select:text}
+#sgq::placeholder{color:#f6ead6a8;font-weight:400;font-size:19px}
+#sgc{position:absolute;left:50%;bottom:2.6vh;transform:translateX(-50%);width:min(980px,96vw);overflow-x:auto;white-space:nowrap;scrollbar-width:none;opacity:0;visibility:hidden;transition:opacity .5s .5s;text-align:center;-webkit-mask-image:linear-gradient(90deg,#0000,#000 18%,#000 82%,#0000);mask-image:linear-gradient(90deg,#0000,#000 18%,#000 82%,#0000);padding:4px 22%}
+#sgc::-webkit-scrollbar{display:none}
+body[data-sg="g"] #sgc{opacity:1;visibility:visible;pointer-events:auto}
+#sgc button{padding:8px 15px;font-size:17px;color:#c9b899;transition:color .3s;text-shadow:inherit}
+#sgc button small{font-size:13px;margin-left:6px;opacity:.8}
+#sgc button:hover{color:#fff}
+#sgc button.on{color:#fff;font-weight:700;text-shadow:0 0 16px #b45cff,0 1px 3px #000}
+#sgc p{margin:0;font-size:17px}
+#sgx{position:absolute;right:28px;top:24px;font-size:17px;font-weight:700;padding:8px 0;opacity:0;visibility:hidden;transition:opacity .4s;text-shadow:inherit}
+body:not([data-sg=""]).magic #sgx{opacity:1;visibility:visible;pointer-events:auto}
+#sgt{position:absolute;bottom:20.6vh;transform:translateX(-50%);font-size:15px;color:#d8c3a2;white-space:nowrap;opacity:0;transition:opacity .4s}
+#sgt.hot{color:#fff;font-weight:700}
+body[data-sg="d"] #sgt{opacity:1}
+body[data-sg="w"] #sec,body[data-sg="g"] #sec,body[data-sg="w"] #title,body[data-sg="g"] #title,body[data-sg="w"] #wn,body[data-sg="g"] #wn{opacity:0!important}
+body.magic #title,body.magic #wn b,body.magic #sec{font-family:"Noto Serif TC","Songti TC",serif}
+body.magic #title{bottom:28px;font-size:30px}
+body.magic #tip{background:none;box-shadow:none;color:#fff;font-family:"Noto Serif TC",serif;font-weight:700;text-shadow:0 0 12px #000,0 0 4px #000,0 1px 3px #000}
+body.magic #tip small{color:#ffc88a}
+body.magic #toast{background:none;font-family:"Noto Serif TC",serif;font-weight:700;font-size:18px;bottom:22vh;text-shadow:0 0 18px #000,0 0 6px #000,0 1px 3px #000}
+@media (max-aspect-ratio:9/10){
+  body.magic #title{bottom:auto;top:20px;font-size:24px}
+  body.magic #sec,body.magic #wn{bottom:auto;top:20px}
+  .sgw .lb{font-size:12px;white-space:normal;width:78px;line-height:1.25}
+  .sgw.here .lb::after{content:none}
+  body[data-sg="w"] #sgn b{font-size:24px}
+  body[data-sg="w"] #sgn span,body[data-sg="w"] #sgn small{font-size:14px}
+  .sgy .lb{font-size:14px}.sgy .lb small{display:none}
+  .lb kbd,#sgx kbd{display:none}
+  #sgx{right:16px;top:12px}
+  #sgi{top:16px;left:16px;transform:none;width:70vw}
+  #sgq{text-align:left;font-size:20px}
+  body[data-sg="d"] #sgn{left:16px;right:16px;width:auto;top:auto;bottom:36.5vh;max-width:none}
+  body[data-sg="d"] #sgn b{font-size:22px;-webkit-line-clamp:2}
+  body[data-sg="d"] #sgn i{font-size:13px}
+  body[data-sg="d"] #sgn span{font-size:14px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+  body[data-sg="d"] #sgn p{margin-top:6px;font-size:14px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .sga .lb{font-size:12px;padding-top:2px;line-height:1.3}.sga .lb b{font-size:14px}
+  #sgt{bottom:15.4vh;font-size:13px;max-width:94vw;overflow:hidden;text-overflow:ellipsis}
+}
+#sgs{position:absolute;left:50%;bottom:5vh;transform:translateX(-50%);font-size:15px;color:#d9c8f2;opacity:0;transition:opacity .5s;pointer-events:none}
+body.rip #sgs{opacity:.85;transition-delay:.8s}
+body.rip #sgi,body.rip #sgc,body.rip #sgn{opacity:0!important}
