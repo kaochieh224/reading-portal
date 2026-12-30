@@ -979,3 +979,61 @@ for _shade,_strength in (("Light.Lining",3.4),("Light.Satin",.78)):
     EMISSIVE_MAPS[_shade]="insideglow"
     OPTICAL[_shade]={"KHR_materials_emissive_strength":{"emissiveStrength":_strength}}
 
+
+FINISHES.update({
+    "Print.Delicate":Finish("FFE7D3",0,.916,"delicate","washi-n",.36,174,"washi-mr"),
+    "Board.Flute":Finish("B18F64",0,.961,"kozo","washi-n",.47,278,"washi-mr"),
+    "Paper.Gum":Finish("AD783E",.04,.76,"slip","slip-n",.22,176,"slip-mr"),
+})
+
+FINISHES.update({
+    "Paper.Diction":Finish("FFFCED",.002,.916,"shortscript","washi-n",.34,226,"washi-mr"),
+    "Wire.Speech":Finish("B4BDC3",.77,.83,"satinmill","mesh-n",.91,58,"mesh-mr"),
+})
+
+FINISHES.update({
+    "Glass.Compact":Finish("C6CCCC",.937,.354,"lacquer","lacquer-n",.059,149,"slip-mr"),
+})
+
+FINISHES.update({
+    "Hide.Itinerary":Finish("FFF9E9",.048,.884,"journey","pullup-n",.56,249,"pullup-mr"),
+    "Hide.Ochre":Finish("C5844E",.02,.971,"pullup","pullup-n",.46,181,"pullup-mr"),
+    "Mortar.Lilac":Finish("CEA1DB",.008,.973,"slip","aggregate-n",.56,391,"aggregate-mr"),
+    "Paint.Vacation":Finish("B389C5",.06,.902,"slip","lacquer-n",.271,384,"slip-mr"),
+    "Paint.Custard":Finish("F2CC63",.061,.865,"slip","lacquer-n",.212,321,"slip-mr"),
+})
+
+FINISHES.update({
+    "Copper.Diver":Finish("FFBD9E",.81,.957,"oxide","oxide-n",.52,231,"oxide-mr"),
+    "Scale.Verdigris":Finish("66A693",.27,.941,"aggregate","aggregate-n",.82,89,"aggregate-mr"),
+})
+
+FINISHES.update({
+    "Cloth.Armour":Finish("757C52",.001,.98,"twill","twill-n",.928,131,"twill-mr"),
+    "Cloth.Ranger":Finish("545B3B",.002,.96,"twill","twill-n",.86,97,"twill-mr"),
+    "Glass.Ballistic":Sheer("BFCFC8",.16,.245,"handling","slip-n",.029,541,"slip-mr",.167),
+})
+BLENDED.add("Glass.Ballistic")
+
+FINISHES.update({
+    "Earth.Regolith":Finish("B5643F",0,.97,"aggregate","aggregate-n",1.13,233,"aggregate-mr"),
+    "Earth.Furrow":Finish("8B442A",0,.99,"aggregate","aggregate-n",1.19,177,"aggregate-mr"),
+})
+
+FINISHES.update({
+    "Print.Rotor":Finish("FFFFFA",.48,.876,"faceplate","lacquer-n",.19,177,"satinmill-mr"),
+})
+
+FINISHES.update({
+    "Tin.Kiszone":Finish("EEE1BF",.005,.96,"kiszone","washi-n",.39,267,"washi-mr"),
+    "Reed.Tar":Finish("54382A",.101,.81,"timber","timber-n",.48,232,"slip-mr"),
+    "Reed.Pitch":Finish("372920",.127,.865,"pullup","pullup-n",.59,232,"slip-mr"),
+    "Reed.Shine":Finish("85593A",.089,.897,"timber","timber-n",.39,196,"slip-mr"),
+})
+
+FINISHES.update({
+    "Liquid.Neon":Sheer("B5FA16",.029,.23,"slip","slip-n",.022,37,"slip-mr",.82),
+    "Glass.Vial":Sheer("F0F9EB",.16,.12,"handling","slip-n",.03,94,"slip-mr",.147),
+})
+BLENDED.update(("Glass.Vial","Liquid.Neon"))
+EMITTERS["Liquid.Neon"]=[.233,.46,.007]
