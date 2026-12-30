@@ -250,3 +250,4 @@ body.paper[data-sg=""] #sec span:nth-child(2)::before{background:#17171780}
 body.paper[data-sg=""] #sgh :is(kbd,small){color:#4a4238;opacity:1}
 body.paper #sgt,body.paper .sga .lb,body.paper .lb kbd{color:#f0e2cb}
 @media (max-width:760px){body.magic #sec,body.magic #wn{bottom:auto;top:18px}} /* 小視窗：地名移到上方，不跟下方按鈕重疊 */
+@media (max-width:760px){.lb kbd{display:none}body.paper[data-sg=""] :is(#sec,#wn){background:#f4f1eae6;padding:4px 10px;margin-left:-10px}}
