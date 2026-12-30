@@ -40,7 +40,7 @@ export function makeHolo({ S, RM, uT, nz }) {
 
   /* 光束：從物件到投影的近側邊與遠側邊各一片 */
   const bg = new THREE.BufferGeometry(), bp = new THREE.Float32BufferAttribute(new Float32Array(18), 3); bp.setUsage(THREE.DynamicDrawUsage); bg.setAttribute('position', bp); bg.setAttribute('b', new THREE.Float32BufferAttribute([0, 0, 1, 1, -1, 1, 1, 1, 1, 0, 0, .4, 1, -1, .4, 1, 1, .4], 3));
-  const bk = uniform(0), br = uniform(0), beam = new THREE.Mesh(bg, mat(Fn(() => { const b = attribute('b', 'vec3'), al = max(b.x, .001), ac = b.y.div(al), n = nz(vec2(ac.mul(.55).add(uT.mul(.013)), uT.mul(.02).add(.3))).mul(.7).add(nz(vec2(ac.mul(2.1).sub(uT.mul(.021)), .7)).mul(.5)), f = pow(n, 2.2).mul(1.5).mul(smoothstep(1, .86, abs(ac))).mul(al.oneMinus().mul(.85).add(.15)).mul(smoothstep(0, .05, al)).mul(smoothstep(0, .12, bk.mul(1.12).sub(al))), fl = nz(vec2(uT.mul(1.7), .2)).mul(.25).add(.85); return vec4(vec3(.44, .33, .82).mul(f).mul(fl).mul(b.z).mul(mix(float(.40), float(.16), br)), f.mul(b.z).mul(mix(float(.08), float(.26), br))); })())); beam.renderOrder = 6.5; beam.frustumCulled = false; beam.visible = false; S.add(beam);
+  const bk = uniform(0), br = uniform(0), beam = new THREE.Mesh(bg, mat(Fn(() => { const b = attribute('b', 'vec3'), al = max(b.x, .001), ac = b.y.div(al), n = nz(vec2(ac.mul(.55).add(uT.mul(.013)), uT.mul(.02).add(.3))).mul(.7).add(nz(vec2(ac.mul(2.1).sub(uT.mul(.021)), .7)).mul(.5)), f = pow(n, 2.2).mul(1.5).mul(smoothstep(1, .86, abs(ac))).mul(al.oneMinus().mul(.85).add(.15)).mul(smoothstep(0, .05, al)).mul(smoothstep(0, .12, bk.mul(1.12).sub(al))), fl = nz(vec2(uT.mul(1.7), .2)).mul(.25).add(.85); return vec4(vec3(.44, .33, .82).mul(f).mul(fl).mul(b.z).mul(mix(mix(float(.40), float(.16), br.min(1)), float(.07), br.sub(1).max(0))), f.mul(b.z).mul(mix(mix(float(.08), float(.26), br.min(1)), float(.80), br.sub(1).max(0)))); })())); beam.renderOrder = 6.5; beam.frustumCulled = false; beam.visible = false; S.add(beam);
 
   function draw(un) { // 依實際大小重畫，讓字保持清楚
     const q = Math.min(3, Math.max(1, un * st.w / w * Math.min(2, devicePixelRatio || 1))), W = Math.ceil(w * q), H = Math.ceil(h * q); if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; tx.dispose(); tx = mk(); T.value = tx; } g.setTransform(q, 0, 0, q, 0, 0); g.clearRect(0, 0, w, h); layout(g, info, w, st.k, st.tall, true, st.cut); tx.needsUpdate = true; asp.value.set(w, h);
@@ -48,7 +48,7 @@ export function makeHolo({ S, RM, uT, nz }) {
   const st = { t: 0, w: 5.5, h: 5, x: 0, y: 0, k: 1, tall: false, cut: 9, on: false }, v = new THREE.Vector3(), CN = [[-.5, .5], [-.5, -.5], [.5, .5], [.5, -.5]];
   return {
     st, panel, beam,
-    bright(k) { br.value = k; }, // 明亮的世界把光束調淡、多遮一點背景，免得變成一片白
+    bright(k) { br.value = k; }, // 明亮的世界把光束調淡、多遮一點背景，免得變成一片白；2 是白紙底，光束改成深色
     show(i) { info = i; key = ''; st.t = 0; const n = ++ver, s = Object.values(i).flat(3).map(q => typeof q === 'object' && q ? Object.values(q).join('') : q || '').join('') + '導演年份類型主題作者'; Promise.all([`400 20px ${SANS}`, `700 20px ${SANS}`, `700 40px ${SERIF}`].map(f => document.fonts.load(f, s))).then(() => { if (n === ver) key = ''; }, () => { }); },
     /* 排版並回傳高度（單位同場景）；maxH 放不下時先縮字，再拿掉物件說明 */
     measure(uw, maxH, un, tall) {

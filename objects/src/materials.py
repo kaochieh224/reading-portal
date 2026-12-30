@@ -810,3 +810,34 @@ FINISHES.update({
     "Silk.Selvedge":Finish("9570AA",.023,.95,"slip","twill-n",.57,84,"twill-mr"),
 })
 BLENDED.add("Silk.Lilac")
+
+FINISHES.update({
+    "Felt.Crimson":Finish("B03941",.011,.976,"slip","mohair-n",.83,161,"mohair-mr"),
+    "Felt.Cuff":Finish("8D303A",.005,.957,"slip","twill-n",.7,68,"mohair-mr"),
+    "Print.Islands":Finish("FDFBF3",.014,.72,"islandpass","slip-n",.082,86,"satinmill-mr"),
+    "Resin.Cream":Finish("DAD8C8",.02,.75,"slip","slip-n",.13,43,"satinmill-mr"),
+})
+
+
+FINISHES.update({
+    "Cast.Sand":Finish("B68A6E",.73,.95,"steel","steel-n",.79,121,"steel-mr"),
+    "Fur.Russet":Finish("684630",.01,.99,"mohair","mohair-n",1.27,201,"mohair-mr"),
+    "Fur.Coffee":Finish("453229",0,1,"mohair","mohair-n",1.4,236,"mohair-mr"),
+    "Fur.Sable":Finish("957566",0,.99,"mohair","mohair-n",1.04,171,"mohair-mr"),
+    "Enamel.Lane":Finish("41324E",.31,.54,"slip","slip-n",.23,137,"satinmill-mr"),
+    "Carpet.Madder":Finish("F9DECC",0,.99,"madder","mohair-n",1.2,130,"mohair-mr"),
+})
+
+
+FINISHES.update({
+    "Print.Soup":Finish("FDF6E2",.012,.921,"souppress","washi-n",.38,129,"washi-mr"),
+    "Print.Screen":Finish("E4DBC2",.012,.95,"souppress","twill-n",.87,143,"twill-mr"),
+})
+
+
+FINISHES.update({
+    "Tin.Rosette":Finish("E6D4BD",.33,.86,"rosette","slip-n",.36,181,"satinmill-mr"),
+    "Ink.Rosette":Finish("F4E1AB",.012,.979,"rosette","washi-n",.42,71,"washi-mr"),
+    "Tin.Marmalade":Finish("C75D2F",.43,.96,"slip","sheetiron-n",.31,144,"satinmill-mr"),
+})
+

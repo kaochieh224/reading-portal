@@ -40,7 +40,7 @@
     "d79e9c7c"
   ],
   "sha256": {
-    "qa/batch-12.jpg": "1315c21edc39578dec9cbeea136c13bbefa9fa611059eb19fe33a106c209bca2",
+    "qa/batch-12.jpg": "4eeb588fcebc460d694dd837967c591e81ac456baaf506901878a9532f41636f",
     "textures/aggregate-mr.png": "25e3e12c44547ac6652d0e1b4b69e0eb0cd7ef57e4a7f429d26b3da04d66e0af",
     "textures/aggregate-n.png": "02b2047d5a5e437fb7aae6d9685ec433fbca09ff8a79f342e40619db665fa0f7",
     "textures/aggregate.png": "d6add008b726a877e89b9750cd2f3d3112b4638821d3df24e43f676db9d06794",
@@ -59,6 +59,7 @@
     "textures/grain-n.png": "68cba55d221550a742ab55644c1b2b0950de27b559cfa488ee208ff8963c19cd",
     "textures/grain.png": "eb527dce0e3337dc77f388c9bcef36cc0b350a8863ce1ac7a574a15e9b1008f7",
     "textures/hackle.png": "7a7e65cb4e57ee16590180857fb91ddd8b9e95a0eb128c485cb53a3df85a7590",
+    "textures/handling-mr.png": "2e705955be1eee8024e0439005d6c47c8a4c82c614f38f6ccaf79f69d04a49c8",
     "textures/handling.png": "217695f621f23759bbd59ab2429fb8d1f2d31c010231c2bec9e4fcfd2519bc01",
     "textures/hide-mr.png": "df4af261f64d0cda3b0af5bdbd890c9c276af95232f749d4e92f79f65664b77d",
     "textures/hide-n.png": "76a7ce8af36f1b6d11f90da7a548741fc0132c87007c659e28b405a93ac96c75",
@@ -163,8 +164,8 @@
     "62739521/why.txt": "9aef6a3d3574a83a982a3d8458160fb9beb95fce3aaedf9137b3dae6075b16c5",
     "cbc8a377/cbc8a377.glb": "2455bbcba91cff0e9b1d991d01eb01f3ff6d8d263bf4796f8a4aff6ea726f644",
     "cbc8a377/why.txt": "0956b7f72bede6162e38c27079bf2eedb4a2797e3769ca6b5c9cb37448ae90f3",
-    "b9e71235/b9e71235.glb": "3dfc0f3d1e360c0317ee1982cfe575248aa4143423819de70126ee0a78b23190",
-    "b9e71235/why.txt": "5f27c277f05a4e6f7a52a2e98fc6989dab505f6f9d226554f6617c85f8445f95",
+    "b9e71235/b9e71235.glb": "4cef72b35cc16aca97172c9d442ada8d8d8c26b18ba927cc021fdff6a40e8dde",
+    "b9e71235/why.txt": "8ded0a6b39e8d06d5aa01e883c13461c0a4863da2a391b021e437c42d2fe3ff9",
     "af5041af/af5041af.glb": "6dc68ea3b650f19ae096ae92500f84d84161c3a69063dc3780ba386b77306143",
     "af5041af/why.txt": "690cc3e10be2ec0d43ede6317a3bb8a90e23e6b7f32db1e692b822370b8ca7b9",
     "d79e9c7c/d79e9c7c.glb": "c867fa850345a5cc9d0b438ec8c6e5c8e58824353b96248af44a3145d012b7fe",
