@@ -489,6 +489,80 @@ def flannel():
     pbr("flannel",dye,.28*weft+.23*grain-.17*(a+b),.84+.049*N(50)+.04*grain,intensity=.49)
 
 
+def instant():
+    """A fictitious roadside motel from a hand-drawn perspective grid, with dye fade."""
+    from PIL import ImageFilter
+    x,y,N=layers()
+    rng=np.random.default_rng(4521)
+    im=Image.new("RGB",(512,512),(138,161,167))
+    ink=ImageDraw.Draw(im)
+    for i in range(180):
+        g=int(152+i*.27)
+        ink.line((0,i,511,i),(g-29,g-10,g))
+    ink.polygon([(0,253),(61,180),(152,192),(197,151),(300,192),(511,137),
+                 (511,419),(0,433)],(81,83,71))
+    ink.rectangle((-1,382,514,512),(102,93,82))
+    ink.polygon([(-18,78),(540,215),(540,364),(-18,457)],(196,174,139))
+    def bay(u,v):return (int(532-592*u),int(207-142*u+v*(173+204*u)))
+    def plane(a,b,c,d,colour):
+        ink.polygon([bay(a,b),bay(c,b),bay(c,d),bay(a,d)],colour)
+    for a,b in [(0,.12),(.93,1.05)]:
+        plane(-.1,a,1.1,b,(53,47,37))
+        plane(-.1,a+.02,1.1,a+.06,(109,54,35))
+    for a,c in ((.01,.19),(.19,.47),(.47,.912)):
+        def block(u,v,r,s,col):plane(a+(c-a)*u,v,a+(c-a)*r,s,col)
+        block(.087,.26,.381,.925,(64,51,37))
+        block(.1,.28,.36,.899,(121,51,36))
+        block(.207,.478,.266,.515,(197,159,107))
+        block(.31,.598,.333,.623,(221,196,144))
+        block(.46,.244,.951,.772,(48,48,37))
+        block(.489,.266,.931,.741,(42,60,58))
+        for j in range(24):
+            u=.49+j*.0181
+            h=int(rng.integers(57,103))
+            block(u,.287,u+.0155,.67,(h-12,h+4,h))
+        for u in [.601,.714,.846]:
+            block(u,.257,u+.012,.768,(29,35,31))
+        block(.45,.74,.96,.78,(105,78,51))
+        block(.002,.163,.039,.971,(52,49,42))
+        block(-.012,.87,.047,1.013,(138,75,47))
+        block(.068,.167,.193,.194,(251,213,138))
+    ink.polygon([(0,465),(511,381),(511,395),(0,493)],(172,147,103))
+    ink.polygon([(0,35),(511,173),(511,218),(0,97)],(75,42,35))
+    ink.polygon([(0,38),(511,175),(511,186),(0,55)],(144,74,48))
+    ink.line((107,-2,137,55,298,88,449,67,523,25),(55,53,48),3)
+    im=im.filter(ImageFilter.GaussianBlur(1.24))
+    grain=N(512)
+    base=np.asarray(im).astype(float)+grain[:,:,None]*5.2
+    bleed=ramp(.3,1.0,np.maximum(abs(x-.45)*1.75,abs(y-.53)*1.85)+N(21)*.054)
+    base=mix(base,(188,132,97),bleed*.36)
+    base=mix(base,(170,174,149),.08+.06*grain)
+    shine=ramp(1.37,2.16,.92*N(6)+N(31)*.21+.14*grain)
+    pbr("instant",base,.036*grain+.04*N(17),.31+.074*shine+.052*N(4)+.037*grain,
+        intensity=.41,wrap=False)
+
+
+def nacre():
+    """Growth stops and interrupted spiral colour bands, longitudinal UV follows the coil."""
+    u,v,N=layers()
+    powder=N(512)
+    rib=v+.023*np.sin(TAU*u)+.005*N((5,3))+.00098*N(32)
+    line=np.sin(TAU*42*rib)*.5+np.sin(TAU*119*rib)*.29+np.sin(TAU*9*rib)*.16
+    a=u+.005*N(7)+.0019*N(21)+.00091*powder
+    mask=np.zeros_like(u)
+    for center,t in ((.021,.016),(.087,.012),(.162,.043),(.318,.018),(.39,.009),
+                     (.54,.04),(.68,.026),(.789,.011),(.872,.031),(.937,.014)):
+        mask+=1-ramp(.69*t,t,abs(a-center))
+    missing=ramp(.33,1.91,N((147,11))+.53*N((24,7))+.21*N(32))
+    mask=np.minimum(mask,1)*(.98-.59*missing)
+    base=mix((212,178,129),(88,41,21),mask)
+    fade=ramp(.01,1.5,N(7)+N(29)*.19)
+    stain=mix(base,(233,221,193),.3*fade)
+    colour=stain*(.924+.11*line+.033*N(24)+.021*powder)[:,:,None]
+    pbr("nacre",colour,.32*line+.067*N(53)+.04*powder,.51+.073*line+.14*fade-.06*mask,
+        intensity=.48)
+
+
 if __name__=="__main__":
     stock()
     skins()
@@ -506,3 +580,5 @@ if __name__=="__main__":
     opal()
     roast()
     flannel()
+    instant()
+    nacre()

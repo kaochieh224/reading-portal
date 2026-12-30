@@ -153,3 +153,51 @@ def garment(p,mat,stations,n=(26,13,6),steps=(3,2,1),fold=.051,phase=0,base=Fals
     mottled(item,lambda x,y,z:.29+.23*cos(x*.029+y*.004)+.16*sin(y*.035+z*.013),(.6,.53,.46))
     return item
 
+
+def perforated_wheel(p,c,ri,ro,h,holes,radius,mat,edge,axis=Y,phase=0,blank=0):
+    """A punched annulus with evenly spaced bores. Radius is measured to the through wall."""
+    from parts import Part, stitch
+    if p.far:return p.r(mat,c,ro,ri,h,axis,n=10)
+    q=p.q(4,2,1)
+    sectors=holes+blank
+    mesh=Part("perforated ring",mat,42)
+    loc=frame(c,axis)
+    nodes={}
+    def rim(k,v,side):
+        key=(k%(sectors*q),v,side)
+        if key not in nodes:
+            a=phase+TAU*k/(sectors*q)
+            r=ri+(ro-ri)*v/q
+            nodes[key]=mesh.vertex(loc(r*cos(a),r*sin(a),side*h*.5))
+        return nodes[key]
+    loop=([(i,0) for i in range(q)]+[(q,i) for i in range(q)]+
+          [(q-i,q) for i in range(q)]+[(0,q-i) for i in range(q)])
+    for sector in range(holes):
+        a=phase+TAU*(sector+.5)/sectors
+        walls=[]
+        for side in SIGNS:
+            edge_ids=[rim(q*sector+j,k,side) for j,k in loop]
+            opening=[]
+            inset=[]
+            for j,k in loop:
+                u,v=j/q-.5,k/q-.5
+                d=hypot(u,v)
+                def node(rad,y):
+                    r=(ro+ri)*.5+rad*v/d
+                    t=rad*u/d
+                    return mesh.vertex(loc(r*cos(a)-t*sin(a),r*sin(a)+t*cos(a),side*y))
+                opening.append(node(radius*1.068,h*.5))
+                if p.near:inset.append(node(radius,h*.357))
+            stitch(mesh,edge_ids,opening,mat)
+            if inset:stitch(mesh,opening,inset,edge)
+            walls.append(inset or opening)
+        stitch(mesh,*walls,edge)
+    for sector in range(holes,sectors):
+        for side in SIGNS:
+            for j in range(q):
+                for k in range(q):
+                    mesh.face(tuple(rim(sector*q+j+a,k+b,side) for a,b in ((0,0),(1,0),(1,1),(0,1))))
+    for v in (0,q):
+        stitch(mesh,[rim(i,v,-1) for i in range(q*sectors)],[rim(i,v,1) for i in range(q*sectors)],edge)
+    return p.put(mesh)
+

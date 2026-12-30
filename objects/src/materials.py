@@ -360,3 +360,15 @@ OPTICAL["Ice.Clear"]={
         "attenuationColor":[.75,.90,.91]}
 }
 FINISHES["Vinyl.Groove"]=Finish("202024",.24,.38,"","slip-n",.07,280,"slip-mr")
+
+FINISHES["Film.Instant"]=surface("instant",0,.68)
+
+FINISHES["Shell.Banded"]=surface("nacre",0,.74)
+FINISHES["Shell.Lip"]=Finish("DCC9A7",.09,.45,"","slip-n",.13,20,"slip-mr")
+FINISHES["Plume.Heron"]=Finish("A1ABB6",0,.87,"","velvet-n",.56,78,"velvet-mr")
+
+# Sun-bleached latex, transparent at thin points but a diffuse silhouette at this scale.
+for suffix, color in {"Claret":"933F4B", "Pear":"927B39", "Sage":"617566",
+                      "Indigo":"435677", "Haze":"927994", "Poppy":"B36141"}.items():
+    FINISHES["Latex."+suffix]=Finish(color,.07,.39,"","slip-n",.061,227,"slip-mr")
+
