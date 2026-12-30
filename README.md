@@ -3,12 +3,18 @@
 網頁：https://claude.ai/artifact/YTnht3zGUyQ95KnaP1Vevz
 
 ## 資料夾
-- `site/` 網頁原始檔（`main.js` 場景與鏡頭、`shaders.js` 材質、`art.js` 封面與畫格、`ui.js` 介面、`data.json` 清單、`assets/` 模型與光照貼圖）
-- `blender/src/` 模型程式：`models.py` 造型、`qa.py` 視覺驗收、`bake.py` 光照烘焙、`hero.py` 精裝書與 DVD 盒
-- `qa/` 每輪算圖、遮罩、差異熱力圖、前後對比圖與 `log.json`
-- `data/` 從 Notion 匯出的原始清單（不公開，未放進此儲存庫）
+- `site/` 網頁原始檔：`main.js` 場景、鏡頭與畫面管線；`mats.js` TSL 材質（WebGPU，備援 WebGL2）；`art.js` 書衣、書頁與片名字卡；`ui.js` 介面；`data.json` 清單與 11 個世界分類；`assets/` 模型、光照貼圖、天空全景
+- `blender/` 產生模型與光照的程式：`models4.py` 入口造型、`bake5.py` 建築烘焙、`bakeg.py` 地面光照、`collect5.py` 打包、`terrain.py`／`render.py`／`compose.py` 地形與天空、`stone.py`／`noise.py`／`ground.py` 材質貼圖、`qa4.py` 驗收、`worlds.py` 世界分類
+- `qa/` 每輪算圖、差異熱力圖與前後對比
 
-## 驗收紀錄（IoU：模型輪廓與設計立面的重合度，正面／側面）
+## 入口第二版（2026-12-30）
+光照貼圖三份：`_A` 燈光、`_D` 暮色天光、`_Y` 日光；數值存平方根編碼，倍率在 `assets/meta.json`。
+畫面管線：場景（16 位元 HDR）→ 半解析度環境遮蔽 → 體積光 → 時間抗鋸齒 → 泛光、AgX 色調與輕度銳化。
+網址參數：`?perf` 顯示 FPS、解析度與繪製次數；`?q=0|1|2` 指定畫質；`?webgl` 強制備援。
+驗收（`qa/r13`）：閘門外輪廓與參考圖 IoU .978（舊版 .984，差異來自門洞後方加粗的鐵框）；423 個零件沒有懸空。書架底部碎石為刻意漂浮。
+已知限制：沒有即時移動的陰影；尚未在真實顯示卡量測 FPS。
+
+## 第一版驗收紀錄（IoU：模型輪廓與設計立面的重合度，正面／側面）
 參考立面是依設計尺寸畫的，不是照片；提供照片後可以換掉。
 
 | 輪次 | 精裝書 | 書閣開間 | 立面 | 圓廳扇形 | 主要修正 |

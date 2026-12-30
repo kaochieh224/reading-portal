@@ -1,5 +1,5 @@
 import * as THREE from 'three/webgpu';
-import { pass, texture as texN, uniform, attribute } from 'three/tsl';
+import { texture as texN, uniform } from 'three/tsl';
 import { bloom as bloomN } from 'three/addons/tsl/display/BloomNode.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import * as X from './mats.js';
@@ -17,9 +17,10 @@ const THEMES = rows[0].themes, ITEMS = rows.slice(1), BY = new Map(ITEMS.map(o =
 const books = ITEMS.filter(o => o.k === 'b'), films = ITEMS.filter(o => o.k === 'f'), docs = ITEMS.filter(o => o.k === 'd'); ui.setData({ ITEMS, THEMES, books, films, docs, IM: {} });
 
 /* ---------- 渲染器：WebGPU，不支援時退回 WebGL2 ---------- */
-let W = innerWidth, H = innerHeight, DPR = Math.min(devicePixelRatio || 1, COARSE ? 1.25 : 1.6);
-const renderer = new THREE.WebGPURenderer({ canvas: ui.canvas, antialias: true, powerPreference: 'high-performance', forceWebGL: QS.has('webgl') }); await renderer.init();
+let W = innerWidth, H = innerHeight, DPR = Math.min(devicePixelRatio || 1, COARSE ? 1.25 : 1.5);
+const renderer = new THREE.WebGPURenderer({ canvas: ui.canvas, antialias: false, powerPreference: 'high-performance', forceWebGL: QS.has('webgl') }); await renderer.init();
 const GPU = !!renderer.backend.isWebGPUBackend; document.documentElement.dataset.gpu = GPU ? 'webgpu' : 'webgl2';
+const Q = QS.has('q') ? +QS.get('q') : !GPU || COARSE ? 0 : 2; // 畫質：0 省電、1 標準、2 高
 renderer.setPixelRatio(DPR); renderer.setSize(W, H, false); renderer.toneMapping = THREE.NoToneMapping;
 const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(45, W / H, .1, 2400);
 const Z = { nave0: -17, dz: 7.2, logo: -66, film0: -92, film1: -170, spark: -186, rot: -208 };
@@ -27,74 +28,81 @@ const G = { gate: new THREE.Group(), nave: new THREE.Group(), film: new THREE.Gr
 const tex = (img, o = {}) => { const t = new THREE.CanvasTexture(img); t.colorSpace = THREE.SRGBColorSpace; t.flipY = false; t.anisotropy = 8; t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; Object.assign(t, o); return t; };
 
 /* ---------- 載入模型、光照與貼圖 ---------- */
-const NAMES = ['gate', 'shelf', 'arch', 'stele'], IL = new THREE.TextureLoader(), gl = new GLTFLoader(), M = {}; let done = 0; const tick = p => { done++; ui.progress(.05 + .5 * done / 18, '載入 3D 模型'); return p; };
-const img = async (u, o = {}) => { const t = await IL.loadAsync('assets/' + u); t.flipY = false; t.anisotropy = 8; t.colorSpace = THREE.NoColorSpace; Object.assign(t, o); return tick(t); }, RP = { wrapS: THREE.RepeatWrapping, wrapT: THREE.RepeatWrapping };
+const LM = { gate: 'ADY', shelf: 'AD', arch: 'AD', stele: 'ADY', rose: 'AD', lantern: 'ADY', camp: 'ADY', scaffold: 'ADY' }, IL = new THREE.TextureLoader(), gl = new GLTFLoader(), M = {}; let done = 0; const tick = p => { done++; ui.progress(.05 + .5 * done / 44, '載入場景'); return p; };
+const maxT = renderer.backend.isWebGPUBackend ? 8192 : renderer.getContext().getParameter(3379);
+const img = async (u, o = {}) => { let t = await IL.loadAsync('assets/' + u); if (t.image.width > maxT) { const c = A.canvas(maxT, Math.round(t.image.height * maxT / t.image.width)); c.getContext('2d').drawImage(t.image, 0, 0, c.width, c.height); t = new THREE.CanvasTexture(c); } t.flipY = false; t.anisotropy = 8; t.colorSpace = THREE.NoColorSpace; Object.assign(t, o); return tick(t); }, RP = { wrapS: THREE.RepeatWrapping, wrapT: THREE.RepeatWrapping };
 const model = n => j(`assets/${n}.json`).then(o => gl.parseAsync(Uint8Array.from(atob(o.glb), c => c.charCodeAt(0)).buffer, '')).then(g => { const s = tick(g).scene; s.updateMatrixWorld(true); return s; });
-const [tg, tgn, tl, tll] = await Promise.all([img('ground.jpg', { ...RP, colorSpace: THREE.SRGBColorSpace }), img('ground_n.jpg', RP), img('logo.png', { colorSpace: THREE.SRGBColorSpace }), img('logo_line.png'), ...NAMES.map(async n => { const [g, a, b] = await Promise.all([model(n), img(n + '_A.jpg'), img(n + '_B.jpg')]); M[n] = { g, a, b }; }), model('book').then(g => M.book = g), model('dvd').then(g => M.dvd = g)]);
+const SK = { wrapS: THREE.RepeatWrapping }, [tg, tgn, tl, tll, tst, tstn, dk, dy, flA, flD, flY, nzT] = await Promise.all([img('ground.jpg', { ...RP, colorSpace: THREE.SRGBColorSpace }), img('ground_n.jpg', RP), img('logo.png', { colorSpace: THREE.SRGBColorSpace }), img('logo_line.png'), img('stone.jpg', RP), img('stone_n.jpg', RP), img('sky_dk.jpg', SK), img('sky_dy.jpg', SK), img('floor_A.jpg'), img('floor_D.jpg'), img('floor_Y.jpg'), img('noise.jpg', RP), ...Object.keys(LM).map(async n => { const [g, ...t] = await Promise.all([model(n), ...[...LM[n]].map(k => img(`${n}_${k}.jpg`))]); M[n] = { g }; [...LM[n]].forEach((k, i) => M[n][k] = t[i]); }), model('book').then(g => M.book = g), model('dvd').then(g => M.dvd = g)]);
 ui.progress(.58, '排版封面與畫格');
 const ALLT = [...new Set(ITEMS.map(o => o.t + (o.a || '')).join('') + '接著看讀書電影紀錄片→')].join('');
 await Promise.race([Promise.all(['700 40px "Noto Sans TC"', '400 20px "Noto Sans TC"', '700 40px "Noto Serif TC"'].map(f => document.fonts.load(f, ALLT))).catch(() => { }), new Promise(r => setTimeout(r, 7000))]);
-X.setTex({ surf: tex(A.surfaces(512), { colorSpace: THREE.NoColorSpace, ...RP }), g: tg, gn: tgn, logo: tl, logoLine: tll });
+X.setTex({ surf: tst, st: tst, stn: tstn, g: tg, gn: tgn, logo: tl, logoLine: tll, dk, dy, flA, flD, flY, nz: nzT }); X.setScale({ dk: meta.sky.dk, dy: meta.sky.dy, flA: meta.floor.A, flD: meta.floor.D, flY: meta.floor.Y });
 
 const T = (x, y, z) => new THREE.Matrix4().makeTranslation(x, y, z), RY = a => new THREE.Matrix4().makeRotationY(a), quat = e => new THREE.Quaternion().setFromEuler(e), RO = (x, y, z) => new THREE.Matrix4().makeRotationFromEuler(new THREE.Euler(x, y, z, 'YXZ'));
-function place(name, group, mats, o = {}) { // 依材質拆開並實例化；iPh 是漂浮相位
-  M[name].g.traverse(m => {
-    if (!m.isMesh) return; const geo = m.geometry.clone().applyMatrix4(m.matrixWorld), mn = m.material.name.replace(/\.\d+$/, ''), s = meta[name] || { A: 1, B: 1 };
-    const mat = mn === 'lamp' ? X.lineMat({ bob: !!o.ph, warm: o.warm, gain: o.gain }) : X.stoneMat({ a: M[name].a, b: M[name].b, kA: s.A, kB: s.B / .055, gA: o.gA, rock: mn === 'rock', bob: !!o.ph, warm: o.warm, wash: o.wash, sc: o.sc });
-    if (o.ph) geo.setAttribute('iPh', new THREE.InstancedBufferAttribute(new Float32Array(o.ph), 1)); const im = new THREE.InstancedMesh(geo, mat, mats.length); mats.forEach((q, i) => im.setMatrixAt(i, q)); im.frustumCulled = false; group.add(im);
+function place(name, group, mats, o = {}) { // 依材質拆開並實例化；iPh 是漂浮相位、iR 是 Y 軸朝向
+  const mm = M[name], iR = new Float32Array(mats.length * 2); mats.forEach((q, i) => { const e = q.elements, a = Math.atan2(-e[2], e[0]); iR[i * 2] = Math.cos(a); iR[i * 2 + 1] = Math.sin(a); });
+  mm.g.traverse(m => {
+    if (!m.isMesh) return; const geo = m.geometry.clone().applyMatrix4(m.matrixWorld), mn = m.material.name.replace(/\.\d+$/, ''); const mat = mn === 'lamp' ? X.lineMat({ bob: !!o.ph, warm: o.warm, gain: o.gain }) : X.stoneMat({ mn, A: mm.A, D: mm.D, Y: mm.Y, k: meta[name], bob: !!o.ph, ...o });
+    geo.setAttribute('iR', new THREE.InstancedBufferAttribute(iR, 2)); if (o.ph) geo.setAttribute('iPh', new THREE.InstancedBufferAttribute(new Float32Array(o.ph), 1)); const im = new THREE.InstancedMesh(geo, mat, mats.length); mats.forEach((q, i) => im.setMatrixAt(i, q)); im.frustumCulled = false; im.name = name + ':' + mn; group.add(im);
   });
 }
 const chevron = (w, h, t) => { const k = Math.hypot(w, h) / w, H2 = h + t * k, w2 = w * H2 / h, s = new THREE.Shape([[-w2, 0], [0, H2], [w2, 0], [w, 0], [0, h], [-w, 0]].map(p => new THREE.Vector2(...p))); return new THREE.ExtrudeGeometry(s, { depth: .08, bevelEnabled: false }); };
 
 /* ---------- 天空、沙漠 ---------- */
 const aq = X.auroraQuad(), dome = new THREE.Mesh(new THREE.SphereGeometry(1000, 48, 32), X.skyMat()); dome.renderOrder = -10; dome.frustumCulled = false; scene.add(dome);
-const ground = new THREE.Mesh(new THREE.PlaneGeometry(1900, 1900), X.groundMat()); ground.rotation.x = -Math.PI / 2; ground.position.z = -90; scene.add(ground);
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(1900, 1900), X.groundMat(Q > 1)); ground.rotation.x = -Math.PI / 2; ground.position.z = -90; scene.add(ground); const RF = ground.material.userData.rf; if (RF) ground.add(RF.target), RF.target.rotation.set(0, 0, 0);
 /* ---------- 巨門 ---------- */
-place('gate', G.gate, [T(0, 0, 0)], { gA: .055, gain: 2.0, sc: .11 });
+place('gate', G.gate, [T(0, 0, 0)], { gA: .15, gain: .62, rim: .5 });
+place('scaffold', G.gate, [T(9.2, 0, 4.6)], { warm: 1, gA: 1, gain: 4 }); G.camp = new THREE.Group(); scene.add(G.camp);
+place('camp', G.camp, [T(-9.6, 0, 20).multiply(RY(.55))], { warm: 1, gA: 1, gain: 4 });
+place('lantern', G.camp, Array.from({ length: 16 }, (_, i) => { const k = i >> 1, s = i % 2 ? 1 : -1; return T(s * (2.75 + .25 * Math.sin(k * 2.3 + s)), 0, 45 - k * 5.4 + s * .7).multiply(RY((s < 0 ? 0 : Math.PI) + .5 * Math.sin(k * 1.9 + s))); }), { warm: 1, gA: .8, gain: 5 });
 const spark = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), X.sparkMat(U.spark = uniform(1))); spark.renderOrder = 7; spark.frustumCulled = false; scene.add(spark);
 
 /* ---------- 書閣：14 座漂浮書架 ---------- */
 const ALC = ['設計', '設計', '設計', '藝術與美學', '藝術與美學', '藝術與美學', '人文社科', '人文社科', '人文社科', '文學小說', '文學小說', '文學小說', '創作與職涯', '自我成長與人生'];
-const SH_ = ALC.map((n, i) => { const k = i >> 1, side = i % 2 ? -1 : 1, z = Z.nave0 - Z.dz * k - (side < 0 ? 3.5 : 0), a = .56, th = Math.atan2(-side * Math.cos(a), Math.sin(a)), y = 4.55 + .75 * Math.sin(k * 2.1 + side * 1.3), m = T(side * (6.9 + .4 * Math.sin(k * 1.7)), y, z).multiply(RY(th)).multiply(RO(.02 * Math.sin(i * 3.1), 0, .035 * Math.sin(i * 1.9))); return { n, side, z, m, nrm: V3(0, 0, 1).transformDirection(m), ph: i * 1.37 }; });
-place('shelf', G.nave, SH_.map(s => s.m), { ph: SH_.map(s => s.ph), warm: 1, gA: .062, gain: 1.9, sc: .32, wash: 1 });
-place('arch', G.nave, Array.from({ length: 6 }, (_, k) => T(0, 0, -13.2 - Z.dz * k)), { gA: .11, gain: 1.35, sc: .4, wash: 1 });
+const SH_ = ALC.map((n, i) => { const k = i >> 1, side = i % 2 ? -1 : 1, z = Z.nave0 - Z.dz * k, a = .56, th = Math.atan2(-side * Math.cos(a), Math.sin(a)), y = 5.75 + .45 * Math.sin(k * 2.1 + side * 1.3), m = T(side * (6.9 + .4 * Math.sin(k * 1.7)), y, z).multiply(RY(th)).multiply(RO(.02 * Math.sin(i * 3.1), 0, .035 * Math.sin(i * 1.9))); return { n, side, z, m, nrm: V3(0, 0, 1).transformDirection(m), ph: i * 1.37 }; });
+place('shelf', G.nave, SH_.map(s => s.m), { ph: SH_.map(s => s.ph), warm: 1, gA: .40, gain: 1.7, wash: 1, rim: .35 });
+place('arch', G.nave, Array.from({ length: 6 }, (_, k) => T(0, 0, -13.2 - Z.dz * k)), { gA: .10, gain: .5, wash: 1, rim: .6 });
 { // 山牆上的類別名
   const c = A.canvas(1024, 14 * 128), g = c.getContext('2d'); g.fillStyle = '#fff'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = '700 74px "Noto Sans TC",sans-serif'; ALC.forEach((n, i) => g.fillText(n, 512, i * 128 + 66)); const t = tex(c);
-  ALC.forEach((n, i) => { const p = new THREE.PlaneGeometry(2.0, .25), uv = p.attributes.uv; for (let q = 0; q < 4; q++) uv.setY(q, (i + 1 - uv.getY(q)) / 14); p.setAttribute('iPh', new THREE.BufferAttribute(new Float32Array(4).fill(SH_[i].ph), 1)); p.applyMatrix4(SH_[i].m.clone().multiply(T(0, 2.545, .195))); const m = new THREE.MeshBasicNodeMaterial({ map: t, transparent: true, depthWrite: false, fog: false }); m.color.set('#ffe9d2'); m.positionNode = X.bobPos(); const o = new THREE.Mesh(p, m); o.renderOrder = 2; G.nave.add(o); });
+  ALC.forEach((n, i) => { const p = new THREE.PlaneGeometry(2.56, .32), uv = p.attributes.uv; for (let q = 0; q < 4; q++) uv.setY(q, (i + 1 - uv.getY(q)) / 14); p.setAttribute('iPh', new THREE.BufferAttribute(new Float32Array(4).fill(SH_[i].ph), 1)); p.applyMatrix4(SH_[i].m.clone().multiply(T(0, 2.65, .012))); const m = new THREE.MeshBasicNodeMaterial({ map: t, transparent: true, depthWrite: false, fog: false }); m.color.set('#c9a063'); m.positionNode = X.bobPos(); const o = new THREE.Mesh(p, m); o.renderOrder = 2; G.nave.add(o); });
 }
 /* 書的擺放：平放展示與立放穿插，另有幾本離開書架漂在旁邊 */
 const REC = new Map(), LAY = [], alcItems = ALC.map(() => []);
 {
   const byC = {}; books.forEach(b => (byC[b.c] ||= []).push(b)); const slots = {}; ALC.forEach((c, i) => (slots[c] ||= []).push(i));
   for (const c in byC) byC[c].forEach((b, i) => alcItems[slots[c][i % slots[c].length]].push(b));
-  const SHELF = [.50, 1.95, 3.40], ORDER = [2, 3, 4, 5, 0, 1], dim = b => { const q = A.rng(A.hash(b.t + 'dim')); return { b, h: .90 + q() * .14, w: .93 + q() * .08, t: .62 + q() * .5 }; };
+  const FL = [-2.175, -.725, .725], dim = b => { const q = A.rng(A.hash((b?.t || b?.f) + 'dim')); return { b: b?.t ? b : null, h: .84 + q() * .24, w: .84 + q() * .14, t: b?.t ? .52 + q() * .55 : .35 + q() * .7 }; }; let fi = 0; const fill = () => ({ ...dim({ f: 'x' + fi++ }), h: .70 + A.rng(fi * 7)() * .30 });
   alcItems.forEach((list, ai) => {
-    const rr = A.rng(ai * 97 + 5), NL = list.length > 10 ? 5 : 3, loose = list.slice(-NL); list = list.slice(0, -NL);
-    loose.forEach((b, i) => { const s = i % 2 ? 1 : -1, y = -1.9 + i * (4.6 / NL) + rr() * .5; LAY.push({ ...dim(b), ai, ph: ai * 1.37 + 2 + i * 1.9, M: T(s * (3.15 + rr() * .95), y, .25 + rr() * 1.1).multiply(RO(-.12 + rr() * .3, -s * (.1 + rr() * .5), (rr() - .5) * .5)) }); });
-    const cells = [[], [], [], [], [], []]; list.forEach((b, i) => cells[ORDER[i % 6]].push(b));
-    cells.forEach((cell, ci) => {
-      if (!cell.length) return; const r = A.rng(ai * 31 + ci), z0 = ci % 2 ? 3.04 : .71, wide = 2.25, y0 = SHELF[ci >> 1], d = cell.map(dim);
-      let f = Math.min(d.length, Math.max(0, Math.floor((wide - .06 - d.length * .235) / .60))); if (f === d.length && f > 1 && r() < .5) f--;
-      const flip = r() < .5, face = d.slice(0, f), spine = d.slice(f); let x = z0 + .05; const sw = spine.reduce((s, q) => s + q.t * .24 + .006, 0), fw = face.reduce((s, q) => s + q.w * .82, 0), gap = Math.min(.16, (wide - .1 - sw - fw) / (f + 1));
-      const put = (q, lx, y, lz, ry, tilt, lean) => LAY.push({ ...q, ai, ph: ai * 1.37, M: RY(Math.PI / 2).multiply(T(-5.30, -2.675, 3)).multiply(new THREE.Matrix4().compose(V3(lx, y + .012, -lz), quat(new THREE.Euler(tilt, ry, 0, 'YXZ')).premultiply(quat(new THREE.Euler(lean, 0, 0))), V3(1, 1, 1))) });
-      const putS = () => { spine.forEach((q, i) => { const th = q.t * .24, lean = i === spine.length - 1 && spine.length > 1 && !flip ? .07 : 0; put(q, 5.03 + .41 * q.w, y0 + 1.15 * q.h / 2, x + th / 2 + (lean ? .045 : 0), 0, 0, lean); x += th + .006 + (lean ? .09 : 0); }); x += gap; };
-      const putF = () => face.forEach(q => { const hw = q.w * .41, a = .11; put(q, 5.27, y0 + 1.15 * q.h / 2 * Math.cos(a) + .12 * q.t * Math.sin(a), x + hw, -Math.PI / 2, -a, 0); x += hw * 2 + gap; });
-      if (flip) { putF(); putS(); } else { putS(); putF(); }
+    const rr = A.rng(ai * 97 + 5), NL = list.length > 10 ? 4 : 2, loose = list.slice(-NL); list = list.slice(0, -NL);
+    loose.forEach((b, i) => { const s = i % 2 ? 1 : -1, y = -1.7 + i * (4.2 / NL) + rr() * .5; LAY.push({ ...dim(b), ai, ph: ai * 1.37 + 2 + i * 1.9, free: 1, M: T(s * (3.55 + rr() * .7), y, .35 + rr() * 1.0).multiply(RO(-.12 + rr() * .3, -s * (.1 + rr() * .5), (rr() - .5) * .5)) }); });
+    const cells = [[], [], [], [], [], []], ORDER = [2, 3, 0, 1, 4, 5]; list.forEach((b, i) => cells[ORDER[i % 6]].push(b));
+    cells.forEach((cell, ci) => { // 有名字的書站在前排；其餘是沒有燙字的舊冊，補滿層架
+      const r = A.rng(ai * 31 + ci), x0 = ci % 2 ? .05 : -2.29, wide = 2.24, y0 = FL[ci >> 1], d = cell.map(dim), put = (q, x, y, z, e, o = {}) => LAY.push({ ...q, ai, ph: ai * 1.37, y0, M: T(x, y, z).multiply(RO(...e)), ...o });
+      const face = r() < .52 && d.length ? d.splice(Math.floor(r() * d.length), 1)[0] : null, row = [...d]; let used = row.reduce((s, q) => s + q.t * .24 + .008, 0) + (face ? face.w * .82 + .14 : 0); const stack = r() < .40; if (stack) used += 1.02; const cap = wide - .05 - (r() < .5 ? .28 : .08);
+      while (used < cap - .16) { const q = fill(); row.splice(Math.floor(r() * (row.length + 1)), 0, q); used += q.t * .24 + .008; }
+      let x = x0 + .02; const seq = row.map(q => ({ q })); if (face) seq.splice(Math.floor(r() * (seq.length + 1)), 0, { face }); if (stack) seq[r() < .5 ? 'push' : 'unshift']({ stack: 1 });
+      seq.forEach((e, k) => {
+        if (e.face) { const q = e.face, a = .13; put(q, x + .07 + q.w * .41, y0 + 1.15 * q.h / 2 * Math.cos(a) + .12 * q.t * Math.sin(a) + .004, .02, [-a, 0, 0]); x += q.w * .82 + .14; }
+        else if (e.stack) { let y = y0; const n = 2 + Math.floor(r() * 4); for (let i = 0; i < n; i++) { const q = fill(), th = q.t * .24; q.w *= .94; put(q, x + .50 + (r() - .5) * .05, y + th / 2 + .003, -.10 + (r() - .5) * .05, [0, 0, 0], { M: T(x + .50 + (r() - .5) * .05, y + th / 2 + .003, -.12).multiply(RY((r() - .5) * .22)).multiply(RO(Math.PI / 2, 0, Math.PI / 2)) }); y += th + .003; } x += 1.02; }
+        else { const q = e.q, th = q.t * .24, last = k === seq.length - 1 && !stack, ln = last ? -.13 : (r() - .5) * .012; put(q, x + th / 2 + (last ? .09 : 0), y0 + 1.15 * q.h / 2 + (last ? .006 : 0) + .003, .30 - .41 * q.w - r() * .05, [0, Math.PI / 2, 0], { M: T(x + th / 2 + (last ? .09 : 0), y0 + 1.15 * q.h / 2 + (last ? .008 : 0) + .003, .28 - .41 * q.w - (q.b ? 0 : r() * .10)).multiply(new THREE.Matrix4().makeRotationZ(last ? .13 : ln)).multiply(RY(Math.PI / 2)) }); x += th + .008; }
+      });
     });
   });
 }
+LAY.sort((a, b) => !a.b - !b.b); const NBK = LAY.filter(q => q.b).length;
 const NB = LAY.length, bookMats = [], TS = COARSE ? .5 : 1, FC = 22, FW = 186 * TS, FH = 260 * TS, SC = 42, SW = 97 * TS, SH = 456 * TS;
-const cvF = A.canvas(FC * FW, Math.ceil(NB / FC) * FH), gF = cvF.getContext('2d'), cvS = A.canvas(SC * SW, Math.ceil(NB / SC) * SH), gS = cvS.getContext('2d');
-const IB = new Float32Array(NB * 16), ib = new THREE.InstancedInterleavedBuffer(IB, 16);
+const NT = NBK + 24, cvF = A.canvas(FC * FW, Math.ceil(NT / FC) * FH), gF = cvF.getContext('2d'), cvS = A.canvas(SC * SW, Math.ceil(NT / SC) * SH), gS = cvS.getContext('2d');
+const IB = new Float32Array(NB * 20), ib = new THREE.InstancedInterleavedBuffer(IB, 20), PLAIN = Array.from({ length: 24 }, (_, i) => { const n = NBK + i, bg = A.plainCloth(i); A.drawPlain(gF, n % FC * FW, Math.floor(n / FC) * FH, FW, FH, bg, 0, i); A.drawPlain(gS, n % SC * SW, Math.floor(n / SC) * SH, SW, SH, bg, 1, i); return bg; });
 LAY.forEach((q, i) => {
-  A.drawCover(gF, i % FC * FW, Math.floor(i / FC) * FH, FW, FH, q.b); A.drawSpine(gS, i % SC * SW, Math.floor(i / SC) * SH, SW, SH, q.b); const s = SH_[q.ai], c = new THREE.Color(A.coverStyle(q.b).bg);
-  IB.set([i % FC * FW / cvF.width, Math.floor(i / FC) * FH / cvF.height, FW / cvF.width, FH / cvF.height, i % SC * SW / cvS.width, Math.floor(i / SC) * SH / cvS.height, SW / cvS.width, SH / cvS.height, c.r, c.g, c.b, i, s.nrm.x, s.nrm.y, s.nrm.z, q.ph], i * 16);
-  const m = s.m.clone().multiply(q.M).multiply(new THREE.Matrix4().makeScale(q.w, q.h, q.t)); bookMats.push(m); REC.set(q.b.id, { type: 'book', i, p: V3(0, 0, 0).applyMatrix4(m), n: s.nrm, side: s.side, ph: q.ph, o: q.b, lay: q });
+  const n = q.b ? i : NBK + (i * 7) % 24, bg = q.b ? A.coverStyle(q.b).bg : PLAIN[n - NBK]; if (q.b) { A.drawCover(gF, n % FC * FW, Math.floor(n / FC) * FH, FW, FH, q.b); A.drawSpine(gS, n % SC * SW, Math.floor(n / SC) * SH, SW, SH, q.b); } const s = SH_[q.ai], c = new THREE.Color(bg), rn = A.rng(i + 9);
+  IB.set([n % FC * FW / cvF.width, Math.floor(n / FC) * FH / cvF.height, FW / cvF.width, FH / cvF.height, n % SC * SW / cvS.width, Math.floor(n / SC) * SH / cvS.height, SW / cvS.width, SH / cvS.height, c.r, c.g, c.b, i, s.nrm.x, s.nrm.y, s.nrm.z, q.ph, q.free ? 0 : 1, 0, rn(), rn()], i * 20);
+  const m = s.m.clone().multiply(q.M).multiply(new THREE.Matrix4().makeScale(q.w, q.h, q.t)); bookMats.push(m); if (q.b) REC.set(q.b.id, { type: 'book', i, p: V3(0, 0, 0).applyMatrix4(m), n: s.nrm, side: s.side, ph: q.ph, o: q.b, lay: q });
 });
 const texF = tex(cvF), texS = tex(cvS), uHovB = uniform(-1); let coverMesh; const bookMeshes = [];
 M.book.traverse(m => {
   if (!m.isMesh || m.name.startsWith('open')) return; const part = m.name.includes('cover') ? 0 : m.name.includes('pages') ? 1 : 2, geo = m.geometry.clone().applyMatrix4(m.matrixWorld);
-  for (const [n, o, s] of [['iF', 0, 4], ['iS', 4, 4], ['iB', 8, 4], ['iN', 12, 3], ['iPh', 15, 1]]) geo.setAttribute(n, new THREE.InterleavedBufferAttribute(ib, s, o));
+  for (const [n, o, s] of [['iF', 0, 4], ['iS', 4, 4], ['iB', 8, 4], ['iN', 12, 3], ['iPh', 15, 1], ['iC', 16, 4]]) geo.setAttribute(n, new THREE.InterleavedBufferAttribute(ib, s, o));
   const im = new THREE.InstancedMesh(geo, X.bookMat(part, texF, texS, uHovB), NB); bookMats.forEach((q, i) => im.setMatrixAt(i, q)); im.frustumCulled = false; im.computeBoundingSphere(); G.nave.add(im); bookMeshes.push(im); if (part === 0) coverMesh = im;
 });
 const setBook = (i, m) => bookMeshes.forEach(b => { b.setMatrixAt(i, m); b.instanceMatrix.needsUpdate = true; });
@@ -103,9 +111,7 @@ const setBook = (i, m) => bookMeshes.forEach(b => { b.setMatrixAt(i, m); b.insta
 {
   const g = new THREE.Group(); g.position.set(...X.LOGO.c); g.rotation.x = Math.PI / 4; const S = X.LOGO.R * 2 * 1.04, pg = new THREE.PlaneGeometry(S, S), u = pg.attributes.uv; for (let i = 0; i < 4; i++) u.setY(i, 1 - u.getY(i)); // 正面朝向走道與地面
   for (let i = 5; i >= 0; i--) { const m = new THREE.Mesh(pg, X.logoMat(i)); m.position.z = -i * .10; g.add(m); }
-  const ring = r => new THREE.LatheGeometry([[r, -.45], [r + 1.05, -.45], [r + 1.25, -.2], [r + 1.25, .25], [r + 1.0, .5], [r + .25, .5], [r, .28], [r, -.45]].map(p => new THREE.Vector2(...p)), 160).rotateX(Math.PI / 2), rm = X.stoneMat({ sc: .22 }), lm = X.lineMat({ gain: 1.5 });
-  g.add(new THREE.Mesh(ring(19.4), rm), new THREE.Mesh(new THREE.TorusGeometry(19.36, .055, 8, 200), lm), new THREE.Mesh(new THREE.TorusGeometry(20.1, .035, 8, 200).translate(0, 0, .53), lm)); G.nave.add(g); G.logo = g;
-  const N = COARSE ? 7 : 14, sg = new THREE.PlaneGeometry(S, S); sg.attributes.uv.copy(u); const im = new THREE.InstancedMesh(sg, X.logoShaft(), N), k = new Float32Array(N); for (let i = 0; i < N; i++) { const f = (i + .6) / N; k[i] = f; im.setMatrixAt(i, new THREE.Matrix4().compose(V3(0, 25 - 24 * f, -66 + 22 * f), quat(new THREE.Euler(Math.PI / 4 + f * .75, 0, 0)), V3(1 + f * .10, 1 + f * .10, 1))); } sg.setAttribute('iK', new THREE.InstancedBufferAttribute(k, 1)); im.frustumCulled = false; im.renderOrder = 5; G.nave.add(im);
+  place('rose', g, [new THREE.Matrix4()], { gA: .10, gain: 1.6, wash: 0, rim: .8 }); G.nave.add(g); G.logo = g;
 }
 ui.progress(.74, '佈置膠卷');
 
@@ -129,10 +135,10 @@ for (let s = 0; s < NS; s++) {
 const WA = Math.PI * 2 / 20, cvD = A.canvas(4 * 512, 5 * 288), gD = cvD.getContext('2d'), texD = tex(cvD), uHovD = uniform(-1), uSelD = uniform(-1); let screenMesh;
 {
   docs.forEach((d, i) => A.drawFrame(gD, i % 4 * 512, Math.floor(i / 4) * 288, 512, 288, d, true));
-  const ms = docs.map((_, i) => T(0, 0, Z.rot).multiply(RY(-Math.PI / 2 + (i + 1) * WA)).multiply(T(13.2 + .5 * Math.sin(i * 2.3), 2.85 + .42 * Math.sin(i * 1.7), 0)).multiply(RO(0, -Math.PI / 2, .02 * Math.sin(i * 2.9)))), ph = docs.map((_, i) => i * 1.9); place('stele', G.rot, ms, { ph, gA: .05, gain: 1.6, sc: .5 });
-  const g = new THREE.PlaneGeometry(3.4, 1.91); g.setAttribute('iPh', new THREE.InstancedBufferAttribute(new Float32Array(ph), 1)); g.setAttribute('iId', new THREE.InstancedBufferAttribute(new Float32Array(ph.map((_, i) => i)), 1)); screenMesh = new THREE.InstancedMesh(g, X.screenMat(texD, [4, 5], uHovD, uSelD), docs.length); ms.forEach((m, i) => screenMesh.setMatrixAt(i, m.clone().multiply(T(0, 0, .03)))); screenMesh.frustumCulled = false; screenMesh.computeBoundingSphere(); G.rot.add(screenMesh);
+  const ms = docs.map((_, i) => T(0, 0, Z.rot).multiply(RY(-Math.PI / 2 + (i + 1) * WA)).multiply(T(13.2 + .5 * Math.sin(i * 2.3), 2.85 + .42 * Math.sin(i * 1.7), 0)).multiply(RO(0, -Math.PI / 2, .02 * Math.sin(i * 2.9)))), ph = docs.map((_, i) => i * 1.9); place('stele', G.rot, ms, { ph, gA: .025, gain: .8 });
+  const g = new THREE.PlaneGeometry(3.4, 1.91); g.setAttribute('iPh', new THREE.InstancedBufferAttribute(new Float32Array(ph), 1)); g.setAttribute('iId', new THREE.InstancedBufferAttribute(new Float32Array(ph.map((_, i) => i)), 1)); screenMesh = new THREE.InstancedMesh(g, X.screenMat(texD, [4, 5], uHovD, uSelD), docs.length); ms.forEach((m, i) => screenMesh.setMatrixAt(i, m.clone().multiply(T(0, 0, .065)))); screenMesh.frustumCulled = false; screenMesh.computeBoundingSphere(); G.rot.add(screenMesh);
   docs.forEach((d, i) => REC.set(d.id, { type: 'doc', i, p: V3(0, 0, 0).applyMatrix4(ms[i]), n: V3(0, 0, 1).transformDirection(ms[i]), o: d }));
-  G.gyro = new THREE.Group(); G.gyro.position.set(0, 1.35, Z.rot); for (let i = 0; i < 5; i++) { const m = new THREE.Mesh(chevron(1.0 + i * .42, 1.25 + i * .52, .035), X.lineMat({ gain: 1.8 })); m.userData.k = i; G.gyro.add(m); } G.rot.add(G.gyro);
+  place('camp', G.rot, [T(0, 0, Z.rot).multiply(RY(.55))], { warm: 1, gA: 1, gain: 4 });
 }
 /* ---------- 沙塵粒子（compute shader） ---------- */
 if (!RM) { G.dust = X.dust(GPU ? (COARSE ? 16000 : 60000) : 9000); scene.add(G.dust.s); }
@@ -192,8 +198,16 @@ const uNear = p => { let b = 0, d = 1e9; const o = { p: V3(), q: V3() }; for (le
 const CH = { intro: 0, books: .165, films: .545, docs: .87 };
 
 /* ---------- 後製 ---------- */
-const scenePass = pass(scene, camera, { type: THREE.HalfFloatType }), sTex = scenePass.getTextureNode(), bloom = bloomN(X.clean(sTex), COARSE ? .34 : .40, .70, .95), post = new THREE.PostProcessing(renderer); post.outputColorTransform = false; post.outputNode = X.composite(sTex, bloom);
-const PU = X.PU;
+const PU = X.PU, HF = { type: THREE.HalfFloatType, depthBuffer: false, generateMipmaps: false }, rtS = new THREE.RenderTarget(4, 4, { type: THREE.HalfFloatType, samples: 0, depthTexture: new THREE.DepthTexture(4, 4, THREE.FloatType) }), rtA = new THREE.RenderTarget(4, 4, HF), rtL = new THREE.RenderTarget(4, 4, HF), rtH = [0, 1].map(() => new THREE.RenderTarget(4, 4, HF)), dep = texN(rtS.depthTexture), hisN = texN(rtH[1].texture), outN = texN(rtH[0].texture);
+const qA = Q > 0 ? X.aoQuad(dep) : null, qL = X.lightQuad(texN(rtS.texture), dep, qA && texN(rtA.texture), Q > 1 ? 20 : Q ? 14 : 8), qT = X.taaQuad(texN(rtL.texture), dep, hisN), bloom = bloomN(X.clean(outN), COARSE ? .16 : .20, .62, 1.05), post = new THREE.PostProcessing(renderer); post.outputColorTransform = false; post.outputNode = X.composite(outN, bloom);
+const HAL = Array.from({ length: 16 }, (_, i) => { const h = (n, b) => { let f = 1, r = 0; while (n) { f /= b; r += f * (n % b); n = Math.floor(n / b); } return r; }; return [h(i + 1, 2) - .5, h(i + 1, 3) - .5]; }), VP = new THREE.Matrix4(); let pw = 0, ph_ = 0, flip = 0, hist = 0;
+function render() { // 自己掌控的畫面管線：場景 → 遮蔽 → 體積光 → TAA → 泛光與調色
+  const w = Math.max(2, Math.floor(W * DPR)), h = Math.max(2, Math.floor(H * DPR)); if (w !== pw || h !== ph_) { pw = w; ph_ = h; [rtS, rtL, ...rtH].forEach(r => r.setSize(w, h)); rtA.setSize(w >> 1, h >> 1); hist = 0; }
+  const P = camera.projectionMatrix, J = HAL[fr % 16], v = PU.cam.value; camera.updateMatrixWorld(); VP.multiplyMatrices(P, camera.matrixWorldInverse); if (!hist) PU.prev.value.copy(VP);
+  P.elements[8] += J[0] * 2 / w; P.elements[9] += J[1] * 2 / h; camera.projectionMatrixInverse.copy(P).invert(); PU.proj.value.copy(P); PU.pInv.value.copy(camera.projectionMatrixInverse); v.copy(camera.matrixWorld); PU.px.value.set(1 / w, 1 / h); PU.fr.value = fr % 64; PU.hist.value = hist;
+  const go = (rt, q) => { renderer.setRenderTarget(rt); q.render(renderer); }; renderer.setRenderTarget(rtS); renderer.render(scene, camera); if (qA && ql > 0) go(rtA, qA); go(rtL, qL); hisN.value = rtH[flip].texture; flip ^= 1; go(rtH[flip], qT); outN.value = rtH[flip].texture; renderer.setRenderTarget(null); post.render(); PU.prev.value.copy(VP); hist = 1;
+}
+
 
 /* ---------- 狀態 ---------- */
 const st = { u: 0, uT: 0, sel: null, mx: 0, my: 0, sx: 0, sy: 0, kick: 0, off: 0, offT: 0, flash: 0, tw: null, open: RM || location.hash.length > 1 ? 1 : 0 }, cur = { p: V3(), q: V3(), fov: 45, roll: 0 }, tmp = { p: V3(), q: V3() }; pose(0, cur);
@@ -227,7 +241,7 @@ ui.on({ select, release, go });
 const ray = new THREE.Raycaster(), nd = new THREE.Vector2();
 function pick(x, y) {
   nd.set(x / W * 2 - 1, 1 - y / H * 2); ray.setFromCamera(nd, camera); let best = null; const take = (h, id) => { if (h && (!best || h.distance < best.d)) best = { d: h.distance, id }; };
-  if (G.nave.visible) { ray.far = 19; const h = ray.intersectObject(coverMesh, false)[0]; if (h) take(h, LAY[h.instanceId].b.id); }
+  if (G.nave.visible) { ray.far = 19; const h = ray.intersectObject(coverMesh, false)[0]; if (h) LAY[h.instanceId].b && take(h, LAY[h.instanceId].b.id); }
   if (G.film.visible) { ray.far = 26; const h = ray.intersectObjects(strips, false)[0]; if (h) { const g = h.object.geometry.attributes.aS, { a, b, c } = h.face; const v = i => V3().fromBufferAttribute(h.object.geometry.attributes.position, i), bc = new THREE.Triangle(v(a), v(b), v(c)).getBarycoord(h.point, V3()); const s = bc.x * g.getX(a) + bc.y * g.getX(b) + bc.z * g.getX(c), i = h.object.userData.base + clamp(Math.floor(s), 0, h.object.userData.cnt - 1); take(h, ordered[i].id); } }
   if (G.rot.visible) { ray.far = 24; const h = ray.intersectObject(screenMesh, false)[0]; if (h) take(h, docs[h.instanceId].id); } return best?.id;
 }
@@ -244,11 +258,10 @@ const clock = new THREE.Clock(), up = V3(0, 1, 0); let slow = 0, fr = 0, hidden 
 function setZone(z, t) {
   const o = st.open, rise = smooth(.12, .80, o), docK = smooth(Z.spark + 14, Z.spark - 6, z);
   G.gate.visible = z > -16; G.gate.position.y = (rise - 1) * 32; G.nave.visible = o > .55 && z < 60 && z > Z.logo - 26; G.film.visible = z < Z.logo + 22 && z > Z.spark - 4; G.rot.visible = z < Z.spark + 20;
-  U.day.value = Math.max(1 - smooth(.10, .85, o), docK); U.hell.value = smooth(.3, .95, o) * smooth(-22, -4, z); U.lines.value = smooth(.45, 1, o); U.logo.value = smooth(.7, 1, o) * (.94 + .06 * Math.sin(t * .6)); U.pull.value = smooth(.2, .7, o) * smooth(34, 12, z) * smooth(-12, -2, z); X.fogK.value = lerp(.0066, .0125, Math.max(1 - o, docK));
+  U.day.value = Math.max(1 - smooth(.10, .85, o), docK); U.hell.value = smooth(.3, .95, o) * smooth(-22, -4, z); U.lines.value = smooth(.45, 1, o); U.logo.value = smooth(.7, 1, o) * (.94 + .06 * Math.sin(t * .6)); U.pull.value = smooth(.2, .7, o) * smooth(34, 12, z) * smooth(-12, -2, z); X.fogK.value = lerp(.0042, .0060, Math.max(1 - o, docK));
   // 星芒：先在地平線，門升起後留在門洞裡；接著是膠卷盡頭；最後在石碑圈中央
-  const s = z > -9 ? [0, lerp(1.5, 3.4, rise), lerp(4, -26, rise), lerp(46, 24, rise), lerp(1, .8, rise), 1] : z > Z.logo - 4 ? [0, -40, -40, 1, 0, 0] : z > Z.spark + 1 ? [0, 4.2, Z.spark, 32, .9, 1] : [0, 2.25, Z.rot, 13, .8, 1]; spark.position.set(s[0], s[1], s[2]); spark.scale.setScalar(s[3]); U.spark.value = s[4] * smooth(Z.spark + 1, Z.spark + 7, z > Z.spark + 1 && z < Z.logo ? z : 1e3) * (1 + .8 * Math.exp(-((o - .14) ** 2) * 160)); U.streak.value = s[5]; spark.quaternion.copy(camera.quaternion);
-  PU.exp.value = lerp(1.12, .98, U.day.value); PU.vig.value = 1 - .5 * U.day.value; dome.position.copy(camera.position);
-  if (G.gyro.visible) G.gyro.children.forEach(m => { m.rotation.y = t * (.22 + m.userData.k * .05) * (m.userData.k % 2 ? -1 : 1); });
+  const s = z > -9 ? [0, lerp(1.5, 3.4, rise), lerp(4, -26, rise), lerp(46, 24, rise), lerp(1, .8, rise), 1] : z > Z.logo - 4 ? [0, -40, -40, 1, 0, 0] : z > Z.spark + 1 ? [0, 4.2, Z.spark, 32, .9, 1] : [0, 1.6, Z.rot - 60, 44, .8, 1]; spark.position.set(s[0], s[1], s[2]); spark.scale.setScalar(s[3]); U.spark.value = s[4] * smooth(Z.spark + 1, Z.spark + 7, z > Z.spark + 1 && z < Z.logo ? z : 1e3) * (1 + .8 * Math.exp(-((o - .14) ** 2) * 160)); U.streak.value = s[5]; spark.quaternion.copy(camera.quaternion);
+  G.camp.visible = z > -4; PU.vol.value = G.nave.visible ? .013 * U.logo.value * (1 - U.day.value) * smooth(20, -8, z) * (1 - .7 * smooth(-50, -62, z)) : 0; U.sp.value.set(spark.position.x, spark.position.y, spark.position.z, z > -9 ? 7 * smooth(.4, 1, o) : 0); PU.exp.value = lerp(2.7 * (1 + .22 * smooth(-6, -18, z)), 1.45, U.day.value); PU.vig.value = 1 - .5 * U.day.value; dome.position.copy(camera.position);
 }
 function heroTick(t) {
   const h = hero.on; if (!h || !h.g.visible) return; const e = t - h.t0, a = RM ? 1 : ease(clamp(e / 1.25, 0, 1)), op = RM ? 1 : ease(clamp((e - 2.3) / 1.5, 0, 1)), g = h.g, { hp, r } = h; HKEY.value.copy(hp.cam).add(V3(.3, 1.5, .4));
@@ -271,14 +284,19 @@ function frame(dt) {
   if (st.open < 1 && st.live) st.open = Math.min(1, st.open + dt / (st.uT > .01 ? 2.6 : 6.5)); camera.updateMatrixWorld(); U.cam.value.copy(camera.position); U.calm.value = RM ? 0 : 1; setZone(camera.position.z, t); if (st.mv) { nd.set(st.px / W * 2 - 1, 1 - st.py / H * 2); ray.setFromCamera(nd, camera); U.ptr.value.copy(ray.ray.origin).addScaledVector(ray.ray.direction, 5); } heroTick(now());
   if (SL.size) { for (const [i, s] of SL) { s.v += (s.to - s.v) * (1 - Math.exp(-dt * 10)); if (REC.get(st.sel)?.i !== i || REC.get(st.sel)?.type !== 'book') setBook(i, T(s.r.n.x * .17 * s.v, 0, s.r.n.z * .17 * s.v).multiply(bookMats[i])); if (s.to === 0 && s.v < .003) { if (!(REC.get(st.sel)?.i === i)) setBook(i, bookMats[i]); SL.delete(i); } } }
   if (st.mv && !st.tw && !COARSE && fr % 3 === 0) { hov(st.sel ? null : pick(st.px, st.py) || null); if (st.sel) hovRow(pickRow(st.px, st.py)); if (hv) ui.tip(REC.get(hv).o, st.px, st.py); }
-  const z = camera.position.z; let sec = null; if (!st.sel) { if (z < -12 && z > nz(6) - 3 && st.u < .44) { const k = clamp(Math.round((Z.nave0 - z + 3) / Z.dz), 0, 6); sec = [ALC[2 * k + 1], ALC[2 * k]]; } else if (z < Z.film0 + 4 && z > Z.spark + 6) sec = ['電影', NF + ' 部']; else if (z < Z.spark - 4) sec = ['設計與藝術紀錄片', docs.length + ' 部']; } ui.hud(st.sel ? { book: .2, film: .6, doc: .9 }[REC.get(st.sel).type] : st.u, sec, st.sel, CH);
-  U.dt.value = Math.min(dt, .04); PU.flash.value = st.flash; PU.kick.value = RM ? 0 : st.kick; PU.asp.value = asp; if (fr % (COARSE ? 3 : 2) === 0) { renderer.setRenderTarget(X.auroraRT); aq.render(renderer); renderer.setRenderTarget(null); } if (G.dust) renderer.compute(G.dust.step); post.render(); fr++;
+  const z = camera.position.z; let sec = null; if (!st.sel) { if (z < -12 && z > nz(6) - 3 && st.u < .44) { const k = clamp(Math.round((Z.nave0 - z + 3) / Z.dz), 0, 6); sec = ALC[2 * k + 1] === ALC[2 * k] ? [ALC[2 * k]] : [ALC[2 * k + 1], ALC[2 * k]]; } else if (z < Z.film0 + 4 && z > Z.spark + 6) sec = ['電影', NF + ' 部']; else if (z < Z.spark - 4) sec = ['設計與藝術紀錄片', docs.length + ' 部']; } ui.hud(st.sel ? { book: .2, film: .6, doc: .9 }[REC.get(st.sel).type] : st.u, sec, st.sel, CH);
+  U.dt.value = Math.min(dt, .04); PU.flash.value = st.flash; PU.kick.value = RM ? 0 : st.kick; PU.asp.value = asp; if (fr % (COARSE ? 3 : 2) === 0) { renderer.setRenderTarget(X.auroraRT); aq.render(renderer); renderer.setRenderTarget(null); } if (G.dust) renderer.compute(G.dust.step); render(); fr++;
 }
-function loop() { if (hidden) return; const dt = Math.min(clock.getDelta(), .06); if (!RM || true) U.t.value += RM ? 0 : dt; frame(dt); if (fr > 40 && fr < 400) { slow += dt > .030 ? 1 : 0; if (fr % 60 === 0) { if (slow > 34 && DPR > .8) { DPR = Math.max(.75, DPR * .78); resize(); } slow = 0; } } requestAnimationFrame(loop); }
+let ql = Q; function downgrade() { // 跑不動時先降解析度，再關倒影與環境遮蔽
+  if (DPR > .95) { DPR = Math.max(.9, DPR * .8); resize(); } else if (ql > 1) { ql = 1; ground.material.dispose(); if (RF) ground.remove(RF.target); ground.material = X.groundMat(false); } else if (ql === 1) { ql = 0; PU.ao.value = 0; } else if (DPR > .7) { DPR = .68; resize(); }
+}
+const pf = QS.has('perf') && document.body.appendChild(Object.assign(document.createElement('pre'), { style: 'position:fixed;left:8px;bottom:8px;z-index:99;margin:0;padding:6px 8px;background:#000b;color:#fff;font:12px/1.5 monospace' })); let pt = performance.now(), pn = 0;
+function perf() { pn++; const n = performance.now(); if (n - pt < 500) return; const i = renderer.info.render; pf.textContent = `${GPU ? 'WebGPU' : 'WebGL2'} 畫質 ${ql}  ${rtS.width}×${rtS.height}\n${(pn * 1000 / (n - pt)).toFixed(0)} FPS  ${((n - pt) / pn).toFixed(1)} ms\n${i.drawCalls} 次繪製  ${(i.triangles / 1e3).toFixed(0)}k 三角形`; pt = n; pn = 0; }
+function loop() { if (hidden) return; const dt = Math.min(clock.getDelta(), .06); if (!RM || true) U.t.value += RM ? 0 : dt; frame(dt); if (fr > 40 && fr < 900) { slow += dt > .030 ? 1 : 0; if (fr % 60 === 0) { if (slow > 34) downgrade(); slow = 0; } } if (pf) perf(); requestAnimationFrame(loop); }
 function resize() { W = innerWidth; H = innerHeight; renderer.setPixelRatio(DPR); renderer.setSize(W, H, false); camera.aspect = W / H; }
 addEventListener('resize', resize); document.addEventListener('visibilitychange', () => { const h = document.hidden; if (hidden && !h) { hidden = h; clock.getDelta(); requestAnimationFrame(loop); } hidden = h; }); resize();
 
 ui.progress(.9, '編譯著色器'); U.cam.value.set(0, 2, 60); if (G.dust) await renderer.computeAsync(G.dust.init);
 ui.progress(1, '完成');
 function route() { if (location.hash.length > 1) st.open = 1; const h = location.hash.slice(1); if (h.startsWith('i-') && BY.has(h.slice(2))) { const r = REC.get(h.slice(2)); st.u = st.uT = uNear(heroPose(r).cam); pose(st.u, cur); select(h.slice(2)); } else if (CH[h] != null) { st.u = st.uT = CH[h]; scrollTo(0, CH[h] * maxS()); pose(st.u, cur); } }
-route(); addEventListener('hashchange', route); frame(.016); ui.ready(); setTimeout(() => st.live = true, 900); window.__p = { cam: camera, st, frame, pose, cur, select, release, REC, U, G, renderer, ordered, LAY, scene, post, bloom, hero, X, GPU, hold: v => { hidden = v; if (!v) loop(); } }; requestAnimationFrame(loop);
+route(); addEventListener('hashchange', route); if (!QS.has('still')) frame(.016); ui.ready(); setTimeout(() => st.live = true, 900); window.__p = { cam: camera, st, frame, pose, cur, select, release, REC, U, G, renderer, ordered, LAY, scene, post, bloom, render, rtS, rtA, rtL, rtH, qL, qT, qA, aq, ground, dome, reset: () => hist = 0, Q, bookMats, hero, X, GPU, hold: v => { hidden = v; if (!v) loop(); } }; if (!QS.has('still')) requestAnimationFrame(loop);

@@ -26,12 +26,14 @@ export function wrap(g, txt, w, max) {
   if (out.length > max) { out.length = max; let l = out[max - 1]; while (l && g.measureText(l + '…').width > w) l = l.slice(0, -1); out[max - 1] = l + '…'; }
   return out;
 }
+const HX = (r, g, b) => '#' + [r, g, b].map(v => Math.round(Math.max(0, Math.min(1, v)) * 255).toString(16).padStart(2, '0')).join('');
+function aged(hex, k) { // 舊布：降彩度、壓暗、往土色靠
+  let c = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255); const l = c[0] * .3 + c[1] * .59 + c[2] * .11, L = .17 + .20 * k; c = c.map((v, i) => { v = (l + (v - l) * .74) * L / Math.max(l, .06); return v * .92 + [.24, .16, .10][i] * .08; }); return HX(...c);
+}
+export function plainCloth(i) { const P = ['#3a1f1a', '#2a2b22', '#1f2630', '#43301e', '#2c2320', '#4a3a28', '#231d22', '#38301f']; return aged(P[i % 8], .15 + .5 * ((i * 37 % 24) / 24)); }
+export function drawPlain(g, x, y, w, h, bg, spine, i) { g.save(); g.beginPath(); g.rect(x, y, w, h); g.clip(); g.translate(x, y); g.fillStyle = bg; g.fillRect(0, 0, w, h); if (spine) { g.fillStyle = '#8a6a3a'; const k = i % 5; if (k < 4) for (const v of [.10, .13, .84, .87].slice(0, k + 1)) g.fillRect(0, h * v, w, h * .004); if (k === 2) g.fillRect(w * .25, h * .24, w * .5, h * .10); } else { g.strokeStyle = '#00000040'; g.lineWidth = w * .008; g.strokeRect(w * .06, w * .06, w * .88, h - w * .12); } g.restore(); }
 export function coverStyle(b) {
-  const r = rng(hash(b.t)), p = CAT[b.c].cloth, bg = p[Math.floor(r() * p.length)];
-  const dark = lum(bg) < .5; const ink = dark ? '#f6f2e8' : '#171717';
-  let ac = p[Math.floor(r() * p.length)]; if (Math.abs(lum(ac) - lum(bg)) < .18) ac = dark ? (CAT[b.c].sw === bg ? '#f6f2e8' : CAT[b.c].sw) : (CAT[b.c].sw === bg ? '#171717' : CAT[b.c].sw);
-  if (Math.abs(lum(ac) - lum(bg)) < .12) ac = ink;
-  return { bg, ink, ac, k: Math.floor(r() * 10), r };
+  const r = rng(hash(b.t)), p = CAT[b.c].cloth, raw = p[Math.floor(r() * p.length)], iv = rng(hash(b.t + 'iv'))(); if (iv > .90) return { bg: '#a8967a', ink: '#33231a', ac: '#7a2a22', k: Math.floor(r() * 10), r }; const bg = aged(raw, rng(hash(b.t + 'k'))()), gold = iv < .72 ? '#d8b069' : '#d9cfb8'; return { bg, ink: gold, ac: gold, k: Math.floor(r() * 10), r };
 }
 export function drawCover(g, x, y, w, h, b) {
   // 素布書衣：只有燙印書名，不放書封圖像
@@ -42,7 +44,7 @@ export function drawCover(g, x, y, w, h, b) {
 export function drawSpine(g, x, y, w, h, b, over) {
   let { bg, ink, ac } = coverStyle(b); const t = mainTitle(b.t); if (over) { bg = over; ink = lum(bg) < .55 ? '#f6f2e8' : '#171717'; ac = ink; }
   g.save(); g.beginPath(); g.rect(x, y, w, h); g.clip(); g.translate(x, y); g.fillStyle = bg; g.fillRect(0, 0, w, h);
-  g.fillStyle = ac; g.fillRect(0, h * .055, w, h * .012); g.fillRect(0, h * .9, w, h * .055); g.fillStyle = ink; g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.fillStyle = ac; for (const v of [.045, .058, .915, .928]) g.fillRect(0, h * v, w, h * .005); g.fillStyle = ink; g.textAlign = 'center'; g.textBaseline = 'middle';
   const latin = (t.match(/[ -~]/g) || []).length > t.length * .6, avail = h * .76;
   if (latin) { g.translate(w / 2, h * .48); g.rotate(Math.PI / 2); let s = w * .5; do { g.font = `700 ${s}px ${SANS}`; s -= 1; } while (g.measureText(t).width > avail && s > 8); g.fillText(t, 0, 0); }
   else { let ch = [...t.replace(/\s+/g, '')]; const s = Math.min(w * .62, avail / Math.min(ch.length, 15)); const n = Math.floor(avail / s); if (ch.length > n) ch = ch.slice(0, n - 1).concat('︙'); g.font = `700 ${s * .9}px ${SANS}`; const y0 = h * .105 + s / 2; ch.forEach((c, i) => { if (/[，。、．！？]/.test(c)) g.fillText(c, w / 2 + s * .35, y0 + (i - .35) * s); else g.fillText(c, w / 2, y0 + i * s); }); }
