@@ -15,6 +15,19 @@
 
 各世界的資料夾是 `site/`、`blender/`、`qa/` 的例外，負責方以上表為準；規格見 [site/worlds/README.md](site/worlds/README.md)。自行併入的 pull request 只能包含自己負責的 `wNN/` 資料夾；要登記到 `site/worlds/index.js` 或改共用檔時，通知負責方處理。
 
+### 世界的精修階段（2026-12-31 起）
+
+第 1、2、3、4、6、7、9、10、11 世界先由製作討論串完成，再交給 Codex 精修。輪到誰，看 `main` 上 `site/worlds/wNN/README.md` 的第一行：
+
+| 第一行 | 誰可以改這個世界的三個 `wNN/` 資料夾 |
+|---|---|
+| 沒有檔案，或是其他內容 | 製作討論串 |
+| `狀態：完成，可精修` | Codex，在分支 `codex/refine-wNN`；其他人先不動 |
+| `狀態：已精修` | 精修結束；要再修改，先通知同步討論串 |
+
+- Codex 依 1、2、3、4、6、7、9、10、11 的順序，一次精修一個，每個世界一個 pull request，只改該世界的三個 `wNN/` 資料夾。
+- 同步討論串檢查後併入，並通知場景討論串更新網頁。第 5 世界與金字塔第一輪的 pull request 也依此檢查。
+
 ### 例外：金字塔精修（2026-12-30 起，暫時）
 
 Codex 精修金字塔期間，可以修改 `site/`、`blender/`、`qa/` 中與金字塔相關的檔案，範圍見 [blender/HANDOFF-pyramid.md](blender/HANDOFF-pyramid.md)。
