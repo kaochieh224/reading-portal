@@ -41,7 +41,7 @@
     "2c97fb80"
   ],
   "sha256": {
-    "qa/batch-11.jpg": "2b311d161a2e0c2c74ad41c6970277831f55b6cf8f9cf170a8528924731bf2e7",
+    "qa/batch-11.jpg": "059fa49a7b8146556353bc42c82697f0b258c4f8b357b0a192b83ede0d248e56",
     "textures/aggregate-mr.png": "25e3e12c44547ac6652d0e1b4b69e0eb0cd7ef57e4a7f429d26b3da04d66e0af",
     "textures/aggregate-n.png": "02b2047d5a5e437fb7aae6d9685ec433fbca09ff8a79f342e40619db665fa0f7",
     "textures/aggregate.png": "d6add008b726a877e89b9750cd2f3d3112b4638821d3df24e43f676db9d06794",
@@ -67,6 +67,8 @@
     "textures/grain-mr.png": "14d525b014c8c5e9c478b4b1314ba7f2796511250d1664fb9df90fd6186c690a",
     "textures/grain-n.png": "68cba55d221550a742ab55644c1b2b0950de27b559cfa488ee208ff8963c19cd",
     "textures/grain.png": "eb527dce0e3337dc77f388c9bcef36cc0b350a8863ce1ac7a574a15e9b1008f7",
+    "textures/handling-mr.png": "2e705955be1eee8024e0439005d6c47c8a4c82c614f38f6ccaf79f69d04a49c8",
+    "textures/handling.png": "217695f621f23759bbd59ab2429fb8d1f2d31c010231c2bec9e4fcfd2519bc01",
     "textures/hide-mr.png": "df4af261f64d0cda3b0af5bdbd890c9c276af95232f749d4e92f79f65664b77d",
     "textures/hide-n.png": "76a7ce8af36f1b6d11f90da7a548741fc0132c87007c659e28b405a93ac96c75",
     "textures/hide.png": "2535c5c244292c62dc080455ee6ee8d047534b0fc7d63860930e7a9641e6989d",
@@ -206,7 +208,7 @@
     "564e62bf/why.txt": "65ef3a20339e56e577ad45842422af970578ceaac173e58997ace5b93c60df00",
     "1e24d9a5/1e24d9a5.glb": "83f24bf44ce13b2a3832f6dec0427bf2fdfd2919716979962d517bba9eef6e4e",
     "1e24d9a5/why.txt": "5b65cdb99575667bd3417d4fdc09b53e912868e3deff6b526e35e128b56ec3ae",
-    "2c97fb80/2c97fb80.glb": "7060b086f665f56d73cb39508cb94502c78c8edd80808b43578b93cf48b34490",
-    "2c97fb80/why.txt": "3fc143948f1c1ea37bdfebcd9e83f46276b988506dade8f4a0178bd1991a3177"
+    "2c97fb80/2c97fb80.glb": "ce2a1e56a447886a1f6fe381caf3b60bc7ebc7995cbcf3f13b4f15f478593ff2",
+    "2c97fb80/why.txt": "ca6460be5eeeac1e18ed19a0dac8d3d6574bb3e536d867c42f23d2a5aa41c16f"
   }
 }

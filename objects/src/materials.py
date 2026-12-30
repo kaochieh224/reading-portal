@@ -1037,3 +1037,70 @@ FINISHES.update({
 })
 BLENDED.update(("Glass.Vial","Liquid.Neon"))
 EMITTERS["Liquid.Neon"]=[.233,.46,.007]
+
+FINISHES.update({
+    "Paint.Studio":Finish("245696",.48,.86,"lacquer","lacquer-n",.48,243,"lacquer-mr"),
+})
+
+FINISHES.update({
+    "Glass.Cyan":Sheer("4EABB7",.32,.158,"handling","slip-n",.038,152,"",.51),
+    "Phosphor.Teal":Finish("185F68",.17,.27,"slip","slip-n",.12,97,""),
+})
+
+FINISHES.update({
+    "Timber.Saw":Finish("B89E80",0,.99,"timber","timber-n",.46,216,"timber-mr"),
+})
+
+FINISHES.update({
+    "Light.Geode":Finish("2047C1",.12,.42,"silt","silt-n",.47,32,"silt-mr"),
+    "Glass.Assay":Sheer("91C0FC",.31,.117,"handling","slip-n",.037,184,"",.241),
+})
+EMITTERS["Light.Geode"]=[.011,.086,.85]
+
+FINISHES.update({
+    "Paint.Bebop":Finish("218E99",.45,.73,"slip","lacquer-n",.29,405,"satinmill-mr"),
+    "Alloy.Cymbal":Finish("D9AD63",.87,.86,"satinmill","slip-n",.11,281,"satinmill-mr"),
+})
+
+BLENDED.update({"Glass.Cyan","Glass.Assay"})
+
+FINISHES.update({
+    "Resin.Vellum":Finish("D8D8CF",.05,.87,"slip","peel-n",.25,274,"slip-mr"),
+})
+
+FINISHES.update({
+    "Resin.Badge":Finish("FDFEFF",.015,.55,"handling","slip-n",.042,143,""),
+})
+
+for dye,shade in (
+    ("Violet","9768BF"),("Iris","636FC4"),("Marine","49B6D8"),("Jade","62BE88"),
+    ("Lemon","FFD75A"),("Orange","FF9952"),("Red","F5544C")):
+    key="Gauze."+dye
+    FINISHES[key]=Sheer(shade,0,.98,"voile","voile-n",.64,227,"voile-mr",.684)
+    BLENDED.add(key)
+
+FINISHES.update({
+    "Paper.Oiled":Sheer("FFF7EF",.014,.92,"oilpaper","oilpaper-n",.52,1157,"oilpaper-mr",.816),
+    "Paper.Splice":Finish("B65A3E",.025,.94,"kozo","washi-n",.43,266,"washi-mr"),
+})
+BLENDED.add("Paper.Oiled")
+
+FINISHES["Print.CoachStop"]=Finish("FFFAED",0,.99,"suburban","washi-n",.23,355,"washi-mr")
+
+FINISHES.update({
+    "Earth.Littoral":Finish("DFE6DC",0,.87,"shingle","shingle-n",.78,1492,"aggregate-mr"),
+    "Water.Shallows":Sheer("A0CDDA",.44,.145,"","swell-n",.43,2018,"swell-mr",.302),
+    "Water.Slice":Sheer("6FABB9",.15,.136,"","swell-n",.11,2661,"swell-mr",.395),
+})
+BLENDED.update({"Water.Shallows","Water.Slice"})
+
+EMITTERS["Water.Shallows"]=[1.,.91,.76]
+EMISSIVE_MAPS["Water.Shallows"]="backwash"
+OPTICAL["Water.Shallows"]={"KHR_materials_emissive_strength":{"emissiveStrength":3.8}}
+FINISHES["Timber.Classroom"]=Finish("FFF9F0",.022,.95,"inkfoot","inkfoot-n",.37,658,"inkfoot-mr")
+
+FINISHES.update({
+    "Iron.School":Finish("484948",.59,.93,"steel","steel-n",.47,104,"steel-mr"),
+    "Timber.Desk":Finish("FFF9EF",.025,.92,"rahmen","timber-n",.174,368,"timber-mr"),
+    "Timber.Mortise":Finish("DBBDA7",.025,.92,"rahmen","timber-n",.157,326,"timber-mr"),
+})

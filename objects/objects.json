@@ -274,13 +274,13 @@
     "why": "來自未來的男孩披著彩虹飛過天空，穿越時空的旅程也讓他遇見了小女孩。",
     "confidence": "high",
     "size_m": [
-      1.2440233,
+      1.202388,
       1.6166528,
-      0.8659485
+      0.9715858
     ],
     "tris": [
-      8172,
-      2748,
+      10720,
+      2328,
       362
     ],
     "materials": [
@@ -288,17 +288,16 @@
       "Nickel.Smoked",
       "Timber.Ash",
       "Cloth.Muslin",
-      "Satin.Violet",
-      "Cloth.Flax",
-      "Satin.Iris",
-      "Satin.Marine",
-      "Satin.Jade",
-      "Satin.Lemon",
-      "Satin.Orange",
-      "Satin.Red",
       "Cloth.Indigo",
       "Aluminium.Dark",
-      "Glass.Opal"
+      "Glass.Opal",
+      "Gauze.Violet",
+      "Gauze.Iris",
+      "Gauze.Marine",
+      "Gauze.Jade",
+      "Gauze.Lemon",
+      "Gauze.Orange",
+      "Gauze.Red"
     ],
     "seed": 2877269289,
     "status": "passed"
@@ -496,37 +495,38 @@
   },
   {
     "id": "3aa77ba6",
-    "object": "門禁讀卡機",
+    "object": "亮著藍光的門禁面板與白卡",
     "why": "工程師得刷卡才能進出實驗室，誰能開哪一扇門，也決定了誰能逃出去。",
     "confidence": "high",
     "size_m": [
-      0.09,
-      0.16,
-      0.0465626
+      0.178,
+      0.152,
+      0.0444239
     ],
     "tris": [
-      7044,
-      576,
-      84
+      5884,
+      1256,
+      244
     ],
     "materials": [
-      "Alloy.OldNickel",
-      "Paint.Petrol",
-      "Rubber.Fretted",
-      "Resin.Smoke",
-      "Enamel.Carbon",
-      "Paint.Oxide",
-      "Resin.Moulded",
-      "Print.Stencil",
-      "Resin.Polish",
-      "Steel.Cast",
-      "Paint.Forest",
-      "Steel.Worn",
-      "Paint.Slate",
-      "Oxide.Crust",
-      "Alloy.File",
-      "Dust.Seam",
-      "Alloy.Pitted"
+      "Stone.Ash",
+      "Stone.Plaster",
+      "Resin.Graphite",
+      "Aluminium.Dark",
+      "Metal.Satin",
+      "Steel.Lancet",
+      "Hide.Slate",
+      "Light.Azure",
+      "Nickel.Smoked",
+      "Resin.Badge",
+      "Nickel.Cold",
+      "Aluminium.Hairline",
+      "Glass.Assay",
+      "Light.Ion",
+      "Light.Arc",
+      "Metal.BlackOxide",
+      "Alloy.Pitted",
+      "Aluminium.Edge"
     ],
     "seed": 984054694,
     "status": "passed"
@@ -895,29 +895,29 @@
   },
   {
     "id": "f1a02fa9",
-    "object": "機械手臂活塞",
+    "object": "立在展示座上的機械前臂",
     "why": "未來留下的金屬手臂成了研究樣本，推動了日後威脅人類的技術。",
     "confidence": "high",
     "size_m": [
-      0.110678,
-      0.32352,
-      0.082
+      0.1918719,
+      0.49642,
+      0.1917439
     ],
     "tris": [
-      12300,
-      1092,
-      246
+      8250,
+      2348,
+      284
     ],
     "materials": [
-      "Alloy.Tin",
-      "Metal.Satin",
-      "Alloy.Pitted",
-      "Paint.Garnet",
-      "Metal.BlackOxide",
+      "Steel.Cast",
+      "Nickel.Cold",
+      "Steel.Lancet",
       "Alloy.Blackened",
-      "Steel.Worn",
-      "Alloy.File",
-      "Residue.Oil"
+      "Aluminium.Dark",
+      "Steel.Vault",
+      "Rubber.Charcoal",
+      "Nickel.Smoked",
+      "Resin.Graphite"
     ],
     "seed": 4053807017,
     "status": "passed"
@@ -2411,93 +2411,89 @@
   },
   {
     "id": "a6d3e680",
-    "object": "裝著綠色液體的安瓿",
-    "why": "一劑綠色藥液讓女明星分出一個更年輕的自己，兩人得輪流使用同一段人生。",
+    "object": "裝著螢光黃綠藥液的小玻璃瓶",
+    "why": "一劑黃綠色藥液讓女明星分出一個更年輕的自己，兩人得輪流使用同一段人生。",
     "confidence": "high",
     "size_m": [
-      0.0176071,
-      0.06602,
-      0.0175941
+      0.0231905,
+      0.044085,
+      0.0232374
     ],
     "tris": [
-      8996,
-      1696,
-      280
+      7180,
+      1998,
+      392
     ],
     "materials": [
-      "Crystal.Optical",
-      "Skin.Green",
-      "Paint.Navy",
-      "Paint.Oxide",
-      "Glass.Milk",
-      "Glass.Bottle",
-      "Paper.Cut",
-      "Paint.Ivory",
-      "Paint.Fog"
+      "Glass.Vial",
+      "Liquid.Neon",
+      "Rubber.Case",
+      "Aluminium.Hairline",
+      "Rubber.Soot",
+      "Nickel.Cold",
+      "Aluminium.Dark",
+      "Resin.Graphite",
+      "Glass.Cornea"
     ],
     "seed": 2798904960,
     "status": "passed"
   },
   {
     "id": "efb875b7",
-    "object": "墜落的攝影棚燈",
-    "why": "一盞燈從藍天掉到街上，楚門住了一輩子的小鎮露出了破綻。",
+    "object": "標著 SIRIUS 的攝影棚燈",
+    "why": "一盞標著天狼星的燈從藍天掉到街上，楚門住了一輩子的小鎮露出了破綻。",
     "confidence": "high",
     "size_m": [
-      0.3984326,
-      0.3714678,
-      0.4490845
+      0.344,
+      0.455,
+      0.243
     ],
     "tris": [
-      9880,
-      2068,
-      296
+      9622,
+      2624,
+      324
     ],
     "materials": [
-      "Alloy.Blackened",
-      "Paint.Petrol",
-      "Steel.Cast",
-      "Alloy.Tin",
-      "Resin.Polish",
+      "Aluminium.Dark",
+      "Paint.Studio",
       "Glass.Opal",
-      "Alloy.Pitted",
       "Glass.Milk",
-      "Rubber.Fretted",
-      "Metal.Satin",
-      "Metal.BlackOxide",
-      "Oxide.Crust",
+      "Aluminium.Hairline",
+      "Nickel.Smoked",
+      "Steel.Cast",
+      "Hide.Slate",
+      "Nickel.Cold",
+      "Alloy.Pitted",
+      "Paper.Ivory",
+      "Paper.Tide",
       "Enamel.Carbon",
-      "Print.Stencil"
+      "Steel.Lancet"
     ],
     "seed": 4021843383,
     "status": "passed"
   },
   {
     "id": "1f77c355",
-    "object": "鐘樓螺旋梯",
-    "why": "史考提追著女子上鐘樓，往樓梯中央一望，懼高症就讓他再也挪不動腳。",
+    "object": "鐘樓深井裡的直角木梯",
+    "why": "史考提追著女子上鐘樓，往樓梯中央的深井一望，懼高症就讓他再也挪不動腳。",
     "confidence": "high",
     "size_m": [
-      1.506405,
-      3.1226625,
-      1.4964216
+      5.318,
+      15.4185,
+      5.318
     ],
     "tris": [
-      8424,
-      1700,
-      358
+      4912,
+      1524,
+      288
     ],
     "materials": [
-      "Stone.Tuff",
-      "Alloy.Hot",
-      "Alloy.Blackened",
+      "Timber.Soak",
+      "Timber.Gate",
       "Timber.Beam",
-      "Alloy.Pitted",
-      "Metal.Satin",
-      "Metal.BlackOxide",
-      "Timber.Scrape",
-      "Timber.Red",
-      "Oxide.Crust"
+      "Timber.Plank",
+      "Timber.Rail",
+      "Alloy.Pitted"
     ],
     "seed": 527942485,
     "status": "passed"
@@ -2695,34 +2691,31 @@
   },
   {
     "id": "591f6063",
-    "object": "教室木課桌",
-    "why": "老師請學生站上課桌，從高一點的地方再看一次熟悉的教室。",
+    "object": "留著鞋印的掀蓋木課桌",
+    "why": "老師曾請學生站上課桌換個角度看世界，最後學生也站上課桌向他道別。",
     "confidence": "high",
     "size_m": [
       0.658,
-      0.73478,
-      0.4675
+      0.744735,
+      0.4497513
     ],
     "tris": [
-      7732,
-      1020,
-      232
+      8600,
+      1684,
+      340
     ],
     "materials": [
-      "Timber.Plank",
-      "Timber.Beam",
-      "Timber.Ash",
-      "Alloy.Pitted",
-      "Metal.Satin",
-      "Metal.BlackOxide",
       "Alloy.Blackened",
+      "Iron.School",
+      "Nickel.Smoked",
+      "Steel.Cast",
+      "Alloy.Pitted",
+      "Metal.BlackOxide",
+      "Timber.Mortise",
+      "Timber.Ash",
+      "Timber.Desk",
       "Timber.Incision",
-      "Enamel.Carbon",
-      "Paint.Primer",
-      "Timber.Birch",
-      "Dust.Seam",
-      "Paper.Aged",
-      "Print.Stencil",
+      "Timber.Classroom",
       "Timber.Scrape"
     ],
     "seed": 1495228515,
@@ -3017,8 +3010,8 @@
       1.274511
     ],
     "tris": [
-      8066,
-      2208,
+      9172,
+      2272,
       396
     ],
     "materials": [
@@ -3031,19 +3024,23 @@
       "Timber.Oiled",
       "Timber.Ash",
       "Paper.Aged",
+      "Print.CoachStop",
       "Steel.Cast",
       "Alloy.Pitted",
       "Timber.Handle",
       "Aluminium.Dark",
       "Enamel.Cinder",
-      "Paper.Umbrella",
       "Timber.Salt",
       "Glass.Cornea",
       "Water.Crest",
       "Flora.Wilt",
       "Flora.Margin",
       "Skin.Chestnut",
-      "Timber.Husk"
+      "Timber.Husk",
+      "Paper.Oiled",
+      "Paper.Splice",
+      "Timber.Scrape",
+      "Glass.Vial"
     ],
     "seed": 3482165132,
     "status": "passed"
@@ -3298,36 +3295,38 @@
     "why": "千尋拿著鍋爐爺爺珍藏的車票，從海面上的小月台搭車去找錢婆婆。",
     "confidence": "high",
     "size_m": [
-      8.28,
+      9.6701604,
       3.93653,
-      4.52
+      5.627388
     ],
     "tris": [
-      8296,
-      1696,
-      248
+      7230,
+      1928,
+      368
     ],
     "materials": [
-      "Water.Shingle",
-      "Water.Lagoon",
-      "Alloy.Pitted",
-      "Nickel.Cold",
-      "Steel.Cast",
-      "Timber.Drift",
-      "Timber.Salt",
       "Stone.Waterline",
       "Stone.Ash",
       "Paper.Saffron",
       "Stone.Tuff",
+      "Timber.Drift",
       "Timber.Ash",
+      "Steel.Cast",
       "Timber.Oiled",
+      "Timber.Salt",
       "Enamel.Verdant",
       "Enamel.Cinder",
       "Paper.Ivory",
+      "Alloy.Pitted",
       "Light.Shade",
       "Alloy.Blackened",
-      "Light.Wave",
-      "Water.Crest"
+      "Nickel.Cold",
+      "Earth.Littoral",
+      "Water.Slice",
+      "Water.Shallows",
+      "Stone.Basalt",
+      "Stone.Lime",
+      "Stone.Shale"
     ],
     "seed": 356733868,
     "status": "passed"
@@ -4212,31 +4211,30 @@
   },
   {
     "id": "537b72b3",
-    "object": "打不開的罐頭",
-    "why": "鋼琴家躲在華沙廢墟裡，找到了食物，卻得費盡力氣打開手上那罐罐頭。",
+    "object": "罐口敲凹的酸黃瓜罐頭",
+    "why": "鋼琴家躲在華沙的廢墟裡，好不容易找到一罐酸黃瓜，卻連開罐都得費盡力氣。",
     "confidence": "high",
     "size_m": [
-      0.0897698,
-      0.112,
-      0.09929
+      0.0907334,
+      0.11,
+      0.090799
     ],
     "tris": [
-      10406,
-      2896,
-      184
+      7578,
+      2560,
+      360
     ],
     "materials": [
-      "Alloy.OldNickel",
+      "Nickel.Smoked",
       "Alloy.Pitted",
-      "Alloy.Foxed",
-      "Paper.Return",
-      "Paper.Cut",
-      "Paper.Ruby",
-      "Pigment.Print",
-      "Enamel.Carbon",
-      "Alloy.File",
+      "Aluminium.Edge",
       "Oxide.Crust",
-      "Paper.Kraft"
+      "Aluminium.Dark",
+      "Paper.Tide",
+      "Tin.Kiszone",
+      "Aluminium.Hairline",
+      "Oxide.Wash",
+      "Paper.Fuzz"
     ],
     "seed": 1400599219,
     "status": "passed"
@@ -4366,43 +4364,36 @@
   },
   {
     "id": "db397b0e",
-    "object": "夢境回放眼罩",
-    "why": "一部能把影像傳進腦中的機器，讓人沉迷於反覆觀看自己昨夜的夢。",
+    "object": "藍綠色的夢境回放目鏡",
+    "why": "人們戴上目鏡，一遍遍看昨晚的夢，愈來愈捨不得回到眼前的生活。",
     "confidence": "high",
     "size_m": [
-      0.2424365,
-      0.095,
-      0.2737723
+      0.2218422,
+      0.08233,
+      0.2064707
     ],
     "tris": [
-      6728,
-      1512,
-      224
+      10152,
+      2148,
+      292
     ],
     "materials": [
-      "Hide.Charred",
-      "Hide.Saddle",
-      "Resin.Smoke",
-      "Rubber.Fretted",
-      "Alloy.Blackened",
-      "Optics.Violet",
-      "Metal.Stained",
-      "Cloth.Fuzz",
-      "Optics.Iris",
-      "Alloy.Tin",
+      "Resin.Graphite",
+      "Steel.Blue",
       "Metal.Satin",
+      "Hide.Slate",
+      "Aluminium.Dark",
+      "Phosphor.Teal",
+      "Glass.Cyan",
+      "Rubber.Charcoal",
+      "Nickel.Smoked",
+      "Glass.Tinted",
       "Metal.BlackOxide",
       "Alloy.Pitted",
-      "Cloth.Night",
-      "Paint.Petrol",
-      "Steel.Cast",
-      "Rubber.Soot",
-      "Enamel.Carbon",
-      "Print.Stencil",
-      "Enamel.Vermilion",
-      "Light.Phosphor",
-      "Steel.Worn",
-      "Metal.Dull"
+      "Nickel.Cold",
+      "Aluminium.Edge",
+      "Alloy.Blackened",
+      "Resin.Moulded"
     ],
     "seed": 3677977358,
     "status": "passed"
@@ -5093,28 +5084,29 @@
   },
   {
     "id": "feb20e89",
-    "object": "燒黑半面的硬幣",
+    "object": "一面燒黑的銀色硬幣",
     "why": "檢察官把生死交給一枚硬幣，落地時朝上的那一面決定對方的命運。",
     "confidence": "high",
     "size_m": [
-      0.0320972,
-      0.0319515,
-      0.0029029
+      0.0380916,
+      0.037922,
+      0.0036278
     ],
     "tris": [
-      9120,
-      940,
-      92
+      9590,
+      1674,
+      232
     ],
     "materials": [
-      "Regolith.Soot",
-      "Alloy.Hot",
       "Alloy.Blackened",
-      "Alloy.File",
-      "Alloy.OldNickel",
+      "Alloy.Hot",
       "Alloy.Tin",
-      "Alloy.Bare",
-      "Alloy.Pitted"
+      "Nickel.Cold",
+      "Steel.Spun",
+      "Nickel.Smoked",
+      "Regolith.Soot",
+      "Aluminium.Hairline",
+      "Aluminium.Dark"
     ],
     "seed": 4273081993,
     "status": "passed"
@@ -5297,33 +5289,31 @@
   },
   {
     "id": "71f9efac",
-    "object": "油井抽油機",
-    "why": "石油商把鑽井架搬到小鎮，地底的油也改變了居民和教會手中的籌碼。",
+    "object": "木造格架鑽油塔",
+    "why": "石油商在小鎮架起鑽油塔，地底的油也改變了居民和教會手中的籌碼。",
     "confidence": "high",
     "size_m": [
-      7.23,
-      4.7696503,
-      2.25
+      8.3319998,
+      25.6720009,
+      8.3299999
     ],
     "tris": [
-      8092,
-      1808,
-      272
+      5408,
+      1876,
+      340
     ],
     "materials": [
-      "Stone.Tuff",
-      "Steel.Cast",
-      "Paint.Asphalt",
-      "Metal.Satin",
+      "Earth.Bluff",
+      "Timber.Soak",
+      "Timber.Gate",
+      "Timber.Rail",
+      "Timber.Ash",
       "Alloy.Pitted",
-      "Paint.English",
-      "Alloy.Foxed",
-      "Steel.Worn",
-      "Alloy.File",
+      "Timber.Plank",
+      "Steel.Cast",
+      "Metal.Satin",
       "Alloy.Blackened",
-      "Alloy.Pipe",
-      "Steel.Blue",
-      "Rubber.Soot"
+      "Nickel.Smoked"
     ],
     "seed": 1912205228,
     "status": "passed"
@@ -5449,40 +5439,33 @@
   },
   {
     "id": "c83e3706",
-    "object": "封存礦石的試樣管",
-    "why": "瓦干達把珍貴的礦藏藏了幾代，年輕國王得決定要和外界分享多少。",
+    "object": "透出藍光的金屬試樣管",
+    "why": "瓦干達世代守著地下的珍貴礦脈，年輕國王得決定要和外界分享多少。",
     "confidence": "low",
     "size_m": [
-      0.068,
-      0.1731305,
-      0.0690407
+      0.03272,
+      0.1965318,
+      0.03176
     ],
     "tris": [
-      7634,
-      1648,
+      8550,
+      2244,
       212
     ],
     "materials": [
+      "Glass.Assay",
+      "Steel.Lancet",
+      "Nickel.Smoked",
+      "Rubber.Charcoal",
       "Alloy.Blackened",
-      "Rubber.Soot",
-      "Alloy.Tempered",
-      "Regolith.Soot",
-      "Metal.Dull",
-      "Rubber.Backing",
-      "Crystal.Optical",
-      "Stone.Shale",
-      "Optics.Iris",
-      "Glass.Mirror",
-      "Paint.Midnight",
-      "Alloy.Pitted",
-      "Rubber.Fretted",
-      "Alloy.Tin",
-      "Enamel.Carbon",
-      "Metal.Satin",
-      "Metal.BlackOxide",
-      "Paper.Return",
-      "Pigment.Print",
-      "Alloy.Bare"
+      "Nickel.Cold",
+      "Aluminium.Dark",
+      "Aluminium.Hairline",
+      "Light.Ion",
+      "Light.Geode",
+      "Light.Azure",
+      "Optics.Blue",
+      "Resin.Graphite"
     ],
     "seed": 3359520518,
     "status": "passed"
@@ -5866,36 +5849,30 @@
   },
   {
     "id": "d4989c29",
-    "object": "火星馬鈴薯栽培槽",
-    "why": "受困火星的太空人把配給的馬鈴薯切塊種下，想撐到救援抵達。",
+    "object": "火星紅土裡的馬鈴薯田",
+    "why": "受困火星的太空人把配給的馬鈴薯切塊種進土裡，盼著靠收成撐到救援抵達。",
     "confidence": "high",
     "size_m": [
-      1.1546536,
-      0.4158222,
-      0.7426538
+      1.1195845,
+      0.5134748,
+      0.7373982
     ],
     "tris": [
-      10404,
-      2940,
-      364
+      9544,
+      2092,
+      260
     ],
     "materials": [
-      "Rubber.Case",
-      "Alloy.Zinc",
-      "Earth.Humus",
-      "Alloy.OldNickel",
-      "Metal.Stained",
-      "Rubber.Fretted",
-      "Paint.Slate",
-      "Paint.Carmine",
-      "Steel.Cast",
+      "Alloy.Blackened",
+      "Aluminium.Dark",
+      "Earth.Regolith",
+      "Nickel.Smoked",
+      "Earth.Furrow",
       "Skin.Russet",
-      "Organic.Seed",
       "Flora.Stalk",
+      "Leaf.Cress",
       "Flora.Leaf",
-      "Flora.Margin",
-      "Flora.Vein",
-      "Earth.Alluvium"
+      "Flora.Margin"
     ],
     "seed": 3566771241,
     "status": "passed"
@@ -5931,63 +5908,58 @@
   },
   {
     "id": "d1b41cd7",
-    "object": "蘆葦編嬰兒籃",
-    "why": "母親把摩西放進籃子順水送走，他被王室收養後在宮中長大。",
+    "object": "塗著瀝青的蘆葦籃",
+    "why": "母親把摩西放進塗了瀝青的蘆葦籃，讓水流帶著他離開追兵。",
     "confidence": "high",
     "size_m": [
-      0.906028,
-      0.3423832,
-      0.5192105
+      0.8875921,
+      0.3950389,
+      0.5328983
     ],
     "tris": [
-      9166,
-      2734,
-      270
+      9804,
+      2794,
+      240
     ],
     "materials": [
-      "Cloth.Straw",
-      "Cloth.Khaki",
-      "Flora.Bast",
-      "Cloth.Duck",
+      "Reed.Pitch",
+      "Reed.Tar",
+      "Reed.Shine",
       "Cloth.Kapok",
-      "Cloth.Olive",
-      "Cloth.Linen"
+      "Cloth.Muslin",
+      "Cloth.Flax"
     ],
     "seed": 3518242007,
     "status": "passed"
   },
   {
     "id": "02f465a7",
-    "object": "地質用小石鎚",
+    "object": "尖鎬頭的地質小石鎚",
     "why": "安迪託人弄來一把小石鎚，獄友怎麼也想不到他能靠它挖穿牢房。",
     "confidence": "high",
     "size_m": [
-      0.24,
-      0.03195,
-      0.129
+      0.1625293,
+      0.248,
+      0.02935
     ],
     "tris": [
-      5270,
-      1252,
-      120
+      5782,
+      1052,
+      180
     ],
     "materials": [
-      "Alloy.Tin",
+      "Timber.Oiled",
       "Alloy.Tempered",
+      "Steel.Lancet",
+      "Metal.Satin",
+      "Aluminium.Hairline",
+      "Nickel.Smoked",
       "Alloy.Pitted",
-      "Alloy.File",
-      "Timber.Handle",
-      "Hide.Charred",
-      "Hide.Saddle",
-      "Hide.Black",
-      "Metal.Dull",
-      "Timber.Scrape",
       "Timber.Ash",
-      "Steel.Cast",
-      "Stone.Gypsum",
-      "Hide.Lining",
-      "Alloy.Foxed",
-      "Enamel.Carbon"
+      "Aluminium.Dark",
+      "Aluminium.Edge",
+      "Hide.Charred",
+      "Timber.Incision"
     ],
     "seed": 49571239,
     "status": "passed"
@@ -9510,8 +9482,8 @@
   },
   {
     "id": "2c97fb80",
-    "object": "傻瓜底片相機",
-    "why": "洋洋替別人拍後腦勺，想把每個人自己看不見的那一半拿給他看。",
+    "object": "洋洋的銀色傻瓜相機",
+    "why": "洋洋用相機替別人拍後腦勺，想把每個人自己看不見的那一半拿給他看。",
     "confidence": "high",
     "size_m": [
       0.1756598,
@@ -9519,19 +9491,18 @@
       0.06615
     ],
     "tris": [
-      9232,
-      1746,
+      9950,
+      1906,
       222
     ],
     "materials": [
-      "Resin.Smoke",
-      "Resin.Moulded",
-      "Rubber.Case",
-      "Paint.Midnight",
+      "Aluminium.Hairline",
+      "Aluminium.Touch",
+      "Nickel.Cold",
       "Steel.Cast",
       "Resin.Polish",
-      "Alloy.OldNickel",
-      "Rubber.Fretted",
+      "Steel.Vault",
+      "Steel.Lancet",
       "Optics.Blue",
       "Dust.Seam",
       "Glass.Opal",
@@ -9549,7 +9520,10 @@
       "Alloy.Pitted",
       "Cloth.Night",
       "Cloth.Binding",
-      "Alloy.File"
+      "Alloy.File",
+      "Glass.Obsidian",
+      "Nickel.Smoked",
+      "Glass.Milk"
     ],
     "seed": 748157824,
     "status": "passed"
@@ -10284,37 +10258,37 @@
   },
   {
     "id": "b125de17",
-    "object": "機電轉輪組",
-    "why": "戰時的解碼團隊得讓一排排轉輪日夜運轉，搶在情報失效前讀懂電報。",
+    "object": "垂著紅電線的三排轉輪機",
+    "why": "一排排轉輪日夜不停地轉，戰時的團隊得趕在情報失效前讀懂電報。",
     "confidence": "high",
     "size_m": [
-      0.582,
-      0.562,
-      0.2503
+      2.4149023,
+      1.8003371,
+      0.6217149
     ],
     "tris": [
-      9248,
-      1304,
-      352
+      7264,
+      2196,
+      344
     ],
     "materials": [
-      "Paint.Moss",
       "Steel.Cast",
-      "Alloy.Hot",
-      "Alloy.Blackened",
-      "Paint.Asphalt",
-      "Paint.Garnet",
-      "Resin.Polish",
-      "Alloy.Zinc",
-      "Paper.Tide",
-      "Paint.Midnight",
-      "Paint.English",
-      "Alloy.Pitted",
-      "Metal.Stained",
       "Metal.Satin",
-      "Metal.BlackOxide",
-      "Enamel.Carbon",
-      "Alloy.Bare"
+      "Enamel.Cinder",
+      "Alloy.Blackened",
+      "Aluminium.Dark",
+      "Paint.Midnight",
+      "Nickel.Smoked",
+      "Print.Rotor",
+      "Paint.Carmine",
+      "Paint.English",
+      "Paint.Ochre",
+      "Enamel.Turquoise",
+      "Resin.Graphite",
+      "Alloy.Pitted",
+      "Aluminium.Hairline",
+      "Enamel.Vermilion",
+      "Paint.Garnet"
     ],
     "seed": 2972048919,
     "status": "passed"
@@ -10357,26 +10331,34 @@
   },
   {
     "id": "62739521",
-    "object": "檢驗用培養皿",
-    "why": "南極基地的人把血樣一份份分開，想找出混進同伴之中的異物。",
+    "object": "貼著姓名的血液培養皿與手術刀",
+    "why": "南極基地的人把血樣分裝在寫著姓名的培養皿裡，想找出混進同伴之中的異物。",
     "confidence": "high",
     "size_m": [
-      0.0899872,
-      0.01537,
-      0.0901093
+      0.143,
+      0.0161868,
+      0.123
     ],
     "tris": [
-      7712,
-      1794,
-      176
+      10004,
+      2056,
+      320
     ],
     "materials": [
-      "Crystal.Optical",
+      "Paper.Kraft",
+      "Glass.Vial",
       "Liquid.Clot",
+      "Crystal.Optical",
+      "Paper.Fold",
       "Paper.Tide",
       "Enamel.Carbon",
-      "Glass.Milk",
-      "Crystal.Flint"
+      "Paper.Ivory",
+      "Steel.Lancet",
+      "Aluminium.Edge",
+      "Nickel.Cold",
+      "Aluminium.Dark",
+      "Nickel.Smoked",
+      "Alloy.Pitted"
     ],
     "seed": 1651741985,
     "status": "passed"
@@ -10473,31 +10455,28 @@
   },
   {
     "id": "d79e9c7c",
-    "object": "貼著價碼的木棺",
+    "object": "掛著手寫價牌的素木棺",
     "why": "兩派人馬忙著搶地盤，浪人剛進鎮就發現最有生意做的是棺材鋪。",
     "confidence": "high",
     "size_m": [
-      1.911,
-      0.5315,
-      0.724189
+      1.85,
+      0.505,
+      0.5925
     ],
     "tris": [
-      7900,
-      1268,
-      284
+      5488,
+      1056,
+      176
     ],
     "materials": [
       "Timber.Beam",
       "Timber.Ash",
-      "Timber.Plank",
-      "Timber.Spruce",
-      "Timber.Salt",
-      "Cloth.Warp",
-      "Alloy.Pitted",
-      "Metal.Stained",
-      "Paper.Tide",
+      "Timber.Saw",
+      "Timber.Pine",
+      "Timber.Oiled",
       "Timber.Incision",
-      "Timber.Scrape"
+      "Timber.Scrape",
+      "Timber.Spruce"
     ],
     "seed": 3617496188,
     "status": "passed"
@@ -11539,35 +11518,36 @@
   },
   {
     "id": "49fe40ad",
-    "object": "練團用的腳踏大鼓",
-    "why": "關一邊打鼓一邊想起自己失去的朋友，有些話她一直沒法向父親說出口。",
+    "object": "藍綠色爵士鼓與銅鈸",
+    "why": "電影開場，鼓手愈敲愈急，想起死去的好友和一直不敢告訴父親的祕密。",
     "confidence": "high",
     "size_m": [
-      0.670947,
-      0.566,
-      0.787
+      0.8974705,
+      0.9938463,
+      0.7959158
     ],
     "tris": [
-      8800,
-      1924,
-      372
+      8322,
+      2262,
+      396
     ],
     "materials": [
-      "Paint.Claret",
-      "Resin.Smoke",
-      "Alloy.Blackened",
-      "Alloy.Tin",
+      "Paint.Bebop",
+      "Resin.Graphite",
+      "Steel.Vault",
+      "Aluminium.Dark",
+      "Nickel.Cold",
+      "Resin.Vellum",
       "Rubber.Case",
+      "Alloy.Blackened",
       "Alloy.Pitted",
-      "Alloy.File",
-      "Alloy.Foxed",
-      "Hide.RawSeam",
-      "Metal.Satin",
+      "Aluminium.Hairline",
       "Cloth.Kapok",
-      "Rubber.Fretted",
-      "Cloth.Plum",
-      "Rubber.Soot",
-      "Hide.Raw"
+      "Alloy.Cymbal",
+      "Rubber.Charcoal",
+      "Metal.Satin",
+      "Alloy.Gilt",
+      "Nickel.Smoked"
     ],
     "seed": 1241399469,
     "status": "passed"
@@ -12615,32 +12595,27 @@
   },
   {
     "id": "676a0f14",
-    "object": "別上袖口的白緞帶",
-    "why": "牧師把白緞帶綁在孩子身上，要他們時時記得大人眼中的純潔。",
+    "object": "繫著白布帶的羊毛衣袖",
+    "why": "牧師把白緞帶綁在孩子的手臂上，要他們時時記得大人眼中的純潔。",
     "confidence": "high",
     "size_m": [
-      0.1448343,
-      0.1474989,
-      0.1389102
+      0.1627983,
+      0.4756944,
+      0.1592172
     ],
     "tris": [
-      7352,
-      2190,
-      388
+      8214,
+      2200,
+      292
     ],
     "materials": [
-      "Cloth.Night",
       "Cloth.Coal",
-      "Cloth.Muslin",
-      "Cloth.Binding",
-      "Cloth.Soft",
-      "Cloth.Fleece",
-      "Alloy.Tin",
-      "China.Bone",
-      "Alloy.File",
+      "Cloth.Night",
       "Timber.Ebony",
+      "Hide.Charred",
       "Wax.Thread",
-      "Cloth.Khaki"
+      "Cloth.Muslin",
+      "Cloth.Soft"
     ],
     "seed": 1735003924,
     "status": "passed"
