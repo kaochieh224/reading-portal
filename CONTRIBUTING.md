@@ -9,7 +9,7 @@
 | `objects/` | Codex | 分批直接推到 `main` |
 | 第 1、2、3、4、6、7、9、10、11 世界的 `site/worlds/wNN/`、`blender/worlds/wNN/`、`qa/worlds/wNN/` | Claude「製作其他九個世界」討論串 | 自己的分支開 pull request，檢查後自行併入（高捷 2026-12-31 同意） |
 | 第 5 世界的 `site/worlds/w05/`、`blender/worlds/w05/`、`qa/worlds/w05/` | Codex「製作十個世界並精修金字塔」討論串 | 自己的分支開 pull request，由同步討論串檢查後併入 |
-| 第 8 世界：`site/w8.js`、`site/assets/` 的 `s8*`、`cradle*`、`spine*`、`sky8.jpg`、`obj8.json`，`blender/` 的 `bake8*.py`、`collect8.py`、`models5.py`、`pano/ge_w8.hdr`，以及三個 `worlds/w08/` 資料夾 | 同上（高捷 2026-12-31 要求重做太空站） | 同上；共用檔 `site/assets/meta.json` 只改上述素材的欄位。場景討論串暫時不改這些檔案，併入後由它更新網頁 |
+| 第 8 世界：`site/w8.js`、`site/assets/` 的 `s8*`、`deck*`（不再使用時可刪除）、`cradle*`、`spine*`、`sky8.jpg`、`obj8.json`，`blender/` 的 `bake8*.py`、`collect8.py`、`models3.py`、`models5.py`、`pano/ge_w8.hdr`，以及三個 `worlds/w08/` 資料夾 | 同上（高捷 2026-12-31 要求重做太空站） | 同上；共用檔 `site/assets/meta.json` 只改上述素材的欄位。`coil*` 由蟲洞過場共用，不改也不刪。場景討論串暫時不改這些檔案，併入後由它更新網頁 |
 | `site/`、`blender/`、`qa/`、`docs/`、`preview/`、`tools/`、根目錄檔案（含 `AGENTS.md` 與本檔） | Claude「同步視閱單網站到 GitHub」討論串 | 工作分支開 pull request，檢查通過後自行併入（高捷 2026-12-30 同意） |
 
 不改別人的資料夾。需要對方調整時，請對方改。
