@@ -7,7 +7,7 @@
 | 範圍 | 負責方 | 進入 `main` 的方式 |
 |---|---|---|
 | `objects/` | Codex | 分批直接推到 `main` |
-| `site/`、`blender/`、`qa/`、`tools/`、根目錄檔案（含 `AGENTS.md` 與本檔） | Claude「同步視閱單網站到 GitHub」討論串 | 工作分支開 pull request，高捷看過後併入 |
+| `site/`、`blender/`、`qa/`、`tools/`、根目錄檔案（含 `AGENTS.md` 與本檔） | Claude「同步視閱單網站到 GitHub」討論串 | 工作分支開 pull request，檢查通過後自行併入（高捷 2026-12-30 同意） |
 
 不改別人的資料夾。需要對方調整時，請對方改。
 
