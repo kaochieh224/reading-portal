@@ -23,4 +23,16 @@ done || true
 if grep -rnIE 'netflix\.com[^"[:space:]]*\?|trackId=|trkid=|tctx=' site blender README.md; then
   echo '仍有 Netflix 追蹤碼，請先處理再提交。' >&2; exit 1
 fi
-echo '同步完成。提交前請看 git status，確認沒有新的海報或書封檔。'
+# 公開儲存庫：擋下私人連結、信箱與金鑰
+if grep -rnIE 'app\.notion\.com|AIza[0-9A-Za-z_-]{20}|gh[pousr]_[A-Za-z0-9]{20}|sk-[A-Za-z0-9-]{20}|[A-Za-z0-9._%+-]+@(gmail|outlook|hotmail|yahoo|icloud)\.' site blender README.md; then
+  echo '發現私人連結、信箱或金鑰，請先移除再提交。' >&2; exit 1
+fi
+big="$(find site blender qa -type f -size +50M)"
+[ -z "$big" ] || { echo "超過 50 MB，請先壓縮或拆分：$big" >&2; exit 1; }
+if [ -f "$SRC/AGENTS.md" ]; then
+  grep -q 'CONTRIBUTING\.md' "$SRC/AGENTS.md" || { echo 'AGENTS.md 缺少「先讀 CONTRIBUTING.md」' >&2; exit 1; }
+  cp "$SRC/AGENTS.md" AGENTS.md
+fi
+echo '同步完成。有變動的檔案（沒有列出就不用提交）：'
+git status --short -- site blender qa README.md AGENTS.md
+echo '用 git add <路徑> 指定提交，不用 git add -A。原則見 CONTRIBUTING.md。'
