@@ -16,4 +16,11 @@ put() { # 來源資料夾 目標資料夾
 for d in blender qa; do put "$SRC/$d" "$d"; done
 put "$SRC/$SITE" site
 sed -e 's/^- `data\/`.*/- `data\/` 從 Notion 匯出的原始清單（不公開，未放進此儲存庫）/' -e 's/、海報圖集）/）/' "$SRC/README.md" > README.md
+# 移除 Netflix 連結的追蹤參數，保留連結；清完仍找得到就中止
+grep -rlIE 'netflix\.com[^"[:space:]]*\?' site blender README.md | while read -r f; do
+  sed -i -E 's#(netflix\.com/[^"?[:space:]]*)\?[^"[:space:]]*#\1#g' "$f"; echo "已清除 Netflix 追蹤碼：$f"
+done || true
+if grep -rnIE 'netflix\.com[^"[:space:]]*\?|trackId=|trkid=|tctx=' site blender README.md; then
+  echo '仍有 Netflix 追蹤碼，請先處理再提交。' >&2; exit 1
+fi
 echo '同步完成。提交前請看 git status，確認沒有新的海報或書封檔。'
