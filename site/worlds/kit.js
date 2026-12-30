@@ -18,14 +18,14 @@ export function track(keys) {
 /* 把場景、鏡頭與作品位置組成網站認得的世界。slots 每件：
    { o 作品, p 位置, n 面向觀眾的方向, up 上方, sz 點選直徑, seat 底座矩陣, big?, zone?, hero? }，zone 預設是「程度　場景名」
    會移動的作品可在 tick 裡直接改 p／n／up；作品被選取時（id === sel）必須停在原地。 */
-export function makeWorld({ id, scene, pose, slots, tick, exp = 1.6, range = 40, uHov = uniform(-1), objPack = {}, labels = ['', '入門', '進階', '深入'], introEnd = .12, grade = null, makeTransit = null, leave = null, dispose = null, cams = null }) {
+export function makeWorld({ id, scene, pose, slots, tick, exp = 1.6, range = 40, uHov = uniform(-1), objPack = {}, labels = ['', '入門', '進階', '深入'], introEnd = .12, grade = null, makeTransit = null, leave = null, skin = null, dispose = null, cams = null }) {
   const v = V3(), e = V3(), tmp = { p: V3(), q: V3(), up: V3(0, 1, 0) }; slots.forEach((q, i) => { q.i = i; });
   const REC = new Map(slots.map(q => [q.o.id, { type: q.o.k === 'b' ? 'book' : 'film', w: id, i: q.i, p: q.p, n: q.n, up: q.up, o: q.o, q, sym: objPack[q.o.id] }]));
   const pick = ray => { let b = null; for (const q of slots) { const t = v.copy(q.p).sub(ray.origin).dot(ray.direction); if (t < .4 || t > range) continue; const d = e.copy(ray.origin).addScaledVector(ray.direction, t).distanceTo(q.p); if (d < q.sz * .55 && (!b || t < b.t)) b = { t, id: q.o.id }; } return b?.id; };
   const uOf = i => { const q = REC.get(i).q; let b = 0, d = 1e9; for (let k = 0; k <= 500; k++) { pose(k / 500, tmp); const x = tmp.p.distanceToSquared(q.p); if (x < d) { d = x; b = k / 500; } } return b; };
   slots.forEach(q => { q.zone ||= q.o.scene ? `${labels[q.o.l]}　${q.o.scene.name}` : ''; });
   const lvAt = u => { if (u < introEnd) return null; pose(u, tmp); let b = null, d = 1e9; for (const q of slots) { const x = tmp.q.distanceToSquared(q.p); if (x < d) { d = x; b = q; } } return b && (b.zone || labels[b.o.l]); };
-  return { id, scene, pose, tick, pick, REC, uHov, uOf, lvAt, slots, exp, grade, makeTransit, leave, dispose, objPack, cams };
+  return { id, scene, pose, tick, pick, REC, uHov, uOf, lvAt, slots, exp, grade, makeTransit, leave, skin, dispose, objPack, cams };
 }
 
 /* 大事件的時鐘：每 every 秒一次、全長 len 秒，在 states 種狀態之間輪替。訪客閱讀作品（sel 不是 null）或減少動態時暫停。
