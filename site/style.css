@@ -242,12 +242,13 @@ body.ld #sec,body.ld #title,body.ld #wn,body.ld #sgh{opacity:0!important}
 @media (max-aspect-ratio:9/10){#sgp b{font-size:23px}#sgp span{font-size:15px}}
 /* 白紙底的世界：平常的字改成深色，打開作品時才用深底白字 */
 body.warp #skip{text-shadow:0 0 14px #000,0 0 5px #000,0 1px 2px #000}
-body.paper::after{background:linear-gradient(#f4f1ea00,#f4f1eae0)}
-body.paper[data-sg=""] :is(#sec,#wn,#sgh){color:#171717;text-shadow:0 0 3px #f4f1ea,0 0 8px #f4f1ea,0 0 18px #f4f1ea}
-body.paper[data-sg=""] #sgh .lb{background:#f4f1eae6;padding:1px 8px;margin-top:3px}
+body.paper::after{background:linear-gradient(rgb(var(--pp) / 0.00),rgb(var(--pp) / 0.88))}
+body.paper[data-sg=""] :is(#sec,#wn,#sgh){color:#171717;text-shadow:0 0 3px rgb(var(--pp)),0 0 8px rgb(var(--pp)),0 0 18px rgb(var(--pp))}
+body.paper[data-sg=""] #sgh .lb{background:rgb(var(--pp) / 0.90);padding:1px 8px;margin-top:3px}
 body.paper[data-sg=""] #wn span{color:#171717}
 body.paper[data-sg=""] #sec span:nth-child(2)::before{background:#17171780}
 body.paper[data-sg=""] #sgh :is(kbd,small){color:#4a4238;opacity:1}
 body.paper #sgt,body.paper .sga .lb,body.paper .lb kbd{color:#f0e2cb}
 @media (max-width:760px){body.magic #sec,body.magic #wn{bottom:auto;top:18px}} /* 小視窗：地名移到上方，不跟下方按鈕重疊 */
-@media (max-width:760px){.lb kbd{display:none}body.paper[data-sg=""] :is(#sec,#wn){background:#f4f1eae6;padding:4px 10px;margin-left:-10px}}
+@media (max-width:760px){.lb kbd{display:none}body.paper[data-sg=""] :is(#sec,#wn){background:rgb(var(--pp) / 0.90);padding:4px 10px;margin-left:-10px}}
+@media (max-width:560px){body.magic #sgh .lb{font-size:13px;padding-left:4px;padding-right:4px}}
