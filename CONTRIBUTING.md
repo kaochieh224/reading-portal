@@ -7,12 +7,13 @@
 | 範圍 | 負責方 | 進入 `main` 的方式 |
 |---|---|---|
 | `objects/` | Codex | 分批直接推到 `main` |
-| `site/worlds/wNN/`、`blender/worlds/wNN/`、`qa/worlds/wNN/` | 製作該世界的討論串或 Codex | 自己的分支開 pull request，由同步討論串檢查後併入 |
+| 第 1、2、3、4、6、7、9、10、11 世界的 `site/worlds/wNN/`、`blender/worlds/wNN/`、`qa/worlds/wNN/` | Claude「製作其他九個世界」討論串 | 自己的分支開 pull request，檢查後自行併入（高捷 2026-12-31 同意） |
+| 第 5、8 世界的 `site/worlds/wNN/`、`blender/worlds/wNN/`、`qa/worlds/wNN/` | 製作該世界的討論串或 Codex | 自己的分支開 pull request，由同步討論串檢查後併入 |
 | `site/`、`blender/`、`qa/`、`docs/`、`preview/`、`tools/`、根目錄檔案（含 `AGENTS.md` 與本檔） | Claude「同步視閱單網站到 GitHub」討論串 | 工作分支開 pull request，檢查通過後自行併入（高捷 2026-12-30 同意） |
 
 不改別人的資料夾。需要對方調整時，請對方改。
 
-各世界的資料夾是 `site/`、`blender/`、`qa/` 的例外，負責方以上表為準；規格見 [site/worlds/README.md](site/worlds/README.md)。
+各世界的資料夾是 `site/`、`blender/`、`qa/` 的例外，負責方以上表為準；規格見 [site/worlds/README.md](site/worlds/README.md)。自行併入的 pull request 只能包含自己負責的 `wNN/` 資料夾；要登記到 `site/worlds/index.js` 或改共用檔時，通知負責方處理。
 
 ### 例外：金字塔精修（2026-12-30 起，暫時）
 
