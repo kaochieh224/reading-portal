@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>外牆扶壁的六秒位移 · 訊號金字塔</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#111112;color:#f6f5f2;font:15px/1.55 "Noto Sans TC","Microsoft JhengHei",sans-serif}
+main{width:min(100% - 40px,1440px,max(880px,139vh));margin:auto;padding:28px 0}header,nav,footer,.choices{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header,nav,footer{justify-content:space-between}
+h1{margin:0;font-size:clamp(21px,2.2vw,30px);font-weight:600;letter-spacing:.04em}small,output,.legend{font-family:"Space Mono",Consolas,"Microsoft JhengHei",monospace}small{font-size:13px;color:#a8a8ac}
+i{display:inline-block;width:8px;height:8px;background:#ff5d52;border-radius:50%;vertical-align:1px;margin-right:9px}
+nav{margin:18px 0 12px}.choices{gap:3px}button{background:#232326;border:0;padding:8px 21px;color:#ddd;font:inherit;font-weight:600;cursor:pointer;border-radius:3px}button[aria-pressed=true]{background:#eee;color:#171718}
+button:hover{box-shadow:inset 0 -2px #e95750}button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #ff7064;outline-offset:3px}
+label{cursor:pointer}input{accent-color:#e54c43;width:16px;height:16px;vertical-align:-3px;margin:0 8px 0 0}
+figure{margin:0;position:relative;aspect-ratio:16/9;background:#080809}img,svg{position:absolute;inset:0;width:100%;height:100%;display:block}img{cursor:ew-resize}
+[hidden]{display:none!important}svg{pointer-events:none}.mark{cursor:pointer;pointer-events:all}.mark:focus{outline:none}.mark:hover .ring,.mark:focus .ring,.mark.selected .ring{stroke:currentColor;stroke-dasharray:3 3}
+footer{margin:14px 0 9px;gap:8px}output{font-size:16px}.legend{font-size:14px}.legend b{font-weight:400;margin-left:14px;color:#ff776c}
+p{margin:5px 0;color:#bdbdc1;font-size:14px}a{color:#eeedf0;text-underline-offset:3px}
+@media(max-width:660px){main{width:calc(100% - 24px);padding:15px 0}header,nav{gap:8px}button{padding:7px 16px}small,.legend,p{font-size:13px}nav{margin:12px 0}output{font-size:14px}}
+</style>
+<main>
+<header><h1>外牆扶壁的六秒位移</h1><small><i></i>u=.02　/　1920 × 1080　/　WebGPU Q2</small></header>
+<nav aria-label="切換畫面">
+<div class="choices">
+<button aria-pressed="true">第 5 秒</button><button aria-pressed="false">第 11 秒</button><button aria-pressed="false">差異 × 5</button>
+</div>
+<label><input type="checkbox" id="show">標出移動至少 12 px 的 17 根扶壁</label>
+</nav>
+<figure>
+<img src="far-05.jpg" alt="入口全景，第 5 秒">
+<img src="far-11.jpg" alt="入口全景，第 11 秒" hidden>
+<img src="far-diff.jpg" alt="兩格 RGB 絕對差放大五倍，天空的極光也隨時間移動" hidden>
+<svg viewBox="0 0 1920 1080" aria-label="鋼箍的位移向量" hidden></svg>
+</figure>
+<footer>
+<output aria-live="polite">點畫面或按左右鍵，原位切換兩格。</output>
+<span class="legend">● 12 至未滿 30 px　12 根 <b>● 30 px 以上　5 根</b></span>
+</footer>
+<p>開啟標記後，點箭頭可讀取編號和距離。圓點是第 5 秒的位置，箭頭指向第 11 秒。位移以原圖像素計。</p>
+<p>31 根扶壁中，28 根在兩格都看得到同一道鋼箍。差異圖也包含極光、落沙與其他光影變化。<a href="far.csv">逐根量測</a>　<a href="motion.svg">24 秒行程</a></p>
+</main>
+<script>
+const rows = [[4,4,34.173,1223.069,639.223,1219.851,605.202],[6,2,15.707,1493.289,697.431,1496.181,712.869],[8,3,20.135,658.948,571.505,659.448,551.376],[10,2,33.095,461.822,610.32,465.085,577.385],[11,2,35.04,1136.881,566.202,1139.345,601.155],[13,2,16.045,1438.691,598.674,1436.36,582.799],[14,3,13.357,885.597,436.985,885.672,450.343],[15,2,14.494,734.506,486.195,734.03,500.682],[16,2,25.44,598.174,464.692,596.28,490.061],[18,3,31.088,1235.753,468.061,1232.771,437.117],[20,2,30.595,868.91,408.015,868.874,377.42],[21,2,17.202,724.584,420.028,725.064,402.832],[22,2,16.438,639.567,408.808,638.48,425.209],[23,2,13.12,1029.049,407.048,1028.479,393.94],[24,2,29.76,1168.11,379.874,1170.287,409.554],[27,2,15.32,769.527,321.172,769.407,336.491],[29,2,25.579,999.982,278.601,999.024,253.039]];
+const frames = [...document.querySelectorAll('img')], choices = [...document.querySelectorAll('button')];
+const svg = document.querySelector('svg'), box = document.querySelector('input'), statusLine = document.querySelector('output');
+const help = statusLine.textContent;
+let current = 0;
+function frame(i) {
+  current = i;
+  frames.forEach((im, j) => im.hidden = j !== i);
+  choices.forEach((b, j) => b.setAttribute('aria-pressed', j === i));
+}
+function swap() { frame(current === 0 ? 1 : 0); }
+choices.forEach((b, i) => b.onclick = () => frame(i));
+frames.forEach(im => im.onclick = swap);
+window.addEventListener('keydown', e => {
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  if (e.key === 'ArrowLeft') frame(0);
+  if (e.key === 'ArrowRight') frame(1);
+  if (e.key === '3') frame(2);
+});
+box.onchange = () => {
+  svg.toggleAttribute('hidden', !box.checked);
+  if (!box.checked) statusLine.textContent = help;
+  else statusLine.textContent = '點箭頭查看這根扶壁的位移。';
+  svg.querySelector('.selected')?.classList.remove('selected');
+};
+for (const [id, band, px, x, y, X, Y] of rows) {
+  const el = document.createElementNS(svg.namespaceURI, 'g');
+  const angle = Math.atan2(Y-y, X-x)*180/Math.PI;
+  const text = '扶壁 ' + String(id).padStart(2,'0') + '　/　第 ' + band + ' 道鋼箍　/　' + (Y<y?'上移':'下移') + '　' + px.toFixed(2) + ' px';
+  el.setAttribute('class','mark');
+  el.setAttribute('tabindex','0');
+  el.setAttribute('role','button');
+  el.setAttribute('aria-label',text);
+  el.setAttribute('transform','translate('+x+' '+y+') rotate('+angle+')');
+  el.style.color = px >= 30 ? '#ff6657' : 'white';
+  const shaft = 'M0 0H' + px + 'm-6 -5l6 5 -6 5';
+  el.innerHTML = '<title>'+text+'</title><circle class="ring" cx="'+(px/2)+'" r="28" fill="transparent" stroke="none" stroke-width="2"/>'+
+    '<path d="'+shaft+'" fill="none" stroke="#111" stroke-width="6"/><path d="'+shaft+'" fill="none" stroke="currentColor" stroke-width="3"/>'+
+    '<circle r="4" fill="currentColor" stroke="#111" stroke-width="1.5"/>';
+  const select = () => {
+    svg.querySelector('.selected')?.classList.remove('selected');
+    el.classList.add('selected');
+    statusLine.textContent = text;
+  };
+  el.onfocus = el.onclick = select;
+  el.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); select(); } };
+  svg.appendChild(el);
+}
+</script>
+</html>
