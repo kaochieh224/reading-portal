@@ -34,7 +34,7 @@
     "9b5c353c"
   ],
   "sha256": {
-    "qa/batch-07.jpg": "1d3aeb64b9eb0f860b137e55076702c428f2e1e018dfb30acc362ceda7a45ae0",
+    "qa/batch-07.jpg": "5b4013810bc22979ae0361bcbc1d82fb25091b8285adb2372576e932c25412be",
     "textures/aggregate-mr.png": "25e3e12c44547ac6652d0e1b4b69e0eb0cd7ef57e4a7f429d26b3da04d66e0af",
     "textures/aggregate-n.png": "02b2047d5a5e437fb7aae6d9685ec433fbca09ff8a79f342e40619db665fa0f7",
     "textures/aggregate.png": "d6add008b726a877e89b9750cd2f3d3112b4638821d3df24e43f676db9d06794",
@@ -71,6 +71,7 @@
     "textures/peel-mr.png": "68433cd36e091b2a2d25d597d947a2ec046c76e3bf3d994331024fcbcf9ffe91",
     "textures/peel-n.png": "7b78e63eff6ad231da186485f276d5009a0615fed256131e028f210b971e390d",
     "textures/peel.png": "5bec61aa9613eb944f52c32abcbb00e243b2216a1f0acd0523b7a65ae68aa146",
+    "textures/pickles.png": "5d4422b87bbd9b55986a4f3121b8e2d14bca9109b120e37a5dd3f59a3009e377",
     "textures/pinnate-mr.png": "0afabdc5e55bde54352384fb3b7e800ce4dbd5cae8e3cd6d0327e445720dbe84",
     "textures/pinnate-n.png": "2c63865b6b99de447babc5653d00a2f64d7cbcaa80fddbfea43e17692a0efadc",
     "textures/pinnate.png": "7e51386cc48af233e9b256adbac4a230c21382676c4c4a2cbcaac1d2358dae1d",
@@ -127,7 +128,7 @@
     "58475dc0/why.txt": "40f73779b620ae0eee2b9db0da7a2f1b7a22747e7a70779a5fedcb2b5abccea9",
     "cd788045/cd788045.glb": "8530530ea93fc74599f11147372694d11078f2e2fe8ddbf0c3f5cf6968899999",
     "cd788045/why.txt": "d6cc9a4d498412bbf1623127300058cfcfc60f9053fa4989bf51f3f998d0425a",
-    "c56d1976/c56d1976.glb": "2b8e09c1922b6535596c5c45ab2b4ebb9cfff853bcb073ad6bdd42972aa8d121",
+    "c56d1976/c56d1976.glb": "46b4ab23145133bcf5025a43834295f549d75a08defbaec9776d0c1ca601a66a",
     "c56d1976/why.txt": "43124e5b41151d0ff0973f54969244ff98b3266459f7c9523b8b3d0a4cf48fd7",
     "21cf504f/21cf504f.glb": "8062d6c449149df171637b865ff706ac6ae858d528e0f147544eceaddb1f09ed",
     "21cf504f/why.txt": "dbbf1843be1c9eb7993ca72fe8f75bfad43884adce4f0fb32fd2fbd6e9c8f520",
