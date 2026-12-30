@@ -1,0 +1,198 @@
+{
+  "views": [
+    "front",
+    "side",
+    "back",
+    "bottom",
+    "three_quarter",
+    "detail"
+  ],
+  "levels": {
+    "1a70bb1c": [
+      {
+        "tris": 14976,
+        "size_m": [
+          0.1350991,
+          0.2185834,
+          0.09
+        ],
+        "shells": 67,
+        "support_mm": [
+          56.4,
+          56.4
+        ],
+        "contact_area_mm2": 437.954
+      },
+      {
+        "tris": 2996,
+        "size_m": [
+          0.1351363,
+          0.2183498,
+          0.09
+        ],
+        "shells": 41,
+        "support_mm": [
+          58.6,
+          58.6
+        ],
+        "contact_area_mm2": 563.925
+      },
+      {
+        "tris": 398,
+        "size_m": [
+          0.135,
+          0.2192776,
+          0.09
+        ],
+        "shells": 14,
+        "support_mm": [
+          55.161,
+          58.0
+        ],
+        "contact_area_mm2": 2471.637
+      }
+    ],
+    "1cef70b7": [
+      {
+        "tris": 14494,
+        "size_m": [
+          0.1586154,
+          0.09521,
+          0.1119495
+        ],
+        "shells": 172,
+        "support_mm": [
+          96.4,
+          37.02
+        ],
+        "contact_area_mm2": 198.843
+      },
+      {
+        "tris": 2666,
+        "size_m": [
+          0.1587985,
+          0.094685,
+          0.111595
+        ],
+        "shells": 56,
+        "support_mm": [
+          97.2,
+          37.82
+        ],
+        "contact_area_mm2": 260.736
+      },
+      {
+        "tris": 398,
+        "size_m": [
+          0.1516,
+          0.09305,
+          0.1095
+        ],
+        "shells": 11,
+        "support_mm": [
+          138.0,
+          46.5
+        ],
+        "contact_area_mm2": 6258.58
+      }
+    ],
+    "b2bf5710": [
+      {
+        "tris": 8256,
+        "size_m": [
+          0.1629573,
+          0.0772027,
+          0.1740027
+        ],
+        "shells": 104,
+        "support_mm": [
+          22.84,
+          17.36
+        ],
+        "contact_area_mm2": 310.876
+      },
+      {
+        "tris": 1924,
+        "size_m": [
+          0.1629069,
+          0.0771963,
+          0.1740109
+        ],
+        "shells": 32,
+        "support_mm": [
+          22.84,
+          17.36
+        ],
+        "contact_area_mm2": 310.876
+      },
+      {
+        "tris": 400,
+        "size_m": [
+          0.1629046,
+          0.0771929,
+          0.1739116
+        ],
+        "shells": 24,
+        "support_mm": [
+          22.84,
+          17.36
+        ],
+        "contact_area_mm2": 310.876
+      }
+    ]
+  },
+  "sha256": {
+    "1a70bb1c/1a70bb1c.glb": "143c47a0b68dba18c62e1374a89e0317cb65d07fb8b6d8d8858fa3656cd4661b",
+    "1cef70b7/1cef70b7.glb": "652c6d855de5ff0c0c295bc0010cdea00fc622066393cc90bdda47d7760f4a6e",
+    "b2bf5710/b2bf5710.glb": "195f7de08cf80d49f1127dd0f2df248bbbe5f796fde994504466edf1e5486e2e",
+    "qa/1a70bb1c.jpg": "081e24013ccca4475fd855929aa900615482133065fd7a6246995213d8314d2a",
+    "qa/1cef70b7.jpg": "872d975743dd9101d1c00db313e9eba4c2dc615995275db3b72cda84ca6e8db6",
+    "qa/b2bf5710.jpg": "81f09d591a96630704adbeecce94fd2d782acac73f349f90627be40080ad01ef",
+    "qa/comparison.jpg": "4b8dba340ac273f3ead7e884170493b28967e3ba4aac345181abf939b9f124a7",
+    "qa/details.jpg": "dfed5d2b187921a6ba7a1d2cf806e0cc5d83e29036d6f49d70602daf64b749c3",
+    "qa/lod.jpg": "b517534d39511263131ae582fcdb12490c819f7f96142ef7620807da8899afbe",
+    "qa/neutral.jpg": "daf05210d690ff358fadbd3d29a959a2f134223d0322c65eb945b7b4ae92ed6b",
+    "qa/pilot.png": "3b979396b700c11c487e05b25007701e4f86998d373f2cd3de9846d46e083a37",
+    "qa/revision.jpg": "c067ae9a8713df17fa7787324d8f827958bd94e0062a892abb9e2f08d35bd413",
+    "qa/rose-original/1a70bb1c_0_detail.png": "7400828c7ac5364a18e45e71ba781ef138bc3486db27715bd309844eb595f655",
+    "qa/rose-original/1a70bb1c_0_front.png": "487666edcdafd0be091de5f285c2b15b76d16d6e72ae5d41f66660a0f1726312",
+    "qa/rose-original/1a70bb1c_0_three_quarter.png": "4b49de56470c605a527a2a9cc6a4dba27e1bf4ce629cf053e4efb9f1fa3aacb4",
+    "qa/wear.jpg": "83e3daadbef618ea8d33c43ea3c11d32a0c2a310427c011e4a0759ab0ff8fdc4",
+    "textures/brass.png": "d2a42b476fc20f64cf9463862e26d89eb93c2af39573b42cfa02eb541e3cc0cd",
+    "textures/craquele-mr.png": "bdd6de8a2a3d225d4464fad4ad1d7768b77f5a216f9a57ac36c744c8c97a3443",
+    "textures/craquele-n.png": "3a6ce612a0571517f820d711636e044328e5f82c5ab8e168acb85dfd37067aeb",
+    "textures/craquele.png": "64b3f638847b967e4fc9687bffeec7990321df0ca87b0bdba4edc6be0f6e21b3",
+    "textures/crosshatch-mr.png": "c623bd12966ef1bce45b67266c9fc67e25670436d3d114b65ab8efc4be8b9147",
+    "textures/crosshatch-n.png": "5dff5d3ac772784710493ec161bcc85f8fb0ed603bd0b6045404e69c512a9395",
+    "textures/crosshatch.png": "b04e8dff5a99c8537b0cc8334170629fbfe7fe86f0bf0ef8cd7c6c373ddb100e",
+    "textures/damp-clay-mr.png": "0dba963d8b5792b81ec71ebcd95ba3cce478fd676dd91eaadd97d3b547f8da59",
+    "textures/damp-clay-n.png": "d785e6ff222d0cc04e40462dc23772a77bd3bf8fed5787b5ed3102aaa4781e1a",
+    "textures/damp-clay.png": "6bf1657eff1ff03f5550db406b655b581e75fc7aa159d7813034c01b98f7f552",
+    "textures/grain-mr.png": "14d525b014c8c5e9c478b4b1314ba7f2796511250d1664fb9df90fd6186c690a",
+    "textures/grain-n.png": "68cba55d221550a742ab55644c1b2b0950de27b559cfa488ee208ff8963c19cd",
+    "textures/grain.png": "eb527dce0e3337dc77f388c9bcef36cc0b350a8863ce1ac7a574a15e9b1008f7",
+    "textures/kozo.png": "8b09afcd4e6dfb319a9190436cddc9ae9ba0a11b919a3f450abb0a5999a48742",
+    "textures/loam-mr.png": "46895bdbd3c943e82e901f419c929c980ef98e89e2866bfd9e1bf7bee6a1a7e4",
+    "textures/loam-n.png": "fa1607ef2e146952607c9b895d58bc3e2c87d6b73f6f30bf828b36aa888bde48",
+    "textures/loam.png": "37287b6acfd886a5153af3e7503db6c37766f48d5e757fbbf3c55565013c4c45",
+    "textures/nickel-mr.png": "1b272c6438d11e1e6e960f7a6c86a86a438020fc6b06e860951e7982f32918f0",
+    "textures/nickel-n.png": "d5beebac91c7f625cc1a883e8e343b1daadc276d48671f39ae4f90d5a22089e7",
+    "textures/nickel.png": "ebafe81c7e0b044abdc294940b4e31bfa2c8f91e038238501917f35af80a6d2e",
+    "textures/pinnate-mr.png": "0afabdc5e55bde54352384fb3b7e800ce4dbd5cae8e3cd6d0327e445720dbe84",
+    "textures/pinnate-n.png": "2c63865b6b99de447babc5653d00a2f64d7cbcaa80fddbfea43e17692a0efadc",
+    "textures/pinnate.png": "7e51386cc48af233e9b256adbac4a230c21382676c4c4a2cbcaac1d2358dae1d",
+    "textures/scale-mr.png": "7e8711ff68a4c10e5fb745232c1890bec8159824f133af62b7ac76cdb79fa682",
+    "textures/scale-n.png": "c91d3d6b8475db1903f64239f99c1598f91e7b3c529ed3e3eda033d2776ace84",
+    "textures/scale.png": "2e3073ed5383900a06c8df233848ee53260671766e294a9bc0a4adba634ac6fd",
+    "textures/terracotta-mr.png": "256cd07be2fec8dba8d2b58bd0df6b6cdd08dee52778f451801c89f798a84872",
+    "textures/terracotta-n.png": "81f61308b337877bac4792cb61ffce145bf0b81edaec6ba88435905ce4426fd8",
+    "textures/terracotta.png": "93b3d4cf3f51bf908ee7de62552d7acaacdd27d56bf0664c648761835110ccac",
+    "textures/velvet-mr.png": "530dca7cd89ef96523c5c8161a4eb9a2918f02cffff39c11c3491d99e9b1ab9b",
+    "textures/velvet-n.png": "3e2548b2e904f498756475a67af56cadf722557a5f93feb0041c04918f680aa9",
+    "textures/velvet.png": "1f1eed5b557cbe5c6c77714bb0af940d07507c5612e5542db27ac59d4b1b811e",
+    "textures/washi-mr.png": "8f9d0cc9aa8e14e2ddf53b0e5d4e88e2832503a97da974d8113b0fa12bc90532",
+    "textures/washi-n.png": "40209b3c15a8a67d8654b71bfe6a8cfec74f9b59a776b16d41e3720fa1b09bca",
+    "textures/washi-stained.png": "46ee14fad8f8542374b7b066f65fea70a3dc4f10c8c2b3809e672d2775fb1dab",
+    "textures/washi.png": "e5f5b20326f9132d36de825f4ae8a2a3d9e89a25895acd81bd18d5829eb27397"
+  }
+}

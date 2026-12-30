@@ -1,0 +1,103 @@
+[
+  {
+    "id": "1a70bb1c",
+    "object": "一盆紅玫瑰",
+    "why": "小王子替一朵玫瑰澆水、擋風，後來見到滿園的玫瑰，他牽掛的還是那一朵。",
+    "confidence": "high",
+    "size_m": [
+      0.1350991,
+      0.2185834,
+      0.09
+    ],
+    "tris": [
+      14976,
+      2996,
+      398
+    ],
+    "materials": [
+      "Clay.Foot",
+      "Clay.Bisque",
+      "Glaze.Pine",
+      "Glaze.Spruce",
+      "Clay.Fracture",
+      "Clay.Chip",
+      "Earth.Loam",
+      "Earth.Pumice",
+      "Earth.Bark",
+      "Flora.Stalk",
+      "Flora.Thorn",
+      "Flora.Leaf",
+      "Flora.Margin",
+      "Flora.Vein",
+      "Flora.Sepal",
+      "Flora.Carmine",
+      "Flora.Cut"
+    ],
+    "seed": 443595548,
+    "status": "passed"
+  },
+  {
+    "id": "1cef70b7",
+    "object": "底片單眼相機",
+    "why": "攝影師反覆放大在公園拍的照片，從模糊的人影中察覺自己可能拍到了一樁命案。",
+    "confidence": "high",
+    "size_m": [
+      0.1586154,
+      0.09521,
+      0.1119495
+    ],
+    "tris": [
+      14494,
+      2666,
+      398
+    ],
+    "materials": [
+      "Rubber.Pebble",
+      "Metal.Brass",
+      "Metal.Satin",
+      "Rubber.Backing",
+      "Metal.BlackOxide",
+      "Metal.Gunmetal",
+      "Metal.Chrome",
+      "Enamel.Carbon",
+      "Optics.Violet",
+      "Optics.Iris",
+      "Metal.Scale",
+      "Metal.Knurl",
+      "Enamel.Vermilion",
+      "Enamel.Ivory",
+      "Optics.Cyan",
+      "Optics.Blue",
+      "Rubber.Charcoal",
+      "Residue.Dust"
+    ],
+    "seed": 485454007,
+    "status": "passed"
+  },
+  {
+    "id": "b2bf5710",
+    "object": "展翅的紙鶴",
+    "why": "紙鶴的長頸、尖喙和雙翼都摺自同一張紙，片中的藝術家和數學家也用摺痕把平面變成立體。",
+    "confidence": "high",
+    "size_m": [
+      0.1629573,
+      0.0772027,
+      0.1740027
+    ],
+    "tris": [
+      8256,
+      1924,
+      400
+    ],
+    "materials": [
+      "Paper.Aged",
+      "Paper.Ivory",
+      "Paper.Return",
+      "Paper.Cut",
+      "Paper.Fuzz",
+      "Paper.Tide"
+    ],
+    "seed": 2998884112,
+    "status": "passed"
+  }
+]
