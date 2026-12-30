@@ -126,7 +126,7 @@ ui.progress(.74, '佈置塔內');
 /* ---------- 電影與紀錄片：每部一個獨立元件，錯落在塔內的展台上 ---------- */
 const genre = {}; films.forEach(f => genre[f.c] = (genre[f.c] || 0) + 1);
 const ordered = films.slice().sort((a, b) => genre[b.c] - genre[a.c] || (a.c < b.c ? -1 : a.c > b.c ? 1 : 0)), NF = ordered.length;
-const SIG = await makeSignals({ renderer, X, A, U, group: G.film, hall: M.hall.g, ITEMS, SCN, WORLDS, names: rows[0].worlds, views: { 8: [1, 2, 3, 4].map(i => `assets/view/tv/8-${i}.jpg`) }, COARSE, RM, split: A.splitFilm }), MED = SIG; // 塔內：電視、電線與浮空的門（signals.js）
+const SIG = await makeSignals({ renderer, X, A, U, group: G.film, hall: M.hall.g, ITEMS, SCN, WORLDS, names: rows[0].worlds, views: Object.fromEntries(Object.entries({ 1: 10, 2: 5, 8: 4 }).map(([n, c]) => [n, Array.from({ length: c }, (_, i) => `assets/view/tv/${n}-${i + 1}.jpg`)])), COARSE, RM, split: A.splitFilm }), MED = SIG; // 塔內：電視、電線與浮空的門（signals.js）
 REC.clear(); SIG.REC.forEach((r, id) => REC.set(id, r));
 
 /* ---------- 沙塵粒子（compute shader） ---------- */
@@ -205,7 +205,7 @@ function heroPose(r) { // 主角物件的位置、鏡頭與朝向
   { const y = clamp(r.p.y, r.sy - 2.2, r.sy + 1.0), n = V3(r.n.x, 0, r.n.z).normalize(); const p = r.p.clone().addScaledVector(n, 2.0), cam = r.p.clone().addScaledVector(n, 4.55); p.y = y; cam.y = y + .12; return { p, cam, look: p.clone(), fov: 46, scale: 1 }; }
 }
 const AV = V3(); function heroXY() { const r = st.sel && rec(st.sel); if (!r || !cx || r.o.k === 'b' || !(r.q.g || r.q.sz)) return null; if (r.q.g) r.q.g.getWorldPosition(AV); else AV.copy(r.p).addScaledVector(r.up, r.q.sz * .5); AV.project(camera); return AV.z > 1 ? null : [(AV.x + 1) * W / 2, (1 - AV.y) * H / 2]; } // 主角物件在畫面上的位置，投影光束從這裡射出
-const SUM = initSummon({ renderer, ui, RM, COARSE, open: n => !n || !!WORLDS[n], views: { 0: 'assets/view/0.jpg', 8: 'assets/view/8.jpg' }, anchor: heroXY, prefetch: n => peek(n) }); ui.attach(SUM);
+const SUM = initSummon({ renderer, ui, RM, COARSE, open: n => !n || !!WORLDS[n], views: { 0: 'assets/view/0.jpg', 1: 'assets/view/1.jpg', 2: 'assets/view/2.jpg', 8: 'assets/view/8.jpg' }, anchor: heroXY, prefetch: n => peek(n) }); ui.attach(SUM);
 const zoneOf = z => z > -10 ? 0 : 1;
 function hideHero(prev) { if (prev?.type === 'book' && !prev.w) setBook(prev.i, bookMats[prev.i]); hero.book.visible = hero.dvd.visible = false; hero.on = null; }
 async function select(id) {
@@ -217,7 +217,7 @@ async function select(id) {
   if (far) { // 穿過書頁的強光，鏡頭從另一頭出來
     const dir = cur.q.clone().sub(cur.p).normalize(), focusP = from && hero.on ? hero.on.hp.look.clone() : cur.p.clone().addScaledVector(dir, 2.2);
     st.tw = { t0: now(), d: RM ? .01 : .62, a: { p: cur.p.clone(), q: cur.q.clone(), fov: cur.fov }, b: { p: cur.p.clone().lerp(focusP, .86), q: focusP, fov: 60 }, flash: 1, then: () => { if (leave) { cx = null; hist = 0; document.body.classList.remove('w8'); } start(); const back = hp.cam.clone().sub(hp.look).normalize(); cur.p.copy(hp.cam).addScaledVector(back, r.type === 'doc' ? 3 : 1.2); if (!inW) cur.p.y = Math.max(.8, cur.p.y); cur.up.copy(r.up || UPY); st.tw = { t0: now(), d: RM ? .01 : 1.5, a: { p: cur.p.clone(), q: hp.look.clone(), fov: 74 }, b: { p: hp.cam, q: hp.look, fov: hp.fov }, flash: -1 }; } };
-  } else { start(); st.tw = { t0: now(), d: RM ? .01 : 1.25 + cur.p.distanceTo(hp.cam) / 16, a: { p: cur.p.clone(), q: cur.q.clone(), fov: cur.fov, roll: cur.roll }, b: { p: hp.cam, q: hp.look, fov: hp.fov } }; }
+  } else { start(); st.tw = { t0: now(), d: RM ? .01 : Math.min(2.4, 1.25 + cur.p.distanceTo(hp.cam) / 16), a: { p: cur.p.clone(), q: cur.q.clone(), fov: cur.fov, roll: cur.roll }, b: { p: hp.cam, q: hp.look, fov: hp.fov } }; }
   st.hp = hp;
 }
 function release() { if (!st.sel) return; const r = rec(st.sel); st.sel = null; st.tok = null; hideHero(r); ui.hide(); ui.lock(false); st.offT = 0; st.u = st.uT = cx && r.w ? cx.uOf(r.o.id) : r.u ?? uNear(cur.p); scrollTo(0, st.u * maxS()); path(st.u, tmp); st.tw = { t0: now(), d: RM ? .01 : 1.3, a: { p: cur.p.clone(), q: cur.q.clone(), fov: cur.fov }, b: { p: tmp.p.clone(), q: tmp.q.clone(), fov: tmp.fov, roll: tmp.roll, up: tmp.up.clone() } }; history.replaceState(null, '', location.pathname + location.search); }
@@ -235,7 +235,7 @@ function context(n, dir) { // 交給世界模組的工具；經由這裡載入�
     n, dir, own, X, A, U, KIT, renderer, GPU, COARSE, RM, Q, books, films, docs, M, meta, model: k => tr(model(key(k))), json: f => tr(j(P ? dir + f : 'assets/' + f)), img: async (f, o) => { const t = await tr(img(key(f), o)); own.push(t); return t; }, shared: (f, o) => tr(img(f, o)),
     scenes: SCN.filter(q => q.world === n), items: SCN.filter(q => q.world === n).flatMap(q => q.works.map(id => Object.assign(BY.get(id), { scene: q }))),
     async load(names) { const mt = await ctx.json('meta.json'); await Promise.all(Object.entries(names).map(async ([k, maps]) => { const [g, ...t] = await Promise.all([ctx.model(k), ...[...maps].map(q => ctx.img(`${k}_${q}.jpg`))]); M[key(k)] = { g }; [...maps].forEach((q, i) => M[key(k)][q] = t[i]); meta[key(k)] = mt[k]; })); },
-    place: (k, group, mats, o) => place(key(k), group, mats, o), objects: o => tr(objects({ X, M, img, pack: n, ...o })) }; return ctx;
+    place: (k, group, mats, o) => place(key(k), group, mats, o), objects: o => tr(objects({ X, M, img, COARSE, pack: n, ...o }).then(r => { own.push(...r.own); return r; })) }; return ctx;
 }
 /* 讀取進度：檔案佔七成，其餘是組裝、編譯與把貼圖送上顯示卡。每一步之間讓出一格，畫面才不會停住 */
 const LP = new Map(), follow = n => { const s = LP.get(n) || { n: 0, d: 0, p: 0 }; LP.set(n, s); return pr => { s.n++; Promise.resolve(pr).then(() => { s.d++; s.p = Math.max(s.p, .70 * s.d / Math.max(s.n, 8)); }, () => { }); return pr; }; }, stage = (n, p) => { const s = LP.get(n); if (s) s.p = Math.max(s.p, p); }, rest = () => new Promise(r => { const t = setTimeout(r, 120); requestAnimationFrame(() => setTimeout(() => { clearTimeout(t); r(); })); });
