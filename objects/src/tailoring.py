@@ -112,3 +112,25 @@ def seal_ends(part):
             else:raise ValueError("degenerate end section")
     return part
 
+
+def channel(p,outline,levels,mat,inside,rim,steps=(6,3,1),fillet=2):
+    """Open shaped case, measured from outside bottom to lip to inside floor.
+
+    Counterclockwise outline in X,Z. Each level gives height and horizontal inset.
+    Straight offsets keep the lining the same thickness at concave shoulders.
+    """
+    k=p.count(steps)
+    ring=loft_spline([outline[-1]]+list(outline)+list(outline[:2]),k)[k:-k-1]
+    normals=[]
+    for i,(x,z) in enumerate(ring):
+        a,b=ring[i-1],ring[(i+1)%len(ring)]
+        normals.append(unit((a[1]-b[1],0,b[0]-a[0])))
+    def row(y,d):
+        return [add((x,y,z),mul(v,d)) for (x,z),v in zip(ring,normals)]
+    part=seal_ends(p.loft(mat,[row(*q) for q in levels],crease=57,weighted=True,
+                caps=(mat,inside),bands={i:rim if i==fillet else inside
+                             for i in range(fillet,len(levels)-1)}))
+    for face in part.faces[-(len(ring)-2):]:
+        face.mat=inside
+    return part,row
+
