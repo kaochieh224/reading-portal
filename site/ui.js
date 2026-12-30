@@ -7,10 +7,8 @@ export const genreName = c => c.replace(/^Animation$/, '動畫').replace(/^Asian
 
 export function initUI({ RM }) {
   let D, H = {}, hits = [], hi = 0, lockN = false, sel = null, filt = 'b', toastT, lastFocus;
-  const sheet = {}, load = n => sheet[n] ||= new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = 'assets/' + n; });
-  async function paint(c) { // 縮圖：有真實圖像就用真實圖像
-    const o = D.by.get(c.dataset.p), im = D.IM[o.id], g = c.getContext('2d'), w = c.width, h = c.height;
-    if (im) { try { g.drawImage(await load(im[0]), im[1], im[2], im[3], im[4], 0, 0, w, h); return; } catch { } }
+  async function paint(c) { 
+    const o = D.by.get(c.dataset.p), g = c.getContext('2d'), w = c.width, h = c.height;
     o.k === 'b' ? A.drawCover(g, 0, 0, w, h, o) : A.drawPoster(g, 0, 0, w, h, o);
   }
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { io.unobserve(e.target); paint(e.target); } }), { rootMargin: '300px' });
