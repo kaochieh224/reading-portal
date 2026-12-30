@@ -4,6 +4,7 @@ import json
 from hashlib import sha256
 from config import Asset, ASSETS, CATALOG, MANIFEST, ROOT, QA, WORK, LODS, VIEWS
 from batches import BATCHES, GROUP
+from batches.revisions import ROUND
 
 SAMPLES = {a.id: a for a in ASSETS}
 ANGLES = (*VIEWS, "neutral")
@@ -35,14 +36,18 @@ def assets():
                         1, 1, (), (), (), (), r["confidence"])
 
 
+def generator(key):
+    module = "batches.r"+ROUND[key] if key in ROUND else "batches.b"+GROUP[key]
+    return getattr(importlib.import_module(module), "p_"+key)
+
+
 def model(asset, lod):
     if asset.id in SAMPLES:
         from build import GENERATORS
         return importlib.import_module(GENERATORS[asset.id]).model(lod)
     from workshop import Kit
-    make = importlib.import_module("batches.b"+GROUP[asset.id])
     kit = Kit(lod, asset.seed)
-    getattr(make, "p_"+asset.id)(kit)
+    generator(asset.id)(kit)
     return kit.finish()
 
 

@@ -423,3 +423,54 @@ FINISHES.update({
     "Cloth.Saffron":surface("twill",268,.97,"CA6420",0,.86),
     "Resin.Float":surface("peel",416,.17,"C7C5B3",0,.73),
 })
+
+# New finishes are opt-in. Keep the reviewed nickel, lacquer and flame intact.
+FINISHES.update({
+    "Aluminium.Hairline":Finish("D8D9D9",.89,1,"satinmill",pitch=55,response="satinmill-mr"),
+    "Aluminium.Edge":Finish("FAF8EF",.93,.78,"satinmill",pitch=33,response="satinmill-mr"),
+    "Aluminium.Dark":Finish("62676B",.83,1,"satinmill",pitch=68,response="satinmill-mr"),
+    "Aluminium.Touch":Finish("858D95",.76,1,"handling",pitch=210,response="handling-mr"),
+    "Steel.Spalled":surface("sheetiron",219,.77,metal=1),
+    "Steel.Ferrous":surface("sheetiron",98,.65,"CFA894",metal=1),
+    "Resin.Audiology":Finish("999C96",.03,.97,"satinmill","slip-n",.11,9,"satinmill-mr"),
+    "Resin.Graphite":Finish("353638",.035,.96,"slip","slip-n",.13,18,"satinmill-mr"),
+    "Satin.Ballet":Finish("DEA698",.15,.49,"twill","twill-n",.23,19,"twill-mr"),
+    "Satin.Binding":Finish("F3C9B3",.12,.55,"twill","twill-n",.26,21,"twill-mr"),
+    "Stone.Plaster":Finish("D5D2C8",0,1,"slip","aggregate-n",.39,113,"aggregate-mr"),
+    "Organic.Flour":Finish("FFE7B4",0,1,"slip","aggregate-n",.49,41,"aggregate-mr"),
+    "Water.Silt":Finish("604F37",.31,.23,"lacquer","lacquer-n",.31,125,"slip-mr"),
+    "Leaf.Cress":surface("pinnate",28,.39,"BADA9E"),
+    "Light.Wick":Finish("FFFFFF",0,1,"wick"),
+})
+EMITTERS["Light.Wick"]=[1,1,1]
+OPTICAL["Light.Wick"]={"KHR_materials_emissive_strength":{"emissiveStrength":2.15}}
+EMISSIVE_MAPS={"Light.Wick":"wick"}
+BLENDED={"Light.Wick"}
+
+
+FINISHES.update({
+    "Enamel.Verdant":Finish("24705B",.44,.67,"slip","slip-n",.19,26,"satinmill-mr"),
+    "Silk.Pine":surface("twill",24,.58,"397957",0,.83),
+    "Feather.Russet":Finish("DAAC77",0,.95,"hackle","bristle-n",.24,113,"bristle-mr"),
+    "Feather.Umber":Finish("7D5943",0,.95,"hackle","bristle-n",.19,113,"bristle-mr"),
+})
+
+# Worn finishes shared by the second set of film props.
+FINISHES.update({
+    "Resin.Horn":Finish("352C2A",.06,.82,"slip","pullup-n",.12,28,"satinmill-mr"),
+    "Enamel.Taillight":surface("lacquer",184,.45,"C52A25",.38,.86),
+    "Enamel.Cinder":Finish("292B2A",.32,.9,"slip","lacquer-n",.19,72,"satinmill-mr"),
+    "Polymer.Field":Finish("827064",.1,.88,"slip","slip-n",.56,107,"slip-mr"),
+    "Polymer.Stone":Finish("5C544C",.09,.86,"slip","slip-n",.37,75,"slip-mr"),
+    "Nickel.Smoked":Finish("B4AB9B",.87,.89,"satinmill","slip-n",.17,107,"satinmill-mr"),
+    "Nickel.Cold":Finish("DBE3E5",.92,.87,"satinmill","slip-n",.15,59,"satinmill-mr"),
+    "Hide.Slate":Finish("464747",0,.88,"pullup","pullup-n",.66,92,"pullup-mr"),
+    "Hide.Smoke":Finish("626365",0,.84,"pullup","pullup-n",.43,81,"pullup-mr"),
+    "Cloth.Denim":surface("twill",119,.77,"526D8E",0,.87),
+    "Light.Azure":Finish("1E60A4",.05,.25),
+    "Light.Pixel":Finish("65B6FA",.09,.19),
+    "Light.Celadon":Finish("84CDB9",.12,.48,"slip","slip-n",.25,770,"slip-mr"),
+    "Enamel.Turquoise":Finish("1F968A",.24,.74,"slip","slip-n",.18,41,"satinmill-mr"),
+})
+EMITTERS.update({"Light.Azure":[.009,.086,.48], "Light.Pixel":[.08,.57,1.],
+                 "Light.Celadon":[.14,.77,.43]})

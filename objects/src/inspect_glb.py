@@ -5,7 +5,7 @@ import json
 import struct
 
 from config import MM, LODS, SCENES, TRI_LIMIT, POSITION_EPS_M, CONTACT_EPS_MM, TEXTURES
-from materials import FINISHES, OPTICAL, EMITTERS
+from materials import FINISHES, OPTICAL, EMITTERS, EMISSIVE_MAPS, BLENDED
 from parts import sub, cross, dot, length, mul
 
 TYPES = {5120: "b", 5121: "B", 5122: "h", 5123: "H", 5125: "I", 5126: "f"}
@@ -56,12 +56,15 @@ class Glb:
             require(name in FINISHES, "Unknown finish "+name)
             finish = FINISHES[name]
             require(m.get("emissiveFactor") == EMITTERS.get(name), "Emission "+name)
+            require(m.get("alphaMode","OPAQUE") == ("BLEND" if name in BLENDED else "OPAQUE"),
+                    "Alpha mode "+name)
             require(m.get("extensions", {}) == OPTICAL.get(name, {}), "Glass parameters "+name)
             require(set(m.get("extensions", {})) <= set(doc.get("extensionsUsed", ())), "Extension list")
             pbr = m["pbrMetallicRoughness"]
             require(pbr["baseColorFactor"] == finish.linear and pbr["metallicFactor"] ==
                     finish.metallic and pbr["roughnessFactor"] == finish.roughness, "PBR "+name)
             for record, field, stem in ((pbr, "baseColorTexture", finish.albedo),
+                                        (m, "emissiveTexture", EMISSIVE_MAPS.get(name)),
                                         (pbr, "metallicRoughnessTexture", finish.response),
                                         (m, "normalTexture", finish.normal)):
                 require(bool(stem) == (field in record), field+" "+name)

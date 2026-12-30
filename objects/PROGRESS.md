@@ -22,7 +22,16 @@
 | 16 紀錄片 | [逐列看完七欄](qa/batch-16.jpg) | 18 | 比對刷毛、鍵帽、反向活字、拍立得鏡片與手刨握把。修正橘布浮橋的布面穿插和模板切口的噴漆，核對瓦楞、礦場階梯及裁紙剪轉軸。 |
 <!-- batches -->
 
-## 全庫複查
+## 依劇照修訂
+
+[逐件改動與參考圖限制](REWORK.md)列出本次修訂的物件。每輪先核對原圖，再逐件看新版的正面、右側、背面、底部、四分之三、另一側俯視、近照及中性光對照。下表記錄看過正式拼圖的修訂列並重跑 `check.py --batch` 的批次。
+
+| 輪次 | 件數 | 重跑批次 | 全庫模型與共用貼圖合計（位元組） |
+| --- | ---: | --- | ---: |
+| 01 | 17 | 03、05、07、08、09、11、12、13、14、15 | 234,423,024 |
+<!-- rework -->
+
+## 初次交付時的全庫複查
 
 - `python -B objects/check.py --complete` 通過。Blender 4.5 匯入 406 個 GLB、1,218 層網格，逐件以相同種子重建，檔案內容一致。`gltf-validator` 回報 0 錯誤、0 警告。
 - 在本機用 Three.js r188 的 `GLTFLoader` 核對場景、面數、接地位置、近景尺寸與 303 種材質，包括 39 件物件的透光設定、16 件的發光設定。139 張共用貼圖全部載入，另行重算後逐檔一致。未測試網站場景的光照、切換距離與互動。
@@ -37,7 +46,7 @@
 2. 用 `python -B objects/src/studio.py --batch 01 --render` 依[原鏡位](src/batches/framing.json)算圖。只重做部分列時加上 `--ids 2 5`，數字從 1 起算。
 3. 用裝有 Pillow 的 Python 執行 `python -B objects/src/boards.py 01`。已通過的批次會在 `objects/.work/boards/01/preview.jpg` 產生預覽，保留正式驗收圖。
 
-共用貼圖可直接使用。若要重算，請在 `objects/src/` 依序執行 `textures.py`、`finishes.py`、`lettering.py` 和 `patina.py`，各用獨立的 Python 程序，套件版本見下方樣品紀錄。
+共用貼圖可直接使用。若要重算，請在 `objects/src/` 依序執行 `textures.py`、`finishes.py`、`lettering.py`、`patina.py` 和 `restoration.py`，各用獨立的 Python 程序，套件版本見下方樣品紀錄。
 
 ## 樣品原始紀錄
 

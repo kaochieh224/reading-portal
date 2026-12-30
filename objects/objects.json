@@ -1991,31 +1991,23 @@
   },
   {
     "id": "6c08bca8",
-    "object": "石膏翻模像座",
-    "why": "翻模留下原作的每一道凹痕，正好拿來想片中那場關於真跡和複製品的爭論。",
+    "object": "石膏手與半片陰模",
+    "why": "石膏手的指節恰好能嵌回模具，讓人想起片中那場關於真跡和複製品的爭論。",
     "confidence": "low",
     "size_m": [
-      0.251,
-      0.257,
-      0.2151364
+      0.2630169,
+      0.2168268,
+      0.1482234
     ],
     "tris": [
-      8188,
-      1456,
-      196
+      10698,
+      2176,
+      292
     ],
     "materials": [
-      "Stone.Gypsum",
-      "Paint.Linseed",
-      "Steel.Cast",
-      "Alloy.Pitted",
-      "Clay.Bisque",
-      "Paper.Return",
-      "Steel.Blue",
-      "Stone.Lime",
-      "Paper.Cut",
-      "Dust.Seam",
-      "Cloth.Duck"
+      "Cloth.Wool",
+      "Stone.Plaster",
+      "Stone.Gypsum"
     ],
     "seed": 1812511912,
     "status": "passed"
@@ -3660,26 +3652,29 @@
   },
   {
     "id": "6430c285",
-    "object": "磨破的硬鞋",
-    "why": "妮娜每天踮著腳尖排練，舞台上看來輕巧的步伐全壓在鞋頭那一小塊硬底上。",
+    "object": "鞋頭磨破的芭蕾硬鞋",
+    "why": "妮娜每天踮著腳尖排練，全身的重量都落在鞋頭那一小塊磨破的緞面上。",
     "confidence": "high",
     "size_m": [
-      0.236352,
-      0.0632307,
-      0.1442573
+      0.252032,
+      0.0624489,
+      0.1504433
     ],
     "tris": [
-      10352,
-      2702,
-      376
+      9886,
+      2392,
+      344
     ],
     "materials": [
-      "Hide.Lining",
-      "Cloth.Pointe",
+      "Satin.Ballet",
       "Cloth.Binding",
-      "Cloth.Satin",
-      "Wax.Thread",
-      "Cloth.Fleece"
+      "Hide.Lining",
+      "Satin.Binding",
+      "Hide.RawSeam",
+      "Cloth.Kapok",
+      "Hide.Nap",
+      "Cloth.Fleece",
+      "Wax.Thread"
     ],
     "seed": 1680917125,
     "status": "passed"
@@ -4243,29 +4238,26 @@
   },
   {
     "id": "26c2d265",
-    "object": "生鏽的鐵盒",
-    "why": "失蹤多年的父親帶兩個兒子去小島，在那裡挖出一只來歷不明的盒子。",
+    "object": "鏽蝕的鐵皮盒",
+    "why": "失蹤多年的父親帶兩個兒子去小島，在那裡挖出一只來歷不明的鐵盒。",
     "confidence": "low",
     "size_m": [
-      0.276,
+      0.2801476,
       0.1332055,
       0.2059282
     ],
     "tris": [
-      7692,
-      664,
+      10328,
+      1064,
       60
     ],
     "materials": [
-      "Metal.Stained",
+      "Steel.Spalled",
       "Alloy.Blackened",
-      "Alloy.Pitted",
-      "Alloy.Foxed",
-      "Oxide.Wash",
+      "Steel.Ferrous",
       "Metal.Dull",
-      "Steel.Worn",
+      "Aluminium.Dark",
       "Metal.BlackOxide",
-      "Steel.Rust",
       "Metal.Satin",
       "Oxide.Crust",
       "Earth.Humus",
@@ -4341,27 +4333,28 @@
   },
   {
     "id": "71366e28",
-    "object": "木碗裡的水煮馬鈴薯",
-    "why": "父女每天各吃一顆水煮馬鈴薯，直到有一天連火也生不起來。",
+    "object": "裂開的帶皮水煮馬鈴薯",
+    "why": "父女每天徒手剝開一顆水煮馬鈴薯當飯吃，直到有一天連火也生不起來。",
     "confidence": "high",
     "size_m": [
       0.2159284,
-      0.0913697,
+      0.0992313,
       0.2158568
     ],
     "tris": [
-      8066,
-      2200,
-      346
+      8762,
+      2176,
+      344
     ],
     "materials": [
       "Timber.Beam",
       "Timber.Incision",
       "Timber.Handle",
       "Timber.Scrape",
+      "Skin.RussetEye",
       "Skin.Russet",
-      "Organic.Seed",
-      "Skin.RussetEye"
+      "Organic.Flour",
+      "Organic.Pale"
     ],
     "seed": 1899392552,
     "status": "passed"
@@ -5588,35 +5581,30 @@
   },
   {
     "id": "24e575c4",
-    "object": "綠穗長劍",
-    "why": "一把交給友人保管的寶劍遭人夜盜，牽出玉嬌龍不願照著婚約過的人生。",
+    "object": "繫著綠穗的青冥劍",
+    "why": "李慕白把青冥劍託人送進京城，玉嬌龍趁夜把劍偷走，想去闖自己的江湖。",
     "confidence": "high",
     "size_m": [
-      1.0041626,
-      0.158,
-      0.2272075
+      1.055,
+      0.05266,
+      0.19
     ],
     "tris": [
-      9498,
-      2352,
-      394
+      8814,
+      2824,
+      382
     ],
     "materials": [
+      "Cloth.Wine",
+      "Cloth.Plum",
+      "Aluminium.Hairline",
+      "Aluminium.Edge",
+      "Aluminium.Dark",
+      "Enamel.Verdant",
       "Timber.Ebony",
-      "Timber.Fingerboard",
       "Hide.Charred",
-      "Hide.Saddle",
-      "Alloy.File",
-      "Alloy.Tempered",
-      "Hide.Oxblood",
-      "Alloy.Patina",
-      "Alloy.Blackened",
-      "Pigment.Green",
-      "Cloth.Olive",
-      "Alloy.Foxed",
-      "Alloy.Pitted",
-      "Alloy.OldNickel",
-      "Alloy.Bare"
+      "Silk.Pine",
+      "Cloth.Olive"
     ],
     "seed": 619017668,
     "status": "passed"
@@ -5820,29 +5808,28 @@
   },
   {
     "id": "c44df672",
-    "object": "溪邊的水芹",
-    "why": "外婆把從韓國帶來的水芹種在溪邊，一家人還在適應美國的生活，水芹已經長成一片。",
+    "object": "淺水裡的水芹",
+    "why": "外婆把從韓國帶來的水芹種進溪邊的濕泥，一家人還在適應美國的生活，水芹已經長成一片。",
     "confidence": "high",
     "size_m": [
-      0.3073761,
-      0.3681323,
-      0.2104136
+      0.3741856,
+      0.3527605,
+      0.260599
     ],
     "tris": [
-      10946,
-      2590,
-      388
+      11338,
+      2748,
+      370
     ],
     "materials": [
       "Earth.Humus",
-      "Flora.Stalk",
-      "Flora.Leaf",
-      "Flora.Margin",
-      "Flora.Vein",
-      "Stone.Tuff",
+      "Water.Silt",
       "Stone.Waterline",
-      "Stone.Ash",
-      "Flora.Bast"
+      "Glass.Smoke",
+      "Flora.Stalk",
+      "Flora.Vein",
+      "Leaf.Cress",
+      "Earth.Alluvium"
     ],
     "seed": 3293443698,
     "status": "passed"
@@ -6266,32 +6253,27 @@
   },
   {
     "id": "08df3338",
-    "object": "點燃的打火機",
-    "why": "陌生男子在談話間打起火，對方的目光被眼前晃動的火苗引走。",
+    "object": "點著的銀色打火機",
+    "why": "陌生男子在談話間掀開銀色打火機的蓋子，對方的目光就跟著火苗晃動。",
     "confidence": "high",
     "size_m": [
       0.071296,
-      0.074165,
-      0.01437
+      0.076665,
+      0.01456
     ],
     "tris": [
-      6684,
-      1778,
-      198
+      6402,
+      1716,
+      158
     ],
     "materials": [
-      "Alloy.OldNickel",
-      "Alloy.Blackened",
-      "Alloy.Tin",
-      "Alloy.Pitted",
-      "Alloy.Foxed",
-      "Alloy.File",
-      "Metal.Dull",
+      "Aluminium.Hairline",
+      "Resin.Graphite",
+      "Aluminium.Dark",
+      "Aluminium.Edge",
       "Steel.Blue",
       "Flora.Bast",
-      "Steel.Worn",
-      "Light.NeonMilk",
-      "Light.Flame"
+      "Light.Wick"
     ],
     "seed": 148845368,
     "status": "passed"
@@ -6620,7 +6602,7 @@
   {
     "id": "b74fa35e",
     "object": "人工耳蝸外接處理器",
-    "why": "失聰的鼓手以為裝上人工耳蝸就能找回音樂，重新聽見的聲音卻很陌生。",
+    "why": "失聰的鼓手戴上耳後的處理器，原以為能找回音樂，重新聽見的聲音卻很陌生。",
     "confidence": "high",
     "size_m": [
       0.0780136,
@@ -6628,25 +6610,23 @@
       0.0680975
     ],
     "tris": [
-      6574,
-      1524,
+      7414,
+      1552,
       268
     ],
     "materials": [
-      "Resin.Moulded",
-      "Resin.Polish",
-      "Paint.Asphalt",
+      "Resin.Graphite",
+      "Resin.Audiology",
       "Glass.Opal",
-      "Rubber.Soot",
-      "Rubber.Fretted",
-      "Alloy.OldNickel",
+      "Rubber.Charcoal",
+      "Aluminium.Hairline",
       "Rubber.Case",
-      "Alloy.Pitted",
+      "Aluminium.Dark",
       "Alloy.Woven",
-      "Metal.Grey",
       "Alloy.File",
       "Enamel.Carbon",
-      "Paint.Cream"
+      "Paint.Cream",
+      "Glass.Signal"
     ],
     "seed": 3075449694,
     "status": "passed"
@@ -6947,18 +6927,18 @@
   },
   {
     "id": "b4d4dec9",
-    "object": "貨車上的鯨魚尾鰭",
-    "why": "巡迴展覽用大卡車載來一頭鯨魚，前來圍觀的人逐漸擠滿小鎮廣場。",
+    "object": "帆布下露出的鯨魚尾鰭",
+    "why": "巡迴展覽把一頭鯨魚載進小鎮，光看貨車上攤開的尾鰭，就能想像牠有多大。",
     "confidence": "high",
     "size_m": [
       3.386,
-      0.9865,
-      2.335557
+      1.0505578,
+      2.4255166
     ],
     "tris": [
-      9822,
-      2224,
-      232
+      11234,
+      2582,
+      296
     ],
     "materials": [
       "Alloy.Pitted",
@@ -6973,8 +6953,11 @@
       "Paint.Garnet",
       "Steel.Cast",
       "Alloy.Foxed",
+      "Metal.BlackOxide",
+      "Cloth.Olive",
       "Cloth.Jute",
-      "Metal.BlackOxide"
+      "Cloth.Strap",
+      "Wax.Thread"
     ],
     "seed": 3033849545,
     "status": "passed"
@@ -7416,8 +7399,8 @@
   },
   {
     "id": "eb21c183",
-    "object": "闔上的筆記型電腦",
-    "why": "布蘭登習慣在螢幕前獨處，妹妹突然搬來，他再也藏不住自己的生活。",
+    "object": "留著指痕的筆記型電腦",
+    "why": "布蘭登習慣在電腦前獨處，妹妹突然搬來，闔上螢幕也藏不住他的生活。",
     "confidence": "low",
     "size_m": [
       0.325135,
@@ -7425,28 +7408,26 @@
       0.223955
     ],
     "tris": [
-      6420,
+      7116,
       1012,
       128
     ],
     "materials": [
       "Rubber.Fretted",
       "Steel.Blue",
-      "Metal.Grey",
-      "Resin.Polish",
-      "Metal.Dull",
+      "Aluminium.Dark",
+      "Resin.Graphite",
+      "Aluminium.Touch",
       "Alloy.File",
       "Resin.Smoke",
       "Light.Phosphor",
-      "Alloy.OldNickel",
-      "Resin.Moulded",
+      "Aluminium.Hairline",
       "Alloy.Woven",
-      "Alloy.Tin",
       "Enamel.Carbon",
-      "Alloy.Blackened",
       "Alloy.Pitted",
       "Metal.BlackOxide",
-      "Dust.Seam"
+      "Dust.Seam",
+      "Aluminium.Edge"
     ],
     "seed": 3944857987,
     "status": "passed"
@@ -9161,7 +9142,7 @@
   {
     "id": "1dcdd033",
     "object": "提著環柄的油燈",
-    "why": "樵夫一路提燈穿過森林，深信只要火不熄，女兒就能活下去。",
+    "why": "樵夫提著油燈穿過森林，深信只要護住燈芯上那點火光，女兒就能活下去。",
     "confidence": "high",
     "size_m": [
       0.1847451,
@@ -9169,9 +9150,9 @@
       0.135121
     ],
     "tris": [
-      10028,
-      2902,
-      328
+      10598,
+      2878,
+      334
     ],
     "materials": [
       "Alloy.Blackened",
@@ -9182,10 +9163,12 @@
       "Metal.Stained",
       "Alloy.File",
       "Alloy.Boiler",
-      "Light.Flame",
       "Enamel.Carbon",
       "Metal.Satin",
-      "Metal.BlackOxide"
+      "Metal.BlackOxide",
+      "Light.Wick",
+      "Flora.Bast",
+      "Aluminium.Dark"
     ],
     "seed": 500027443,
     "status": "passed"
@@ -9310,16 +9293,16 @@
   {
     "id": "fbd4cae3",
     "object": "亡靈節祭壇蠟燭",
-    "why": "家人年年點燭紀念逝者，只要還有人記得他們，故事裡的亡靈就有地方可去。",
+    "why": "家人年年在祭壇點起蠟燭紀念逝者，只要還有人記得他們，故事裡的亡靈就有地方可去。",
     "confidence": "high",
     "size_m": [
       0.1779218,
-      0.227,
+      0.2264,
       0.1778437
     ],
     "tris": [
-      10752,
-      2922,
+      10850,
+      2910,
       286
     ],
     "materials": [
@@ -9327,10 +9310,11 @@
       "China.Ochre",
       "Soap.Bloom",
       "Timber.Ebony",
-      "Light.Flame",
       "Skin.Caramel",
       "Organic.Gold",
-      "Skin.Orange"
+      "Skin.Orange",
+      "Light.Wick",
+      "Flora.Bast"
     ],
     "seed": 4225026787,
     "status": "passed"
@@ -10171,29 +10155,28 @@
   {
     "id": "a4ca7eff",
     "object": "撢畫框的雞毛撢子",
-    "why": "傑西站上椅子撢去畫框上的灰塵，背後的同伴就在這一刻舉起了槍。",
+    "why": "傑西站上椅子，拿雞毛撢子拂去畫框上的灰塵，背後的同伴就在這一刻舉起了槍。",
     "confidence": "high",
     "size_m": [
-      0.1728337,
-      0.6403294,
-      0.1879161
+      0.2011454,
+      0.6631422,
+      0.1694518
     ],
     "tris": [
-      11552,
-      2824,
-      288
+      9434,
+      2244,
+      316
     ],
     "materials": [
       "Timber.Handle",
       "Hide.Porter",
       "Timber.Birch",
       "Cloth.Strap",
-      "Hide.Nap",
-      "Flora.Vein",
-      "Cloth.Duck",
-      "Cloth.Wool",
-      "Cloth.Night",
-      "Plume.Heron"
+      "Cloth.Wine",
+      "Feather.Russet",
+      "Flora.Bast",
+      "Feather.Umber",
+      "Cloth.Binding"
     ],
     "seed": 2764734207,
     "status": "passed"
@@ -10620,7 +10603,7 @@
   {
     "id": "f0dc2543",
     "object": "小孩拍照用的數位相機",
-    "why": "父親翻看相機時，才發現養了六年的兒子趁他睡著拍了那麼多張照片。",
+    "why": "父親翻看小相機裡的照片，才發現養了六年的兒子趁他睡著拍了那麼多張照片。",
     "confidence": "high",
     "size_m": [
       0.0995,
@@ -10628,27 +10611,25 @@
       0.050165
     ],
     "tris": [
-      8800,
+      9632,
       1432,
       232
     ],
     "materials": [
-      "Alloy.Blackened",
-      "Alloy.OldNickel",
-      "Paint.Aubergine",
+      "Resin.Graphite",
+      "Aluminium.Hairline",
+      "Paint.Midnight",
       "Steel.Cast",
-      "Alloy.Zinc",
+      "Aluminium.Dark",
       "Enamel.Carbon",
-      "Alloy.Tin",
       "Rubber.Fretted",
       "Optics.Violet",
       "Optics.Blue",
       "Dust.Seam",
       "Resin.Polish",
       "Glass.Opal",
-      "Resin.Moulded",
       "Glass.Tinted",
-      "Alloy.File",
+      "Aluminium.Edge",
       "Light.Amber",
       "Alloy.Pitted",
       "Light.NeonMilk",
@@ -10656,7 +10637,7 @@
       "Paint.Primer",
       "Paint.Linseed",
       "Metal.BlackOxide",
-      "Alloy.Foxed"
+      "Rubber.Charcoal"
     ],
     "seed": 4040959299,
     "status": "passed"
@@ -11444,7 +11425,7 @@
   {
     "id": "b7279bd3",
     "object": "壓扁的啤酒罐",
-    "why": "酷瓜把母親留下的啤酒罐帶進安置之家，拿來記住兩人一起生活的日子。",
+    "why": "酷瓜把母親留下的舊啤酒罐帶進安置之家，留著它想念母親。",
     "confidence": "high",
     "size_m": [
       0.0703123,
@@ -11452,22 +11433,19 @@
       0.0681893
     ],
     "tris": [
-      10292,
+      10768,
       2290,
       238
     ],
     "materials": [
-      "Alloy.Tin",
+      "Aluminium.Hairline",
       "Paint.Moss",
       "Paint.Carmine",
       "Paint.Linseed",
       "Metal.Satin",
-      "Alloy.Foxed",
-      "Resin.Moulded",
-      "Alloy.Blackened",
-      "Alloy.File",
-      "Alloy.Pitted",
-      "Metal.Stained"
+      "Enamel.Carbon",
+      "Aluminium.Dark",
+      "Aluminium.Edge"
     ],
     "seed": 3072826323,
     "status": "passed"
@@ -12709,18 +12687,18 @@
   },
   {
     "id": "94ea8190",
-    "object": "折斷的單刀",
-    "why": "失去一隻手臂的青年留下父親的斷刀，重新摸索單手也能使出的刀法。",
+    "object": "斜斷的單刀",
+    "why": "青年失去一隻手臂後，拿父親留下的半截單刀，重新摸索單手也能使出的刀法。",
     "confidence": "high",
     "size_m": [
-      0.5709275,
+      0.5429369,
       0.05394,
-      0.1123942
+      0.1058523
     ],
     "tris": [
-      10358,
-      2094,
-      246
+      9634,
+      1846,
+      206
     ],
     "materials": [
       "Alloy.Foxed",
@@ -12729,13 +12707,16 @@
       "Alloy.Pitted",
       "Hide.Lining",
       "Alloy.Hot",
-      "Alloy.File",
-      "Steel.Worn",
       "Alloy.Tempered",
+      "Alloy.File",
       "Hide.Porter",
       "Alloy.OldNickel",
-      "Oxide.Crust",
-      "Hide.RawSeam"
+      "Hide.RawSeam",
+      "Aluminium.Edge",
+      "Aluminium.Hairline",
+      "Aluminium.Dark",
+      "Steel.Blue",
+      "Oxide.Crust"
     ],
     "seed": 2498396560,
     "status": "passed"
@@ -12806,27 +12787,25 @@
   {
     "id": "a8ec4f22",
     "object": "雪地裡的嬰兒襁褓",
-    "why": "一個包在布裡的嬰兒從列車上被拋進雪地，讓撿到她的樵夫妻子有了牽掛。",
+    "why": "一個裹在襁褓裡的嬰兒從列車上被拋進雪地，讓撿到她的樵夫妻子有了牽掛。",
     "confidence": "high",
     "size_m": [
-      0.4726423,
-      0.2758925,
-      0.7924718
+      0.458998,
+      0.2745927,
+      0.7696608
     ],
     "tris": [
-      8366,
-      2112,
-      364
+      10122,
+      2662,
+      292
     ],
     "materials": [
       "Mineral.Frost",
-      "Cloth.Night",
-      "Cloth.Fleece",
-      "Cloth.Muslin",
-      "Cloth.Indigo",
       "Cloth.Wool",
-      "Timber.Ash",
-      "Wax.Thread"
+      "Cloth.Muslin",
+      "Cloth.Linen",
+      "Cloth.Binding",
+      "Cloth.Wine"
     ],
     "seed": 2834059042,
     "status": "passed"

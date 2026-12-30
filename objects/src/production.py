@@ -1,7 +1,6 @@
 """Run inside Blender via studio.py --batch NN. Unit of design is one mm."""
 import argparse
 from dataclasses import replace
-import importlib
 from pathlib import Path
 import sys
 import traceback
@@ -10,7 +9,7 @@ sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import bpy
 from config import WORK, LODS, TRI_LIMIT, BYTE_TARGET, MANIFEST, STUDIOS, MM, VIEWS
-from series import BATCHES, assets, read, write, digest, ANGLES, FRAMING
+from series import BATCHES, assets, read, write, digest, ANGLES, FRAMING, generator
 from parts import sub, add, mul
 from workshop import Kit
 from contact import inspect
@@ -21,11 +20,11 @@ from render import setup, aim
 
 def make(asset, code):
     """Inspect the actual mesh in Blender before promoting staged binary data."""
-    generator = getattr(importlib.import_module("batches.b"+code), "p_"+asset.id)
+    draw = generator(asset.id)
     levels, errors = [], []
     for i in range(3):
         kit = Kit(i, asset.seed)
-        generator(kit)
+        draw(kit)
         parts = kit.finish()
         if i==0:
             focus, hero = kit.target, kit.hero
