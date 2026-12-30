@@ -26,16 +26,7 @@
 | `狀態：已精修` | 精修結束；要再修改，先通知同步討論串 |
 
 - Codex 依 1、2、3、4、6、7、9、10、11 的順序，一次精修一個，每個世界一個 pull request，只改該世界的三個 `wNN/` 資料夾。
-- 同步討論串檢查後併入，並通知場景討論串更新網頁。第 5 世界與金字塔第一輪的 pull request 也依此檢查。
-
-### 例外：金字塔精修（2026-12-30 起，暫時）
-
-Codex 精修金字塔期間，可以修改 `site/`、`blender/`、`qa/` 中與金字塔相關的檔案，範圍見 [blender/HANDOFF-pyramid.md](blender/HANDOFF-pyramid.md)。
-
-- **Codex**：從最新的 `main` 開自己的分支修改，分批開 pull request，不直接推 `main`。由同步討論串檢查後併入。
-- **同步討論串**：這段期間不執行 `tools/sync.sh`（`tools/SYNC_PAUSED` 存在時腳本會中止）。其他世界的新檔案逐檔加入，不覆蓋金字塔檔案。
-- **兩邊都要改的共用檔**（`site/main.js`、`site/mats.js`、`site/art.js`、`site/assets/meta.json`、`blender/geo.py`）：先併入的為準，後到的更新到最新 `main`、解決衝突後再推。
-- **結束**：Codex 的 pull request 全部併入後，同步討論串把成果存回專案資料夾、刪除 `tools/SYNC_PAUSED` 與本節，恢復原本分工。
+- 同步討論串檢查後併入，並通知場景討論串更新網頁。第 5 世界的 pull request 也依此檢查。
 
 ## 2. 推送前先更新
 
