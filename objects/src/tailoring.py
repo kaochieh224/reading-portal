@@ -201,3 +201,17 @@ def perforated_wheel(p,c,ri,ro,h,holes,radius,mat,edge,axis=Y,phase=0,blank=0):
         stitch(mesh,[rim(i,v,-1) for i in range(q*sectors)],[rim(i,v,1) for i in range(q*sectors)],edge)
     return p.put(mesh)
 
+
+def bent_stamp(p,c,word,h,mat,axis=Y,angle=180,thick=.11):
+    """Subdivide the long strokes before draping over a strongly curved surface."""
+    first=len(p.parts)
+    imprint(p,c,word,h,mat,axis,angle,thick)
+    for i,item in enumerate(p.parts[first:],first):
+        pts=item.vertices
+        distance=length(sub(pts[1],pts[0]))
+        steps=ceil(distance/(.21*h))
+        if steps<2:continue
+        sections=[[mix(pts[a],pts[b],k/steps) for a,b in ((0,1),(3,2),(7,6),(4,5))]
+                  for k in range(steps+1)]
+        p.parts[i]=loft(item.name,item.mat,sections,crease=40)
+

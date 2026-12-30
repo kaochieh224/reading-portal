@@ -12128,264 +12128,822 @@
     "object": "電子項圈",
     "why": "被送上荒島的學生脖子上都扣著項圈，只要踏進指定的禁區就有性命危險。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.1837553,
+      0.0435,
+      0.1896683
+    ],
+    "tris": [
+      8052,
+      1488,
+      308
+    ],
+    "materials": [
+      "Alloy.Tempered",
+      "Alloy.File",
+      "Alloy.Bare",
+      "Oxide.Wash",
+      "Rubber.Case",
+      "Alloy.Blackened",
+      "Alloy.Zinc",
+      "Alloy.Pitted",
+      "Metal.BlackOxide",
+      "Alloy.Foxed",
+      "Rubber.Soot",
+      "Paint.Slate",
+      "Steel.Cast",
+      "Light.NeonRose",
+      "Alloy.Tin",
+      "Alloy.Hot",
+      "Paint.Oxide"
+    ],
     "seed": 2236186852,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "b30d3b9f",
     "object": "折損的直升機尾旋翼",
     "why": "直升機在摩加迪休市區墜毀，原本短暫的突襲變成徹夜救援。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      1.8068754,
+      0.339,
+      2.907511
+    ],
+    "tris": [
+      7104,
+      1386,
+      368
+    ],
+    "materials": [
+      "Alloy.Blackened",
+      "Alloy.Pitted",
+      "Steel.Cast",
+      "Alloy.File",
+      "Alloy.Foxed",
+      "Steel.Worn",
+      "Metal.Satin",
+      "Alloy.Hot",
+      "Paint.Coal",
+      "Alloy.Zinc",
+      "Alloy.Tempered",
+      "Alloy.Pipe",
+      "Alloy.Tin",
+      "Oxide.Crust",
+      "Alloy.Leaf",
+      "Paint.Ochre",
+      "Oxide.Wash"
+    ],
     "seed": 3003988895,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "b8eb293d",
     "object": "沙漠集水袋",
     "why": "在厄拉科斯，連呼吸流失的水分都得設法收回來，存進身上的集水袋。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.2891106,
+      0.3352345,
+      0.1677776
+    ],
+    "tris": [
+      9536,
+      1828,
+      312
+    ],
+    "materials": [
+      "Hide.Porter",
+      "Cloth.Sacking",
+      "Hide.Tobacco",
+      "Hide.Saddle",
+      "Alloy.Pitted",
+      "Rubber.Case",
+      "Rubber.Soot",
+      "Rubber.Charcoal",
+      "Alloy.Blackened",
+      "Rubber.Fretted",
+      "Alloy.File",
+      "Alloy.Zinc",
+      "Hide.RawSeam",
+      "Wax.Thread",
+      "Cloth.Strap",
+      "Alloy.Foxed",
+      "Alloy.Tin",
+      "Metal.BlackOxide",
+      "Rubber.Backing",
+      "Pigment.Print",
+      "Pigment.Dry",
+      "Hide.Pullup"
+    ],
     "seed": 3102419261,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "f06a8507",
     "object": "民船救生圈",
     "why": "海灘上擠滿等著撤退的士兵，海峽對岸的平民開著自家的小船來接人。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.832,
+      0.1404516,
+      0.832
+    ],
+    "tris": [
+      10892,
+      2288,
+      376
+    ],
+    "materials": [
+      "Cloth.Straw",
+      "Paint.Carmine",
+      "Cloth.Jute",
+      "Hide.Raw",
+      "Hide.Saddle",
+      "Cloth.Khaki",
+      "Alloy.Patina",
+      "Cloth.Binding",
+      "Hide.RawSeam",
+      "Pigment.Print"
+    ],
     "seed": 4033512711,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "1601a326",
     "object": "野外錄影腳架",
     "why": "提摩西把攝影機架在阿拉斯加野地，留下多年與灰熊相處的影像。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.9662873,
+      1.2705,
+      0.8046191
+    ],
+    "tris": [
+      9708,
+      1540,
+      344
+    ],
+    "materials": [
+      "Alloy.Pipe",
+      "Alloy.Blackened",
+      "Rubber.Case",
+      "Alloy.Hot",
+      "Alloy.Pitted",
+      "Rubber.Fretted",
+      "Rubber.Backing",
+      "Alloy.Tin",
+      "Alloy.Tempered",
+      "Resin.Smoke",
+      "Alloy.Zinc",
+      "Paint.Slate",
+      "Alloy.Bare",
+      "Cloth.Strap",
+      "Earth.Pumice",
+      "Rubber.Pebble",
+      "Paint.Carmine",
+      "Alloy.File",
+      "Metal.Satin",
+      "Metal.BlackOxide"
+    ],
     "seed": 369206054,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "e4ad94fb",
     "object": "一杯鮮奶",
     "why": "軍官在農舍喝著主人端來的鮮奶，腳下的地板正藏著他要找的人。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.0958768,
+      0.1141126,
+      0.096
+    ],
+    "tris": [
+      7264,
+      1956,
+      160
+    ],
+    "materials": [
+      "Timber.Drift",
+      "Crystal.Pressed",
+      "Organic.Milk",
+      "Timber.Incision",
+      "Residue.Dust",
+      "China.Bone",
+      "Timber.Husk"
+    ],
     "seed": 3836581115,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "08f32b06",
     "object": "垃圾島食盆",
     "why": "城裡的狗全被送到堆滿廢棄物的小島上，連一袋剩菜都得成群去搶。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.270881,
+      0.0669597,
+      0.270762
+    ],
+    "tris": [
+      6976,
+      2008,
+      182
+    ],
+    "materials": [
+      "Enamel.Ivory",
+      "Steel.Rust",
+      "Alloy.Blackened",
+      "Oxide.Crust",
+      "Alloy.Foxed",
+      "Steel.Worn",
+      "Alloy.Pitted",
+      "Alloy.Hot",
+      "Metal.Stained",
+      "Rubber.Backing",
+      "Organic.Seed",
+      "Skin.Russet",
+      "Organic.Roast",
+      "Organic.Crust",
+      "Pigment.Cobalt"
+    ],
     "seed": 150153990,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "d9d3001a",
     "object": "掰開的巧克力派",
     "why": "南北韓的哨兵私下分享一塊點心，回到各自的崗位又得持槍相對。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.125455,
+      0.0226493,
+      0.0864702
+    ],
+    "tris": [
+      6870,
+      2228,
+      248
+    ],
+    "materials": [
+      "Paper.Ruby",
+      "Alloy.Tin",
+      "Film.Refuse",
+      "Organic.Cocoa",
+      "Organic.Sponge",
+      "Organic.Milk"
+    ],
     "seed": 3654483994,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "6018c751",
     "object": "油罐車方向盤",
     "why": "芙莉歐莎開著大卡車帶人逃離堡壘，穿過荒漠後又決定掉頭開回去。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.5064647,
+      0.13157,
+      0.5020592
+    ],
+    "tris": [
+      10632,
+      1876,
+      304
+    ],
+    "materials": [
+      "Alloy.Blackened",
+      "Hide.Charred",
+      "Alloy.Pitted",
+      "Enamel.Carbon",
+      "Steel.Worn",
+      "Alloy.File",
+      "Alloy.Hot",
+      "Alloy.Foxed",
+      "Alloy.Tin",
+      "Alloy.Tempered",
+      "Steel.Rust",
+      "Hide.Pullup",
+      "Hide.RawSeam",
+      "Metal.Stained"
+    ],
     "seed": 1612236625,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "1eae6b1a",
     "object": "濾毒面罩",
     "why": "腐海裡的空氣會傷人，少女戴上面罩，走進眾人避之唯恐不及的森林。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.2610359,
+      0.157,
+      0.2660438
+    ],
+    "tris": [
+      9468,
+      1792,
+      292
+    ],
+    "materials": [
+      "Rubber.Charcoal",
+      "Rubber.Case",
+      "Alloy.Blackened",
+      "Resin.Polish",
+      "Resin.Smoke",
+      "Alloy.Pitted",
+      "Paint.Slate",
+      "Steel.Cast",
+      "Alloy.Tin",
+      "Metal.Satin",
+      "Metal.BlackOxide",
+      "Paint.Sage",
+      "Alloy.Woven",
+      "Alloy.Zinc",
+      "Paint.Fog",
+      "Steel.Rust",
+      "Cloth.Binding",
+      "Cloth.FeltWorn",
+      "Cloth.Strap",
+      "Cloth.Coal"
+    ],
     "seed": 514747162,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "863af089",
     "object": "荒草中的甲冑",
     "why": "兩個女人在戰亂中伏擊落單的武士，靠剝下來的盔甲換糧食。",
     "confidence": "low",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.6167688,
+      0.4913769,
+      0.5854132
+    ],
+    "tris": [
+      9084,
+      2380,
+      374
+    ],
+    "materials": [
+      "Earth.Humus",
+      "Oxide.Crust",
+      "Steel.Blue",
+      "Alloy.Blackened",
+      "Hide.Lining",
+      "Twine.Crimson",
+      "Cloth.Khaki",
+      "Hide.Porter",
+      "Hide.RawSeam",
+      "Alloy.Foxed",
+      "Hide.Oxblood",
+      "Hide.Saddle",
+      "Alloy.Hot",
+      "Flora.Stalk",
+      "Flora.Wilt"
+    ],
     "seed": 2252009609,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "9da84ace",
     "object": "沙漠試爆護目鏡",
     "why": "科學家戴著護目鏡等天亮前的試爆，閃光先到，過了一會兒才聽見巨響。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.1712806,
+      0.073,
+      0.1666795
+    ],
+    "tris": [
+      9372,
+      2140,
+      392
+    ],
+    "materials": [
+      "Rubber.Soot",
+      "Optics.Iris",
+      "Alloy.Blackened",
+      "Rubber.Backing",
+      "Hide.Porter",
+      "Hide.Saddle",
+      "Alloy.Tin",
+      "Alloy.Woven",
+      "Alloy.Zinc",
+      "Alloy.Tempered",
+      "Oxide.Wash",
+      "Residue.Dust",
+      "Hide.Black",
+      "Cloth.Olive",
+      "Cloth.Binding",
+      "Alloy.Pitted",
+      "Cloth.Strap",
+      "Alloy.Patina",
+      "Metal.BlackOxide"
+    ],
     "seed": 2645052110,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "bb5c11ba",
     "object": "水上飛機浮筒",
     "why": "飛行員把海灣當成機場，機腹下的浮筒讓飛機能在海面起降。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      3.5583765,
+      0.573,
+      0.5998091
+    ],
+    "tris": [
+      7140,
+      1384,
+      150
+    ],
+    "materials": [
+      "Alloy.Hot",
+      "Paint.Fog",
+      "Paint.Oxide",
+      "Alloy.Pitted",
+      "Alloy.Blackened",
+      "Steel.Cast",
+      "Steel.Worn",
+      "Alloy.Zinc",
+      "Metal.BlackOxide",
+      "Alloy.Pipe",
+      "Paint.Coal",
+      "Alloy.File",
+      "Oxide.Wash",
+      "Alloy.OldNickel",
+      "Paint.Navy"
+    ],
     "seed": 3143373242,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "38026b9d",
     "object": "搪瓷工廠馬克杯",
     "why": "辛德勒開廠生產搪瓷器，後來一張工人名單成了許多人活下來的機會。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.1182616,
+      0.0854,
+      0.0898
+    ],
+    "tris": [
+      7690,
+      2224,
+      224
+    ],
+    "materials": [
+      "Enamel.Ivory",
+      "Paint.Navy",
+      "Steel.Rust",
+      "Alloy.Blackened",
+      "Oxide.Wash",
+      "Residue.Dust",
+      "Metal.Stained",
+      "Pigment.Cobalt"
+    ],
     "seed": 939682717,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "4656d6ef",
     "object": "包裹遺體的白布",
     "why": "在集中營被迫處理遺體的索爾，想替一名死去的男孩辦一場合乎信仰的葬禮。",
     "confidence": "low",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.6307276,
+      0.0912345,
+      0.46041
+    ],
+    "tris": [
+      5918,
+      1774,
+      316
+    ],
+    "materials": [
+      "Cloth.Muslin",
+      "Wax.Thread"
+    ],
     "seed": 1180096239,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "cbffc5f0",
     "object": "提線木偶操縱架",
     "why": "電影裡自稱能擺平全球危機的隊員，舉手投足都靠頭頂上幾根細線。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.4511493,
+      0.0902024,
+      0.480135
+    ],
+    "tris": [
+      9356,
+      1968,
+      326
+    ],
+    "materials": [
+      "Timber.Oak",
+      "Timber.Ash",
+      "Timber.Oiled",
+      "Timber.Nut",
+      "Alloy.Blackened",
+      "Alloy.Zinc",
+      "Hide.Saddle",
+      "Hide.Porter",
+      "Steel.Rust",
+      "Metal.BlackOxide",
+      "Alloy.File",
+      "Alloy.OldNickel",
+      "Twine.Crimson",
+      "Hide.RawSeam",
+      "Cloth.Jute",
+      "Wax.Thread",
+      "Timber.Scrape",
+      "Alloy.Hot"
+    ],
     "seed": 3422537200,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "ae5fad8b",
     "object": "刺客的短匕首",
     "why": "聶隱娘奉命回鄉行刺，當刀鋒逼近舊識，她得自己決定要不要下手。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.3734644,
+      0.037,
+      0.177112
+    ],
+    "tris": [
+      8416,
+      1580,
+      332
+    ],
+    "materials": [
+      "Paint.Claret",
+      "Hide.Charred",
+      "Alloy.Patina",
+      "Alloy.Blackened",
+      "Alloy.Leaf",
+      "Timber.Ebony",
+      "Alloy.Foxed",
+      "Cloth.Plum",
+      "Cloth.Wine",
+      "Alloy.Gilt",
+      "Alloy.File",
+      "Steel.Blue",
+      "Metal.BlackOxide",
+      "Alloy.OldNickel",
+      "China.Jade",
+      "Hide.RawSeam",
+      "Alloy.Trumpet",
+      "Timber.Ash",
+      "Twine.Crimson"
+    ],
     "seed": 2925505931,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "94ea8190",
     "object": "折斷的單刀",
     "why": "失去一隻手臂的青年留下父親的斷刀，重新摸索單手也能使出的刀法。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.5709275,
+      0.05394,
+      0.1123942
+    ],
+    "tris": [
+      10358,
+      2094,
+      246
+    ],
+    "materials": [
+      "Alloy.Foxed",
+      "Timber.Handle",
+      "Alloy.Blackened",
+      "Alloy.Pitted",
+      "Hide.Lining",
+      "Alloy.Hot",
+      "Alloy.File",
+      "Steel.Worn",
+      "Alloy.Tempered",
+      "Hide.Porter",
+      "Alloy.OldNickel",
+      "Oxide.Crust",
+      "Hide.RawSeam"
+    ],
     "seed": 2498396560,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "f2980701",
     "object": "拆彈防護頭盔",
     "why": "防爆衣裡的士兵隔著厚面罩看街道，隊友只能在遠處等他回來。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.413,
+      0.337,
+      0.3844439
+    ],
+    "tris": [
+      10568,
+      2384,
+      398
+    ],
+    "materials": [
+      "Cloth.Olive",
+      "Paint.Moss",
+      "Crystal.Pressed",
+      "Glass.Smoke",
+      "Rubber.Case",
+      "Alloy.Blackened",
+      "Alloy.Tin",
+      "Metal.BlackOxide",
+      "Alloy.Woven",
+      "Alloy.Pipe",
+      "Rubber.Charcoal",
+      "Cloth.Strap",
+      "Steel.Cast",
+      "Cloth.Coal",
+      "Resin.Smoke",
+      "Alloy.Zinc",
+      "Glass.Signal",
+      "Rubber.Soot",
+      "Alloy.Foxed",
+      "Metal.Satin",
+      "Cloth.Khaki"
+    ],
     "seed": 4070049537,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "27e8c015",
     "object": "繫在鍊子上的素金戒指",
     "why": "一枚小得能掛在頸間的戒指，得由一行人護送著走過中土，送到鑄造它的地方銷毀。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.0557762,
+      0.02428,
+      0.0446724
+    ],
+    "tris": [
+      8400,
+      2980,
+      328
+    ],
+    "materials": [
+      "Alloy.Wedding",
+      "Alloy.OldNickel"
+    ],
     "seed": 669564949,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "a8ec4f22",
     "object": "雪地裡的嬰兒襁褓",
     "why": "一個包在布裡的嬰兒從列車上被拋進雪地，讓撿到她的樵夫妻子有了牽掛。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.4726423,
+      0.2758925,
+      0.7924718
+    ],
+    "tris": [
+      8366,
+      2112,
+      364
+    ],
+    "materials": [
+      "Mineral.Frost",
+      "Cloth.Night",
+      "Cloth.Fleece",
+      "Cloth.Muslin",
+      "Cloth.Indigo",
+      "Cloth.Wool",
+      "Timber.Ash",
+      "Wax.Thread"
+    ],
     "seed": 2834059042,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "676a0f14",
     "object": "別上袖口的白緞帶",
     "why": "牧師把白緞帶綁在孩子身上，要他們時時記得大人眼中的純潔。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.1448343,
+      0.1474989,
+      0.1389102
+    ],
+    "tris": [
+      7352,
+      2190,
+      388
+    ],
+    "materials": [
+      "Cloth.Night",
+      "Cloth.Coal",
+      "Cloth.Muslin",
+      "Cloth.Binding",
+      "Cloth.Soft",
+      "Cloth.Fleece",
+      "Alloy.Tin",
+      "China.Bone",
+      "Alloy.File",
+      "Timber.Ebony",
+      "Wax.Thread",
+      "Cloth.Khaki"
+    ],
     "seed": 1735003924,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "bcc2eaa8",
     "object": "花園澆水壺",
     "why": "一家人隔著牆在集中營旁種花、養孩子，牆後的聲音卻每天都傳進院子。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.7304444,
+      0.4041476,
+      0.2806252
+    ],
+    "tris": [
+      10634,
+      2442,
+      366
+    ],
+    "materials": [
+      "Paint.English",
+      "Alloy.Zinc",
+      "Alloy.Pitted",
+      "Alloy.Foxed",
+      "Alloy.Patina",
+      "Alloy.Blackened",
+      "Alloy.Pipe",
+      "Alloy.Tin",
+      "Metal.Stained",
+      "Steel.Worn",
+      "Timber.Handle",
+      "Alloy.Hot",
+      "Metal.BlackOxide",
+      "Oxide.Verdigris",
+      "Paint.SageMilk"
+    ],
     "seed": 3166890664,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "e85872ac",
     "object": "夜視單筒鏡",
     "why": "追查多年的線索最後指向一棟宅院，夜襲隊員透過夜視鏡在暗處前進。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.0913726,
+      0.094343,
+      0.175
+    ],
+    "tris": [
+      10038,
+      1816,
+      284
+    ],
+    "materials": [
+      "Paint.Coal",
+      "Rubber.Soot",
+      "Alloy.Hot",
+      "Alloy.Blackened",
+      "Rubber.Fretted",
+      "Optics.Iris",
+      "Alloy.Tempered",
+      "Optics.Blue",
+      "Dust.Seam",
+      "Resin.Polish",
+      "Rubber.Case",
+      "Alloy.Pipe",
+      "Alloy.File",
+      "Rubber.Backing",
+      "Paint.Sage",
+      "Steel.Cast",
+      "Steel.Worn",
+      "Rubber.Charcoal",
+      "Light.Phosphor",
+      "Alloy.Patina",
+      "Crystal.Pressed",
+      "Rubber.Pebble",
+      "Alloy.Pitted",
+      "Paper.Tide",
+      "Oxide.Crust",
+      "Metal.BlackOxide",
+      "Residue.Oil"
+    ],
     "seed": 3898110636,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "02b87213",

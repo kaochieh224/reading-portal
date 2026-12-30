@@ -392,3 +392,23 @@ FINISHES["Organic.Salami"]=surface("salame",83,.74)
 
 FINISHES["Glass.Foiled"]=surface("lacquer",107,.23,"AC562C",.59,.56)
 
+
+# Dark couverture catches a broad sheen where fingers have smoothed its bloom.
+FINISHES.update({
+    "Organic.Cocoa":surface("peel",19,.17,"542D20",0,.62),
+    "Organic.Sponge":surface("aggregate",26,1.22,"F4B765",0,.94),
+    "Organic.Milk":Finish("FFFCF4",0,.24),
+})
+
+FINISHES["Crystal.Pressed"]=Finish("FBFBF8",0,.081)
+OPTICAL["Crystal.Pressed"]={
+    "KHR_materials_ior":{"ior":1.49},
+    "KHR_materials_transmission":{"transmissionFactor":.99},
+    "KHR_materials_volume":{"thicknessFactor":.0025,"attenuationDistance":.26,
+          "attenuationColor":[.94,.98,.96]}
+}
+
+FINISHES["Cloth.Muslin"]=surface("twill",139,.74,"FFFDF7",0,.94)
+
+FINISHES["Alloy.Wedding"]=Finish("BD9044",.94,.59,"","steel-n",.13,37,"steel-mr")
+
