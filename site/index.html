@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>高捷的視閱清單</title>
+<meta name="claude:search" content="高捷的視閱清單：3D 入口網站。雨夜的圖書館、彩繪玻璃書閣、膠卷長廊與圓形放映廳，收錄設計、藝術、人文與文學書、電影與設計紀錄片。點一本書會抽出翻開，連到圖書館借閱、博客來購買、相關閱讀與觀看；點一部電影會打開 DVD 盒。可搜尋、可切換封面清單。互動書店、虛擬圖書館、書單、片單。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head>
+<body class="loading">
+<canvas id="gl" aria-hidden="true"></canvas>
+<div id="track"></div>
+
+<header>
+  <nav id="ch" aria-label="章節">
+    <button data-c="intro">入口</button><button data-c="books">書</button><button data-c="films">電影</button><button data-c="docs">紀錄片</button>
+  </nav>
+  <div id="sbox">
+    <input id="q" type="search" placeholder="搜尋書名、片名、作者" aria-label="搜尋書名、片名、作者" autocomplete="off" spellcheck="false">
+    <div id="res" role="listbox"></div>
+  </div>
+  <button id="lbtn">清單</button>
+</header>
+
+<h1 id="title">高捷的視閱清單</h1>
+<p id="count"></p>
+<div id="sec" aria-live="polite"></div>
+<div id="tip" aria-hidden="true"></div>
+
+<aside id="panel" aria-label="介紹與連結" tabindex="-1">
+  <button id="px" aria-label="關閉，回到鏡頭路徑">關閉</button>
+  <div id="pbody"></div>
+</aside>
+
+<section id="list" aria-label="封面清單" hidden>
+  <div id="lbar"><h2>清單</h2><div id="lf" role="group" aria-label="篩選"></div><button id="lx">回到 3D</button></div>
+  <div id="lbody"></div>
+</section>
+
+<div id="load"><p id="lt">載入中</p><div id="lb"><i></i></div></div>
+<div id="toast" role="status"></div>
+<noscript>這個網站需要 JavaScript。</noscript>
+<script type="module">
+import('./main.js').catch(async e => { // 3D 起不來就改用封面清單
+  console.error(e); const [{ initUI }, rows, IM] = await Promise.all([import('./ui.js'), fetch('data.json').then(r => r.json()), fetch('assets/images.json').then(r => r.json()).catch(() => ({}))]);
+  const ITEMS = rows.slice(1), of = k => ITEMS.filter(o => o.k === k), ui = window.__ui || initUI({ RM: true });
+  ui.setData({ ITEMS, THEMES: rows[0].themes, books: of('b'), films: of('f'), docs: of('d'), IM }); ui.noWebGL();
+});
+</script>
+</body>
+</html>

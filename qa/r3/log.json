@@ -1,0 +1,27 @@
+{
+ "bay": {
+  "parts": 45,
+  "tris": 8482,
+  "float": [],
+  "coplanar": [],
+  "gap": [],
+  "iou": {
+   "front": {
+    "iou": 0.9879,
+    "edge_mean_px": 0.31,
+    "edge_max_px": 2.0
+   },
+   "side": {
+    "iou": 0.9784,
+    "edge_mean_px": 0.19,
+    "edge_max_px": 3.0
+   }
+  },
+  "worst": [
+   15,
+   "side",
+   254,
+   224
+  ]
+ }
+}

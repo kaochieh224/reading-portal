@@ -1,0 +1,225 @@
+{
+ "book": {
+  "parts": 5,
+  "tris": 1244,
+  "float": [],
+  "coplanar": [],
+  "gap": [],
+  "iou": {
+   "front": {
+    "iou": 0.9975,
+    "edge_mean_px": 0.11,
+    "edge_max_px": 1.0
+   },
+   "end": {
+    "iou": 0.9958,
+    "edge_mean_px": 0.06,
+    "edge_max_px": 1.0
+   }
+  },
+  "worst": [
+   7,
+   "front",
+   106,
+   434
+  ]
+ },
+ "bay": {
+  "parts": 45,
+  "tris": 9938,
+  "float": [],
+  "coplanar": [],
+  "gap": [
+   [
+    "lampcap0a",
+    40
+   ],
+   [
+    "lampcap0b",
+    40
+   ],
+   [
+    "lampcap1a",
+    40
+   ],
+   [
+    "lampcap1b",
+    40
+   ]
+  ],
+  "iou": {
+   "front": {
+    "iou": 0.9539,
+    "edge_mean_px": 1.74,
+    "edge_max_px": 10.0
+   },
+   "side": {
+    "iou": 0.905,
+    "edge_mean_px": 1.32,
+    "edge_max_px": 7.0
+   }
+  },
+  "worst": [
+   114,
+   "front",
+   156,
+   18
+  ]
+ },
+ "pier": {
+  "parts": 6,
+  "tris": 5140,
+  "float": [
+   [
+    "rib",
+    "ribtie"
+   ]
+  ],
+  "coplanar": [],
+  "gap": [],
+  "iou": {
+   "front": {
+    "iou": 0.9992,
+    "edge_mean_px": 0.01,
+    "edge_max_px": 1.4
+   },
+   "side": {
+    "iou": 0.988,
+    "edge_mean_px": 0.08,
+    "edge_max_px": 2.2
+   }
+  },
+  "worst": [
+   12,
+   "side",
+   283,
+   252
+  ]
+ },
+ "facade": {
+  "parts": 72,
+  "tris": 35122,
+  "float": [],
+  "coplanar": [],
+  "gap": [],
+  "iou": {
+   "front": {
+    "iou": 0.9798,
+    "edge_mean_px": 0.11,
+    "edge_max_px": 1.0
+   },
+   "side": {
+    "iou": 0.9633,
+    "edge_mean_px": 0.21,
+    "edge_max_px": 1.4
+   }
+  },
+  "worst": [
+   33,
+   "side",
+   245,
+   218
+  ]
+ },
+ "portal": {
+  "parts": 29,
+  "tris": 5076,
+  "float": [],
+  "coplanar": [],
+  "gap": [],
+  "iou": {
+   "front": {
+    "iou": 0.99,
+    "edge_mean_px": 0.09,
+    "edge_max_px": 1.0
+   }
+  },
+  "worst": [
+   9,
+   "front",
+   172,
+   341
+  ]
+ },
+ "wedge": {
+  "parts": 8,
+  "tris": 7372,
+  "float": [],
+  "coplanar": [],
+  "gap": [],
+  "iou": {
+   "side": {
+    "iou": 0.8363,
+    "edge_mean_px": 1.36,
+    "edge_max_px": 6.4
+   }
+  },
+  "worst": [
+   60,
+   "side",
+   125,
+   23
+  ]
+ },
+ "panel": {
+  "parts": 7,
+  "tris": 464,
+  "float": [],
+  "coplanar": [],
+  "gap": [],
+  "iou": {
+   "front": {
+    "iou": 0.9962,
+    "edge_mean_px": 0.09,
+    "edge_max_px": 1.0
+   }
+  },
+  "worst": [
+   7,
+   "front",
+   422,
+   431
+  ]
+ },
+ "zoe": {
+  "parts": 26,
+  "tris": 7483,
+  "float": [],
+  "coplanar": [],
+  "gap": [
+   [
+    "ped",
+    58
+   ],
+   [
+    "dish",
+    59
+   ],
+   [
+    "lid",
+    28
+   ],
+   [
+    "lamp_core",
+    64
+   ],
+   [
+    "spindle",
+    32
+   ]
+  ],
+  "iou": {
+   "front": {
+    "iou": 0.986,
+    "edge_mean_px": 1.01,
+    "edge_max_px": 15.0
+   }
+  },
+  "worst": [
+   12,
+   "front",
+   154,
+   128
+  ]
+ }
+}

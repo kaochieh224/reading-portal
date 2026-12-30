@@ -1,0 +1,17 @@
+# 海報與書封不進版本紀錄
+poster*
+cover*
+images.json
+
+# 金鑰與暫存
+.env*
+*.key
+*.pem
+__pycache__/
+*.bak-*
+backups/
+node_modules/
+.DS_Store
+
+# Notion 原始清單不公開
+/data/

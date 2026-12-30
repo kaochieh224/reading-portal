@@ -1,0 +1,27 @@
+{
+ "dvd": {
+  "parts": 8,
+  "tris": 3610,
+  "float": [],
+  "coplanar": [],
+  "gap": [],
+  "iou": {
+   "front": {
+    "iou": 0.9966,
+    "edge_mean_px": 0.14,
+    "edge_max_px": 1.0
+   },
+   "end": {
+    "iou": 0.9754,
+    "edge_mean_px": 0.5,
+    "edge_max_px": 11.0
+   }
+  },
+  "worst": [
+   86,
+   "end",
+   102,
+   235
+  ]
+ }
+}
