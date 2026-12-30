@@ -15,7 +15,7 @@ from series import BATCHES, assets, read, write, digest, ANGLES
 from parts import dot, sub, add, mul, cross
 from workshop import Kit
 from contact import inspect
-from glb import pack_model, triangles
+from glb import pack_model
 from inspect_glb import geometry, Glb, require
 from render import setup, aim
 
@@ -43,15 +43,12 @@ def make(asset, code):
     path.write_bytes(blob)
     doc=Glb(path)
     doc.check_palette()
-    sizes=[]
-    import inspect_glb
     for i,tris in enumerate(doc.levels(enforce_limit=False)):
         try:
             stats=geometry(tris)
             if not stats["contact_area_mm2"]:
                 errors.append(f"L{i} no flat support")
             actual=stats["size_m"]
-            sizes.append(actual)
             if any(abs(a-b)>.05*a for a,b in zip(record["size_m"],actual)):
                 errors.append(f"L{i} {actual} vs {record['size_m']}")
         except ValueError as exc:

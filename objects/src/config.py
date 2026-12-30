@@ -29,6 +29,9 @@ IMAGE_LIMIT = 1_000_000
 MAP_SIZE = {"default": (256, 256), "stencil": (512, 512), "craquele": (1024, 256),
             "washi": (512, 512), "washi-stained": (512, 512), "kozo": (512, 512),
             "crosshatch": (1024, 64), "scale": (2048, 128)}
+MAP_SIZE.update({key: (512, 512) for key in (
+    "lacquer", "hide", "steel", "bakelite", "silt", "lathe", "dial", "pullup", "nap", "rubber", "oxide")})
+MAP_SIZE.update({key: (1024, 1024) for key in ("inkwash", "rotor")})
 BYTE_TOTAL = 250_000_000
 PACK_DIRECTIONS = True  # KHR_mesh_quantization, normal + tangent only; positions stay float32
 POSITION_EPS_M = 0.000002

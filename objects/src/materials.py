@@ -80,27 +80,27 @@ FINISHES = {
 # roughness maps. The finish name is the batching key, never an asset ID.
 for family, tile, pitch, relief, metal, rough, swatches in (
     ("Timber", "timber", 173, .69, 0, 1, {
-        "Ash": "EAD8BB", "Oak": "C69B71", "Walnut": "855239", "Ebony": "483B35",
-        "Oiled": "AE684B", "Red": "9A4538", "Drift": "968E81"}),
-    ("Paint", "lacquer", 93, .52, .58, 1, {
-        "Ivory": "DACDB2", "Coal": "36373B", "Oxide": "8E3224", "Ochre": "D39632",
-        "Forest": "325248", "Sea": "36706F", "Navy": "304960", "Sage": "717762",
-        "Burgundy": "682534", "Slate": "70757C", "Peach": "BA795D", "Wine": "694D64"}),
-    ("Steel", "steel", 86, .6, .89, 1, {
+        "Ash": "C2B9AC", "Oak": "A79380", "Walnut": "72594B", "Ebony": "4C4946",
+        "Oiled": "896558", "Red": "80514C", "Drift": "A49D95"}),
+    ("Paint", "lacquer", 175, .77, .86, 1, {
+        "Ivory": "B4AF9F", "Coal": "383838", "Oxide": "783930", "Ochre": "A9854D",
+        "Forest": "384640", "Sea": "39504F", "Navy": "354453", "Sage": "646659",
+        "Burgundy": "592F35", "Slate": "626468", "Peach": "986E59", "Wine": "5B4C58"}),
+    ("Steel", "steel", 148, .62, .89, 1, {
         "Cast": "8D8E8B", "Worn": "EBEAE2", "Blue": "626A73", "Rust": "B3764B"}),
     ("Cloth", "twill", 48, .81, 0, 1, {
         "Linen": "DDD0B7", "Canvas": "A5875F", "Indigo": "42556F", "Khaki": "6A6C49",
         "Wine": "892F35", "Flax": "CF9846", "Coal": "3A393B", "Teal": "376F6F",
         "Rose": "CE978F", "Violet": "72516C"}),
-    ("Hide", "hide", 73, .66, 0, 1, {
-        "Saddle": "E3C9AF", "Tobacco": "886959", "Black": "49566B", "Oxblood": "BD645F"}),
+    ("Hide", "hide", 123, .74, 0, 1, {
+        "Saddle": "C3AA9A", "Tobacco": "897469", "Black": "51606B", "Oxblood": "975954"}),
     ("China", "slip", 67, .41, 0, .94, {
         "Bone": "EFECE5", "Jade": "7CACA3", "Cobalt": "384F77", "Ink": "353537",
         "Ochre": "CE8946", "Coral": "B94437"}),
     ("Paper", "washi", 101, .28, 0, 1, {
         "Kraft": "C8A475", "Teal": "438186", "Carbon": "3D3C3C", "Ruby": "A24338",
         "Saffron": "E8B552"}),
-    ("Organic", "slip", 48, .68, 0, 1.9, {
+    ("Organic", "slip", 48, .68, 0, 1, {
         "Pale": "E8C89A", "Gold": "EA983A", "Green": "758B41", "Rouge": "CA4735",
         "Brown": "865035", "Blush": "E38A73", "Violet": "533855"}),
 ):
@@ -121,3 +121,82 @@ FINISHES.update({
 })
 
 FINISHES["Print.Stencil"] = surface("stencil", 0, .41, metal=.46)
+
+# Later production uses a cooler range of shop stock than the camera sample.
+FINISHES.update({
+    "Alloy.Foxed": surface("oxide", 82, .72, metal=.89),
+    "Alloy.Patina": surface("steel", 103, .58, "DAAD72", .86),
+    "Alloy.Tin": surface("steel", 133, .48, "B3B4AF", .8),
+    "Alloy.OldNickel": surface("steel", 91, .54, "D1C7B2", .82),
+    "Alloy.Pitted": surface("steel", 146, .84, "786757", .64),
+    "Alloy.Tempered": surface("rotor", 312, .48, metal=.91),
+    "Alloy.Blackened": surface("steel", 106, .64, "615F5F", .78),
+    "Alloy.Bare": Finish("9A9386", .85, .34),
+    "Alloy.File": Finish("B4AC9B", .91, .29),
+    "Residue.Oil": Finish("3E3329", .27, .32),
+    "Oxide.Crust": Finish("724633", .14, .79),
+    "Oxide.Wash": Finish("524635", .23, .66),
+    "Oxide.Verdigris": Finish("51665A", .12, .84),
+    "Rubber.Soot": surface("rubber", 79, .55, "9B9B99", 0),
+    "Rubber.Fretted": surface("rubber", 104, .87),
+    "Resin.Moulded": surface("bakelite", 125, .46, "BBB4AF", .11),
+    "Resin.Polish": surface("bakelite", 72, .31, "D7CEC5", .27, .56),
+    "Resin.Smoke": surface("bakelite", 123, .57, "A5AEB5", .14),
+    "Regolith.Soot": surface("silt", 189, .96,"968F84"),
+    "Regolith.Chalk": surface("silt", 149, .79,"F0F0ED"),
+    "Regolith.Casting": surface("silt", 158, .67,"B0AFAB",.74,.69),
+    "Timber.Turned": surface("lathe", 72, .43),
+    "Timber.Incision": Finish("331F17",0,.81),
+    "Timber.Scrape": surface("timber", 104, .65, "D8CBB1"),
+    "Paint.Moss": surface("lacquer", 192, .77,"39453B",.66),
+    "Paint.Asphalt": surface("lacquer", 151, .69,"55524B",.78),
+    "Paint.Garnet": surface("lacquer", 143, .73,"5D2926",.73),
+    "Paint.Fog": surface("lacquer", 137, .64,"9C9B92",.55),
+    "Paint.Primer": surface("lacquer", 165, .66,"795744",.63),
+    "Paint.Petrol": surface("lacquer", 210, .83,"343A40",.76),
+    "Paint.Aubergine": surface("lacquer", 148, .65,"49383D",.53),
+    "Print.Dial": surface("dial", 140, .31),
+    "Print.Inkwash": surface("inkwash", 560, .22),
+    "Hide.Pullup": surface("pullup", 155, .81),
+    "Hide.Lining": surface("hide", 101, .73,"766451"),
+    "Hide.Nap": Finish("FFFFFF",0,1,"nap","pullup-n",.84,133,"pullup-mr"),
+    "Hide.Blonde": surface("pullup", 115, .84,"D6C9B8"),
+    "Hide.Charred": surface("pullup", 112, .89,"5A5854"),
+    "Wax.Thread": Finish("AB9270",.01,.76),
+    "Dust.Talc": Finish("A7A399",0,.9),
+    "Dust.Seam": Finish("635949",0,.93),
+    "Crystal.Optical": Finish("D3E3E2",0,.092),
+    "Crystal.Flint": Finish("DFD3B1",0,.126),
+})
+OPTICAL = {
+    name: {
+        "KHR_materials_ior":{"ior":index},
+        "KHR_materials_transmission":{"transmissionFactor":.96},
+        "KHR_materials_volume":{"thicknessFactor":.009, "attenuationDistance":.027,
+                                "attenuationColor": tint}
+    }
+    for name,index,tint in (("Crystal.Optical",1.52,[.5,.81,.84]),("Crystal.Flint",1.62,[.87,.71,.49]))
+}
+
+FINISHES.update({
+    "Glass.Silvered": Finish("BFC0BD",.95,.21,"","lacquer-n",.04,248,"slip-mr"),
+    "Glass.Opal": Finish("D5C6A8",.18,.52,"","slip-n",.065,104,"slip-mr"),
+    "Alloy.Boiler": surface("steel",1142,.58,"C1BFBB",.84),
+    "Alloy.Hot": surface("steel",615,.84,"776858",.65),
+    "Timber.Plank": surface("timber",664,.68,"A8967E"),
+    "Timber.Beam": surface("timber",823,.78,"795743"),
+    "Timber.Salt": surface("timber",536,.89,"ABA99F"),
+    "Timber.Spruce": surface("timber",501,.53,"E6C399",0,.87),
+    "Cloth.Wool": surface("twill",165,.94,"807362"),
+    "Cloth.Duck": surface("twill",226,.86,"BFAB8C"),
+    "Cloth.Olive": surface("twill",176,.87,"51554B"),
+    "Cloth.Plum": surface("twill",134,.78,"532B36"),
+    "Alloy.Gilt": Finish("D1B479",.84,.88,"oxide","nickel-n",.49,175,"nickel-mr"),
+    "Alloy.Leaf": Finish("E1B275",.86,1,"nickel","nickel-n",.49,61,"nickel-mr"),
+    "Paint.Carmine": surface("lacquer",487,.78,"772F32",.63),
+    "Paint.Green": surface("lacquer",733,.58,"415B52",.61),
+    "Paint.Midnight": surface("lacquer",627,.61,"273747",.69),
+    "Paint.English": surface("lacquer",622,.74,"816454",.59),
+    "Paint.Linseed": surface("lacquer",482,.67,"C2BBA7",.57),
+})
+

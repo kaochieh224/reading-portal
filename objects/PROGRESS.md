@@ -4,12 +4,14 @@
 
 | 批次 | 驗收圖 | 件數 | 實際檢查與修正 |
 | --- | --- | ---: | --- |
-| 01 未來科技 | [逐列看完七欄](qa/batch-01.jpg) | 27 | 補手輪、碟煞與測試儀底板，修正木球銘牌遮字、耳機底圈、線尾、聽筒接縫與幼苗朝向。同鏡位複看。 |
+| 01 未來科技 | [逐列看完七欄](qa/batch-01.jpg) | 27 | 同鏡位比對全批。重做舊靴、鬧鐘、刻字木球、月塵胎塊、鑽孔碟盤、墨跡白板、透光稜鏡、頭帶和線圈帽，另依握持與接合位置調整磨損。 |
 <!-- batches -->
 
 ## 接續製作
 
-以 `python objects/check.py --inventory` 查狀態。每批先用 `python -B objects/src/studio.py --batch 01 --make --publish --render` 建模、檢查及算圖，再用有 Pillow 的 Python 執行 `objects/src/boards.py 01`。只重做某幾列時，在前一條指令加上 `--ids 2 5` 等列號，全批再排一次圖。中間圖和固定鏡位留在 `objects/.work/`。
+以 `python objects/check.py --inventory` 查狀態。共用貼圖已備妥。要重建量產用的材質，依序用有 NumPy 和 Pillow 的 Python 執行 `objects/src/finishes.py`、`objects/src/lettering.py` 和 `objects/src/patina.py`。
+
+每批先用 `python -B objects/src/studio.py --batch 01 --make --publish --render` 建模、檢查及算圖，再用有 Pillow 的 Python 執行 `objects/src/boards.py 01`。只重做某幾列時，在前一條指令加上 `--ids 2 5` 等列號，全批再排一次圖。中間圖和固定鏡位留在 `objects/.work/`。
 
 看完該批七欄、檢查需要修正的部位後，執行 `python objects/check.py --batch 01 --approve`。審核前可用 `--built` 試驗。已簽核的批次用 `python objects/check.py --batch 01` 複查。最後執行 `python objects/check.py --complete`。第 16 批須等電影全數通過才建模。
 

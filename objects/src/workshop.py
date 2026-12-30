@@ -12,9 +12,9 @@ from config import CONTACT_EPS_MM
 from materials import FINISHES
 
 # Palette aliases used by assembly drawings.
-BRASS, SATIN, GUN, IRON, RUST, COPPER = ("Metal.Brass", "Metal.Satin", "Steel.Blue",
+BRASS, SATIN, GUN, IRON, RUST, COPPER = ("Alloy.Patina", "Metal.Satin", "Steel.Blue",
                                         "Steel.Worn", "Steel.Rust", "Metal.Copper")
-BLACK, RUBBER, GRIP, INK, GLINT = ("Metal.BlackOxide", "Rubber.Charcoal", "Rubber.Pebble",
+BLACK, RUBBER, GRIP, INK, GLINT = ("Metal.BlackOxide", "Rubber.Soot", "Rubber.Fretted",
                                     "Enamel.Carbon", "Metal.Chrome")
 BONE, RED, COAL, GREEN, BLUE, OCHRE, SAGE, WINE, GREY, TEAL = (
     "Paint."+s for s in ("Ivory", "Oxide", "Coal", "Forest", "Navy", "Ochre", "Sage",
@@ -61,6 +61,7 @@ class Kit:
         self.target = None
         self.hero = (33, 22)
         self.scale = 1.
+        self.stock = {}
 
     def q(self, a, b, c):
         return (a, b, c)[self.lod]
@@ -277,6 +278,8 @@ class Kit:
             self.target=(az,el,mul(sub(c,center),self.scale),w*self.scale)
         for i,p in enumerate(self.parts):
             p.transform(lambda x,y,z: mul(sub((x,y,z),center),self.scale))
+            for f in p.faces:
+                f.mat = self.stock.get(f.mat, f.mat)
             # Pigment and nap vary slowly across a component, even on plain metals.
             ext=max(max(a)-min(a) for a in zip(*p.vertices))
             k=(i*19+self.seed%881)*.33

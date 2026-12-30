@@ -111,7 +111,7 @@
       0.306
     ],
     "tris": [
-      11912,
+      11336,
       1096,
       220
     ],
@@ -119,14 +119,16 @@
       "Steel.Blue",
       "Metal.BlackOxide",
       "Steel.Worn",
-      "Paint.Oxide",
+      "Paint.Garnet",
+      "Alloy.Tin",
+      "Paint.Primer",
+      "Steel.Rust",
       "Steel.Cast",
       "Metal.Satin",
-      "Steel.Rust",
-      "Metal.Brass",
+      "Alloy.Pitted",
       "Enamel.Carbon",
-      "Rubber.Charcoal",
-      "Hide.Saddle"
+      "Rubber.Soot",
+      "Alloy.Blackened"
     ],
     "seed": 3696756499,
     "status": "passed"
@@ -142,19 +144,20 @@
       0.0478562
     ],
     "tris": [
-      10116,
+      10452,
       756,
       144
     ],
     "materials": [
-      "Timber.Ash",
-      "Paint.Navy",
+      "Timber.Drift",
+      "Paint.Petrol",
       "Steel.Cast",
+      "Timber.Scrape",
+      "Timber.Walnut",
       "Paint.Burgundy",
       "Paint.Forest",
-      "Paint.Ochre",
-      "Paint.Oxide",
-      "Paint.Sea"
+      "Paint.Primer",
+      "Timber.Red"
     ],
     "seed": 2148204816,
     "status": "passed"
@@ -165,24 +168,29 @@
     "why": "機車幫的少年夜裡在新東京飆車，一場車禍讓鐵雄落入軍方手裡。",
     "confidence": "high",
     "size_m": [
-      0.308,
+      0.3074789,
       0.31252,
       0.079
     ],
     "tris": [
-      10976,
-      1308,
-      300
+      11844,
+      1820,
+      316
     ],
     "materials": [
-      "Metal.Satin",
-      "Metal.Brass",
+      "Alloy.Tempered",
+      "Alloy.File",
+      "Alloy.Blackened",
       "Steel.Blue",
-      "Steel.Worn",
+      "Metal.Satin",
+      "Alloy.OldNickel",
       "Metal.BlackOxide",
       "Enamel.Carbon",
-      "Paint.Oxide",
-      "Steel.Cast"
+      "Alloy.Bare",
+      "Resin.Moulded",
+      "Paint.Garnet",
+      "Steel.Cast",
+      "Oxide.Crust"
     ],
     "seed": 467635976,
     "status": "passed"
@@ -195,22 +203,26 @@
     "size_m": [
       0.33,
       0.24,
-      0.0832372
+      0.0843023
     ],
     "tris": [
-      8276,
+      11844,
       484,
       156
     ],
     "materials": [
-      "Metal.BlackOxide",
+      "Alloy.Blackened",
       "Steel.Blue",
-      "Metal.Satin",
+      "Alloy.Tin",
       "Enamel.Carbon",
-      "Paint.Slate",
+      "Paint.Asphalt",
       "Steel.Cast",
-      "Steel.Worn",
-      "Rubber.Charcoal"
+      "Alloy.Pitted",
+      "Oxide.Crust",
+      "Alloy.File",
+      "Rubber.Soot",
+      "Steel.Rust",
+      "Oxide.Wash"
     ],
     "seed": 2590115658,
     "status": "passed"
@@ -222,32 +234,37 @@
     "confidence": "high",
     "size_m": [
       0.164,
-      0.2075,
+      0.209612,
       0.126
     ],
     "tris": [
-      9064,
+      10600,
       1208,
       152
     ],
     "materials": [
-      "Rubber.Pebble",
+      "Rubber.Fretted",
       "Steel.Blue",
       "Steel.Cast",
-      "Paint.Sage",
-      "Rubber.Charcoal",
+      "Paint.Moss",
+      "Rubber.Soot",
       "Optics.Iris",
       "Metal.BlackOxide",
-      "Paint.Forest",
+      "Paint.Asphalt",
       "Paint.Oxide",
       "Steel.Worn",
-      "Hide.Black",
+      "Resin.Polish",
       "Hide.Saddle",
       "Light.Phosphor",
       "Metal.Satin",
-      "Metal.Brass",
+      "Alloy.OldNickel",
       "Enamel.Ivory",
-      "Enamel.Carbon"
+      "Enamel.Carbon",
+      "Print.Stencil",
+      "Alloy.File",
+      "Dust.Seam",
+      "Paper.Aged",
+      "Alloy.Pitted"
     ],
     "seed": 3999924781,
     "status": "passed"
@@ -258,27 +275,29 @@
     "why": "光穿過稜鏡會分成七色，讓人想到男孩穿越時空時劃過天空的彩虹。",
     "confidence": "low",
     "size_m": [
-      0.044,
-      0.0533,
-      0.0099276
+      0.043,
+      0.05429,
+      0.0108381
     ],
     "tris": [
-      2636,
-      452,
-      196
+      5368,
+      760,
+      176
     ],
     "materials": [
-      "Metal.Brass",
-      "Glass.Smoke",
-      "Optics.Cyan",
-      "Optics.Blue",
-      "Optics.Violet",
-      "Light.Phosphor",
-      "Light.Amber",
-      "Paint.Oxide",
+      "Crystal.Flint",
+      "Crystal.Optical",
+      "Alloy.OldNickel",
+      "Alloy.Tin",
+      "Alloy.Bare",
+      "Metal.Satin",
       "Metal.BlackOxide",
-      "Metal.Copper",
-      "Hide.Saddle"
+      "Alloy.Blackened",
+      "Hide.Tobacco",
+      "Alloy.File",
+      "Steel.Blue",
+      "Paper.Aged",
+      "Print.Stencil"
     ],
     "seed": 2877269289,
     "status": "passed"
@@ -291,24 +310,32 @@
     "size_m": [
       0.56,
       0.392,
-      0.0730808
+      0.076
     ],
     "tris": [
-      5444,
-      828,
-      176
+      8248,
+      712,
+      80
     ],
     "materials": [
-      "Steel.Blue",
-      "Metal.Satin",
+      "Alloy.Blackened",
       "Paint.Ivory",
-      "Timber.Oak",
-      "Timber.Ash",
-      "Paint.Coal",
-      "Paint.Oxide",
+      "Steel.Cast",
+      "Print.Inkwash",
+      "Timber.Drift",
+      "Alloy.Tin",
+      "Resin.Moulded",
+      "Paint.Garnet",
+      "Metal.Satin",
       "Metal.BlackOxide",
-      "Enamel.Ivory",
-      "Enamel.Carbon"
+      "Paper.Tide",
+      "Steel.Blue",
+      "Enamel.Carbon",
+      "Cloth.Coal",
+      "Timber.Ash",
+      "Paper.Aged",
+      "Print.Stencil",
+      "Timber.Ebony"
     ],
     "seed": 2255495064,
     "status": "passed"
@@ -324,19 +351,21 @@
       0.0561552
     ],
     "tris": [
-      7674,
+      9618,
       1498,
       300
     ],
     "materials": [
-      "Timber.Oiled",
-      "Timber.Oak",
-      "Metal.Brass",
+      "Timber.Red",
+      "Timber.Drift",
+      "Alloy.OldNickel",
       "Metal.BlackOxide",
       "Timber.Ebony",
       "Timber.Walnut",
       "Hide.Black",
-      "Hide.Tobacco"
+      "Hide.Pullup",
+      "Timber.Scrape",
+      "Wax.Thread"
     ],
     "seed": 1927104472,
     "status": "passed"
@@ -349,10 +378,10 @@
     "size_m": [
       0.17,
       0.205275,
-      0.186
+      0.186862
     ],
     "tris": [
-      10536,
+      11532,
       1392,
       232
     ],
@@ -360,18 +389,21 @@
       "Steel.Blue",
       "Metal.Satin",
       "Steel.Worn",
-      "Rubber.Pebble",
-      "Metal.BlackOxide",
+      "Rubber.Fretted",
+      "Resin.Smoke",
       "Enamel.Carbon",
       "Print.Stencil",
-      "Paint.Forest",
+      "Paint.Aubergine",
       "Optics.Iris",
-      "Metal.Brass",
+      "Alloy.OldNickel",
       "Optics.Cyan",
       "Optics.Violet",
-      "Rubber.Charcoal",
+      "Rubber.Soot",
       "Light.Phosphor",
-      "Paint.Ivory"
+      "Paint.Ivory",
+      "Resin.Polish",
+      "Oxide.Crust",
+      "Alloy.File"
     ],
     "seed": 3730297959,
     "status": "passed"
@@ -382,27 +414,31 @@
     "why": "人類多年沒生下孩子，街上再也用不到這樣的嬰兒車。",
     "confidence": "high",
     "size_m": [
-      0.9014907,
+      0.9024805,
       0.8821483,
       0.464688
     ],
     "tris": [
-      8360,
+      10000,
       1776,
       380
     ],
     "materials": [
-      "Rubber.Pebble",
-      "Paint.Slate",
+      "Rubber.Fretted",
+      "Paint.Petrol",
       "Metal.Satin",
-      "Metal.Brass",
+      "Alloy.Tin",
       "Metal.BlackOxide",
       "Steel.Worn",
-      "Cloth.Indigo",
-      "Hide.Saddle",
-      "Cloth.Canvas",
+      "Cloth.Violet",
+      "Hide.Lining",
+      "Cloth.Rose",
       "Cloth.Linen",
-      "Hide.Black"
+      "Hide.Black",
+      "Alloy.OldNickel",
+      "Resin.Polish",
+      "Wax.Thread",
+      "Cloth.Coal"
     ],
     "seed": 2720113099,
     "status": "passed"
@@ -413,29 +449,35 @@
     "why": "午夜一到，城裡的人全睡著了，醒來時連住處和身世都可能換過。",
     "confidence": "high",
     "size_m": [
-      0.14,
+      0.14036,
       0.1768629,
       0.079
     ],
     "tris": [
-      6708,
+      10552,
       1368,
-      248
+      256
     ],
     "materials": [
-      "Paint.Sea",
+      "Paint.Moss",
       "Paint.Ivory",
+      "Print.Dial",
       "Steel.Blue",
-      "Metal.Brass",
-      "Hide.Black",
+      "Alloy.Pitted",
+      "Rubber.Soot",
       "Hide.Saddle",
       "Enamel.Carbon",
+      "Alloy.Foxed",
+      "Dust.Seam",
+      "Alloy.Blackened",
+      "Alloy.OldNickel",
+      "Metal.Satin",
       "Metal.BlackOxide",
+      "Oxide.Crust",
+      "Alloy.Bare",
+      "Oxide.Wash",
       "Steel.Worn",
-      "Paint.Oxide",
-      "Paper.Aged",
-      "Print.Stencil",
-      "Metal.Satin"
+      "Paint.Oxide"
     ],
     "seed": 2488112116,
     "status": "passed"
@@ -448,29 +490,36 @@
     "size_m": [
       0.315,
       0.238264,
-      0.168
+      0.1747385
     ],
     "tris": [
-      5200,
+      10112,
       776,
       112
     ],
     "materials": [
       "Steel.Blue",
-      "Paint.Ivory",
+      "Paint.Fog",
       "Steel.Cast",
-      "Paint.Slate",
+      "Alloy.Tin",
       "Metal.Satin",
       "Optics.Iris",
-      "Paint.Sage",
+      "Paint.Petrol",
       "Paint.Oxide",
       "Metal.BlackOxide",
-      "Rubber.Pebble",
+      "Rubber.Fretted",
       "Optics.Cyan",
       "Light.Phosphor",
       "Enamel.Carbon",
       "Print.Stencil",
-      "Metal.Brass"
+      "Dust.Seam",
+      "Resin.Polish",
+      "Alloy.File",
+      "Oxide.Wash",
+      "Steel.Worn",
+      "Alloy.Pitted",
+      "Rubber.Soot",
+      "Alloy.Blackened"
     ],
     "seed": 2572989515,
     "status": "passed"
@@ -483,26 +532,31 @@
     "size_m": [
       0.09,
       0.16,
-      0.045
+      0.0465626
     ],
     "tris": [
-      4168,
+      7044,
       576,
       84
     ],
     "materials": [
-      "Metal.Satin",
-      "Steel.Blue",
-      "Rubber.Pebble",
-      "Paint.Coal",
+      "Alloy.OldNickel",
+      "Paint.Petrol",
+      "Rubber.Fretted",
+      "Resin.Smoke",
       "Enamel.Carbon",
       "Paint.Oxide",
-      "Metal.BlackOxide",
+      "Resin.Moulded",
       "Print.Stencil",
+      "Resin.Polish",
       "Steel.Cast",
       "Paint.Forest",
       "Steel.Worn",
-      "Paint.Slate"
+      "Paint.Slate",
+      "Oxide.Crust",
+      "Alloy.File",
+      "Dust.Seam",
+      "Alloy.Pitted"
     ],
     "seed": 984054694,
     "status": "passed"
@@ -514,27 +568,31 @@
     "confidence": "high",
     "size_m": [
       0.024893,
-      0.1037756,
+      0.1043106,
       0.0248462
     ],
     "tris": [
-      6040,
+      9792,
       904,
       108
     ],
     "materials": [
-      "Paint.Ivory",
-      "Paint.Sea",
+      "Paint.Fog",
+      "Alloy.OldNickel",
+      "Alloy.Tin",
       "Steel.Worn",
       "Metal.BlackOxide",
-      "Paint.Oxide",
+      "Paint.Garnet",
       "Steel.Blue",
       "Enamel.Carbon",
       "Print.Stencil",
-      "Metal.Brass",
-      "Rubber.Pebble",
-      "Paint.Slate",
-      "Metal.Satin"
+      "Alloy.Pitted",
+      "Rubber.Fretted",
+      "Resin.Polish",
+      "Metal.Satin",
+      "Residue.Oil",
+      "Alloy.Blackened",
+      "Alloy.File"
     ],
     "seed": 1865314243,
     "status": "passed"
@@ -550,21 +608,25 @@
       0.138625
     ],
     "tris": [
-      5476,
+      8712,
       1028,
       180
     ],
     "materials": [
-      "Rubber.Pebble",
+      "Rubber.Fretted",
       "Steel.Blue",
       "Metal.Satin",
-      "Metal.Brass",
-      "Metal.BlackOxide",
+      "Alloy.OldNickel",
+      "Resin.Polish",
       "Steel.Worn",
-      "Paint.Coal",
-      "Paint.Oxide",
+      "Paint.Petrol",
+      "Paint.Garnet",
       "Enamel.Carbon",
-      "Print.Stencil"
+      "Print.Stencil",
+      "Alloy.File",
+      "Resin.Moulded",
+      "Metal.Copper",
+      "Alloy.Bare"
     ],
     "seed": 815885833,
     "status": "passed"
@@ -575,24 +637,27 @@
     "why": "手腕拆開後露出一圈接點，呼應《攻殼機動隊》裡身體可以逐件替換的世界。",
     "confidence": "low",
     "size_m": [
-      0.102,
-      0.1359,
-      0.102
+      0.1041505,
+      0.1359424,
+      0.104081
     ],
     "tris": [
-      7568,
+      11450,
       1544,
       284
     ],
     "materials": [
-      "Paint.Ivory",
+      "Paint.Asphalt",
+      "Alloy.Tin",
       "Steel.Blue",
-      "Metal.Brass",
+      "Alloy.Blackened",
       "Metal.BlackOxide",
-      "Steel.Worn",
       "Metal.Satin",
-      "Rubber.Pebble",
-      "Metal.Copper"
+      "Rubber.Fretted",
+      "Alloy.Foxed",
+      "Residue.Oil",
+      "Alloy.OldNickel",
+      "Paint.Burgundy"
     ],
     "seed": 3729048009,
     "status": "passed"
@@ -603,23 +668,29 @@
     "why": "西奧多把耳機戴進一邊耳朵，走在路上也能和作業系統談戀愛。",
     "confidence": "high",
     "size_m": [
-      0.024315,
-      0.035,
-      0.0183972
+      0.02461,
+      0.035085,
+      0.0183858
     ],
     "tris": [
-      4638,
+      8918,
       1070,
       154
     ],
     "materials": [
-      "Paint.Ivory",
-      "Metal.Brass",
-      "Rubber.Charcoal",
+      "Paint.Peach",
+      "Paint.Fog",
+      "Alloy.OldNickel",
+      "Hide.Charred",
       "Steel.Blue",
       "Enamel.Carbon",
-      "Metal.BlackOxide",
-      "Paint.Oxide"
+      "Resin.Polish",
+      "Paint.Oxide",
+      "Alloy.Tin",
+      "Dust.Seam",
+      "Alloy.Blackened",
+      "Alloy.File",
+      "Oxide.Wash"
     ],
     "seed": 1948232597,
     "status": "passed"
@@ -632,27 +703,31 @@
     "size_m": [
       0.215,
       0.014775,
-      0.0444
+      0.0444662
     ],
     "tris": [
-      11564,
+      8536,
       1132,
       176
     ],
     "materials": [
-      "Steel.Worn",
-      "Metal.Brass",
+      "Alloy.Pitted",
+      "Alloy.OldNickel",
       "Optics.Iris",
-      "Hide.Tobacco",
+      "Hide.Charred",
       "Steel.Blue",
       "Metal.Satin",
-      "Hide.Saddle",
+      "Hide.Pullup",
       "Cloth.Canvas",
+      "Alloy.File",
+      "Hide.Lining",
+      "Dust.Seam",
+      "Enamel.Carbon",
+      "Print.Stencil",
       "Hide.Black",
       "Paint.Ivory",
       "Enamel.Ivory",
-      "Paint.Oxide",
-      "Enamel.Carbon"
+      "Paint.Oxide"
     ],
     "seed": 4178473860,
     "status": "passed"
@@ -668,20 +743,25 @@
       0.053128
     ],
     "tris": [
-      4968,
+      9428,
       856,
       292
     ],
     "materials": [
-      "Hide.Tobacco",
-      "Hide.Saddle",
+      "Hide.Lining",
+      "Hide.Charred",
+      "Alloy.OldNickel",
       "Metal.Satin",
       "Enamel.Carbon",
       "Print.Stencil",
-      "Metal.Brass",
+      "Wax.Thread",
+      "Dust.Seam",
+      "Alloy.Blackened",
       "Metal.BlackOxide",
       "Hide.Black",
-      "Steel.Blue"
+      "Steel.Blue",
+      "Alloy.Tin",
+      "Alloy.Pitted"
     ],
     "seed": 2982495096,
     "status": "passed"
@@ -692,23 +772,20 @@
     "why": "木球滾出機器時，凶案還沒發生，球上卻已刻好當事人的名字。",
     "confidence": "high",
     "size_m": [
-      0.0659997,
-      0.076,
-      0.0671598
+      0.065988,
+      0.0765,
+      0.0660026
     ],
     "tris": [
-      6018,
-      1382,
-      232
+      14302,
+      1708,
+      252
     ],
     "materials": [
-      "Steel.Blue",
-      "Timber.Oiled",
-      "Metal.Brass",
-      "Metal.BlackOxide",
-      "Timber.Walnut",
-      "Enamel.Carbon",
-      "Print.Stencil"
+      "Alloy.Blackened",
+      "Hide.Black",
+      "Timber.Ebony",
+      "Timber.Turned"
     ],
     "seed": 2039559263,
     "status": "passed"
@@ -719,24 +796,26 @@
     "why": "山姆獨自駕車到月面查看採礦機，意外碰見另一個自己。",
     "confidence": "high",
     "size_m": [
-      0.534,
-      0.1865,
-      0.534
+      0.5346593,
+      0.18952,
+      0.5344985
     ],
     "tris": [
-      7164,
-      1680,
-      228
+      7896,
+      1916,
+      236
     ],
     "materials": [
-      "Rubber.Pebble",
-      "Steel.Blue",
-      "Steel.Worn",
-      "Paint.Sage",
-      "Metal.Brass",
-      "Metal.Satin",
+      "Regolith.Chalk",
+      "Regolith.Soot",
+      "Regolith.Casting",
+      "Alloy.Blackened",
+      "Alloy.Tin",
       "Metal.BlackOxide",
-      "Rubber.Charcoal"
+      "Steel.Worn",
+      "Metal.Satin",
+      "Paper.Aged",
+      "Print.Stencil"
     ],
     "seed": 2716133069,
     "status": "passed"
@@ -747,32 +826,40 @@
     "why": "研究人員戴上裝置就能走進別人的夢，醒來後夢裡的景象卻還跟著他們。",
     "confidence": "high",
     "size_m": [
-      0.237648,
+      0.2393104,
       0.062,
-      0.235
+      0.2375
     ],
     "tris": [
-      7948,
+      11268,
       1356,
       232
     ],
     "materials": [
       "Hide.Black",
-      "Paint.Ivory",
+      "Paint.Asphalt",
       "Steel.Cast",
-      "Paint.Slate",
-      "Paint.Sea",
-      "Light.Phosphor",
+      "Alloy.OldNickel",
+      "Resin.Smoke",
+      "Glass.Amber",
       "Steel.Worn",
-      "Metal.Brass",
+      "Alloy.Tin",
       "Metal.Satin",
       "Metal.BlackOxide",
-      "Hide.Saddle",
-      "Metal.Copper",
+      "Hide.Tobacco",
+      "Alloy.Patina",
       "Steel.Blue",
-      "Rubber.Pebble",
+      "Cloth.Coal",
+      "Rubber.Fretted",
       "Enamel.Carbon",
-      "Print.Stencil"
+      "Print.Stencil",
+      "Wax.Thread",
+      "Alloy.Pitted",
+      "Resin.Polish",
+      "Oxide.Crust",
+      "Oxide.Wash",
+      "Alloy.Bare",
+      "Optics.Iris"
     ],
     "seed": 611005845,
     "status": "passed"
@@ -785,24 +872,28 @@
     "size_m": [
       0.2186144,
       0.1535,
-      0.2186144
+      0.2191665
     ],
     "tris": [
-      8692,
-      1740,
-      244
+      10368,
+      1724,
+      228
     ],
     "materials": [
-      "Steel.Blue",
-      "Rubber.Pebble",
-      "Metal.BlackOxide",
-      "Metal.Copper",
+      "Alloy.Tin",
+      "Hide.Lining",
+      "Alloy.Blackened",
+      "Alloy.Patina",
       "Metal.Satin",
-      "Steel.Worn",
+      "Alloy.OldNickel",
       "Hide.Saddle",
-      "Hide.Black",
-      "Paint.Oxide",
-      "Metal.Brass"
+      "Paint.Garnet",
+      "Resin.Polish",
+      "Alloy.Bare",
+      "Hide.Tobacco",
+      "Wax.Thread",
+      "Resin.Moulded",
+      "Oxide.Crust"
     ],
     "seed": 35636944,
     "status": "passed"
@@ -813,24 +904,27 @@
     "why": "電話鈴一響，接起聽筒的人就有機會離開電腦模擬的世界。",
     "confidence": "high",
     "size_m": [
-      0.2988568,
+      0.2991846,
       0.06971,
       0.1157165
     ],
     "tris": [
-      8108,
+      11052,
       1578,
       188
     ],
     "materials": [
-      "Rubber.Pebble",
-      "Steel.Blue",
+      "Resin.Moulded",
+      "Alloy.Blackened",
       "Metal.BlackOxide",
       "Enamel.Carbon",
-      "Paint.Coal",
-      "Hide.Black",
+      "Dust.Seam",
+      "Resin.Polish",
+      "Rubber.Fretted",
       "Steel.Worn",
-      "Print.Stencil"
+      "Print.Stencil",
+      "Alloy.Pitted",
+      "Alloy.OldNickel"
     ],
     "seed": 3293087032,
     "status": "passed"
@@ -846,18 +940,20 @@
       0.082
     ],
     "tris": [
-      5708,
+      12300,
       1092,
       246
     ],
     "materials": [
-      "Steel.Blue",
+      "Alloy.Tin",
       "Metal.Satin",
-      "Steel.Rust",
+      "Alloy.Pitted",
+      "Paint.Garnet",
       "Metal.BlackOxide",
-      "Metal.Brass",
-      "Metal.Copper",
-      "Steel.Worn"
+      "Alloy.Blackened",
+      "Steel.Worn",
+      "Alloy.File",
+      "Residue.Oil"
     ],
     "seed": 4053807017,
     "status": "passed"
@@ -868,27 +964,32 @@
     "why": "火星居民連呼吸都得仰賴供氣設備，掌握閥門的人也就握有生殺大權。",
     "confidence": "high",
     "size_m": [
-      0.17,
-      0.207,
+      0.174324,
+      0.20912,
       0.104
     ],
     "tris": [
-      5944,
+      11084,
       1068,
       248
     ],
     "materials": [
-      "Steel.Blue",
-      "Metal.Brass",
-      "Steel.Rust",
-      "Paint.Ivory",
+      "Paint.Petrol",
+      "Alloy.Foxed",
+      "Alloy.Pitted",
+      "Paper.Tide",
       "Paint.Oxide",
       "Steel.Worn",
       "Paper.Aged",
       "Print.Stencil",
       "Metal.Satin",
       "Metal.BlackOxide",
-      "Enamel.Carbon"
+      "Enamel.Carbon",
+      "Alloy.OldNickel",
+      "Alloy.Blackened",
+      "Oxide.Crust",
+      "Alloy.Tin",
+      "Dust.Seam"
     ],
     "seed": 519046905,
     "status": "passed"
@@ -899,28 +1000,31 @@
     "why": "垃圾堆裡的一株幼苗被種進舊靴，成了人類可以重返地球的證據。",
     "confidence": "high",
     "size_m": [
-      0.2948243,
-      0.3249328,
-      0.1128745
+      0.2930396,
+      0.3224328,
+      0.1134864
     ],
     "tris": [
-      7886,
-      1474,
-      236
+      12134,
+      2786,
+      384
     ],
     "materials": [
-      "Rubber.Pebble",
-      "Hide.Tobacco",
-      "Hide.Saddle",
+      "Rubber.Fretted",
+      "Hide.Charred",
+      "Hide.Lining",
+      "Hide.Nap",
       "Hide.Black",
+      "Hide.Tobacco",
+      "Rubber.Soot",
       "Earth.Loam",
       "Flora.Stalk",
       "Flora.Leaf",
       "Flora.Margin",
       "Flora.Vein",
-      "Metal.Brass",
+      "Alloy.OldNickel",
       "Enamel.Carbon",
-      "Rubber.Charcoal"
+      "Wax.Thread"
     ],
     "seed": 2322253765,
     "status": "passed"
@@ -930,66 +1034,214 @@
     "object": "老式打字機",
     "why": "安端偷了繼父辦公室的打字機，賣不掉，送回去時又被逮個正著。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.386,
+      0.234824,
+      0.293
+    ],
+    "tris": [
+      7988,
+      1528,
+      180
+    ],
+    "materials": [
+      "Resin.Moulded",
+      "Paint.Petrol",
+      "Rubber.Fretted",
+      "Timber.Ebony",
+      "Timber.Ash",
+      "Paper.Ivory",
+      "Steel.Cast",
+      "Paint.Coal",
+      "Metal.Satin",
+      "Steel.Blue",
+      "Alloy.OldNickel",
+      "Enamel.Carbon",
+      "Print.Stencil",
+      "Steel.Worn",
+      "Hide.Black",
+      "Hide.Saddle",
+      "Alloy.Pitted",
+      "Resin.Polish",
+      "Enamel.Ivory",
+      "Alloy.Tin",
+      "Alloy.File",
+      "Dust.Seam"
+    ],
     "seed": 1999910682,
-    "status": "concept"
+    "status": "built"
   },
   {
     "id": "595f53f3",
     "object": "外接硬碟",
     "why": "一部擱了多年的電影等著接著拍，舊硬碟裡的畫面和眼前的世界已經接不上了。",
     "confidence": "low",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.135,
+      0.026383,
+      0.1719198
+    ],
+    "tris": [
+      7196,
+      748,
+      168
+    ],
+    "materials": [
+      "Resin.Smoke",
+      "Paint.Asphalt",
+      "Metal.Satin",
+      "Alloy.Tin",
+      "Enamel.Carbon",
+      "Light.Phosphor",
+      "Resin.Moulded",
+      "Rubber.Soot",
+      "Paper.Tide",
+      "Paper.Aged",
+      "Print.Stencil",
+      "Resin.Polish",
+      "Alloy.Blackened",
+      "Alloy.Bare",
+      "Dust.Seam",
+      "Paper.Cut"
+    ],
     "seed": 1499419635,
-    "status": "concept"
+    "status": "built"
   },
   {
     "id": "81e77b75",
     "object": "砲彈形太空艙",
     "why": "天文學家坐進砲彈形的艙體，讓大砲把他們射向月球。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      1.9,
+      3.237951,
+      1.9689971
+    ],
+    "tris": [
+      11094,
+      1542,
+      162
+    ],
+    "materials": [
+      "Alloy.Boiler",
+      "Alloy.Hot",
+      "Optics.Blue",
+      "Alloy.Blackened",
+      "Enamel.Carbon",
+      "Steel.Worn",
+      "Metal.BlackOxide",
+      "Alloy.OldNickel",
+      "Alloy.Pitted",
+      "Oxide.Crust"
+    ],
     "seed": 2179431285,
-    "status": "concept"
+    "status": "built"
   },
   {
     "id": "2dba8aa6",
     "object": "只剩一截的自行車鎖",
     "why": "父親得騎車上工，單車一丟，一家人的生計也跟著沒了著落。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.11648,
+      0.1426053,
+      0.0333793
+    ],
+    "tris": [
+      9108,
+      924,
+      220
+    ],
+    "materials": [
+      "Alloy.Blackened",
+      "Paint.Garnet",
+      "Steel.Cast",
+      "Alloy.Foxed",
+      "Enamel.Carbon",
+      "Alloy.Pitted",
+      "Steel.Worn",
+      "Metal.Satin",
+      "Print.Stencil",
+      "Metal.BlackOxide",
+      "Alloy.File",
+      "Alloy.Bare",
+      "Oxide.Crust",
+      "Residue.Oil",
+      "Alloy.OldNickel",
+      "Alloy.Tin"
+    ],
     "seed": 767199910,
-    "status": "concept"
+    "status": "built"
   },
   {
     "id": "237481c8",
     "object": "化妝鏡燈架",
     "why": "演員坐在後台面對鏡子，還沒上台就得先應付腦中那個揮不去的聲音。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.643,
+      0.651,
+      0.22
+    ],
+    "tris": [
+      9898,
+      1450,
+      338
+    ],
+    "materials": [
+      "Timber.Ebony",
+      "Timber.Plank",
+      "Timber.Red",
+      "Metal.Satin",
+      "Metal.BlackOxide",
+      "Glass.Silvered",
+      "Alloy.OldNickel",
+      "Glass.Opal",
+      "Steel.Blue",
+      "Alloy.Pitted",
+      "Dust.Seam",
+      "Timber.Scrape",
+      "Resin.Moulded",
+      "Resin.Polish",
+      "Enamel.Carbon",
+      "Print.Stencil"
+    ],
     "seed": 594837960,
-    "status": "concept"
+    "status": "built"
   },
   {
     "id": "c68c7d9c",
     "object": "家用錄影帶",
     "why": "色情片從戲院轉進客廳，靠拍底片電影維生的班底也跟著換了工作方式。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.187,
+      0.104,
+      0.02965
+    ],
+    "tris": [
+      9228,
+      876,
+      300
+    ],
+    "materials": [
+      "Resin.Moulded",
+      "Resin.Smoke",
+      "Paper.Tide",
+      "Optics.Iris",
+      "Steel.Blue",
+      "Paint.Fog",
+      "Resin.Polish",
+      "Enamel.Carbon",
+      "Paint.Garnet",
+      "Print.Stencil",
+      "Metal.Satin",
+      "Paint.Slate",
+      "Dust.Seam",
+      "Paper.Cut"
+    ],
     "seed": 3331095964,
-    "status": "concept"
+    "status": "built"
   },
   {
     "id": "ea7fc5f6",

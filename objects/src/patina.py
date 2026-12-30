@@ -1,0 +1,209 @@
+"""Manufacturing and weathering maps. Coordinates are tile-local, not scene lighting."""
+import numpy as np
+from PIL import Image, ImageDraw
+import textures as tx
+from textures import pbr, field, ramp, mix, light
+
+R=np.random.default_rng(728019)
+TAU=np.pi*2
+
+
+def layers(n=512):
+    tx.R=np.random.default_rng(321908)
+    y,x=np.mgrid[0:n,0:n]/n
+    def noise(s): return field(s,(n,n))
+    return x,y,noise
+
+
+def scores(n,count,span=1.,angle=.2):
+    image=Image.new("L",(n,n))
+    brush=ImageDraw.Draw(image)
+    for i in range(count):
+        x,y=R.uniform(-.15,1.15,2)*n
+        a=angle+R.normal(0,.24 if i%3 else 1.6)
+        r=n*span*R.uniform(.009,.235)**1.2
+        w=1+int(i%9==0)
+        for u in (-n,0,n):
+            for v in (-n,0,n):
+                brush.line((x+u,y+v,x+u+r*np.cos(a),y+v+r*np.sin(a)),int(R.integers(70,252)),w)
+    return np.asarray(image)/255.
+
+
+def stock():
+    x,y,N=layers()
+    grit=N(512)
+    stain=N(4)+.55*N(10)+.23*N(36)
+    fibres=N((225,6))*.47+N((74,3))*.39
+    tooth=N(38)+.6*N(87)+.47*grit
+    rub=scores(512,295)
+    cut=scores(512,610,.54,-.93)
+    drops=N((8,73))*.57+N((2,49))*.34+.14*grit
+    wash=ramp(.48,1.83,stain*.62+drops)
+    pits=ramp(1.92,2.94,tooth+.47*stain)
+    # Cast iron, intermittently soaked along rolled seams and then re-polished.
+    rust=ramp(.55,1.76,stain*.6+.77*drops+.24*tooth)
+    chipped=np.maximum(ramp(1.2,1.79,.59*stain+.47*tooth+.23*N(12)),pits*.6)
+    steel=light((148,149,145),.94+.112*fibres+.076*grit+.078*stain-.27*pits)
+    steel=mix(steel,(93,65,47),rust*.88)
+    steel=mix(steel,(213,206,192),np.clip(.73*rub+.48*cut,0,1))
+    pbr("steel",steel,.14*fibres-.21*rust-.61*pits-.26*rub-.18*cut+.09*grit,
+        .38+.28*rust+.068*fibres+.067*grit-.146*rub,1-.68*rust-.3*pits,intensity=.41)
+    # Age the binder, reveal the primer and let small exposed flecks catch light.
+    scrapes=np.clip(.94*rub+.78*cut+.34*pits,0,1)
+    enamel=light((219,217,214),.91+.061*grit+.083*stain-.28*wash)
+    enamel=mix(enamel,(102,96,82),chipped*.89)
+    enamel=mix(enamel,(248,238,219),np.clip(.8*scrapes+.54*ramp(.73,1,chipped),0,1))
+    pbr("lacquer",enamel,.055*grit-.83*chipped-.69*scrapes-.19*wash,
+        .41+.13*wash+.16*chipped+.058*grit+.069*stain-.19*scrapes,
+        .21+.61*chipped+.48*scrapes,intensity=.38)
+    # Rubber blooms a dusty grey in unhandled areas. Oils polish high points.
+    dull=ramp(-.4,1.68,N(5)+.41*N(18)+.27*N(74))
+    dust=ramp(1.08,2.21,N(24)+grit*.51+.19*stain)
+    elastomer=light((49,47,44),.76+.53*dull+.128*tooth+.24*dust+.41*scrapes)
+    elastomer=mix(elastomer,(119,114,103),dust*.43)
+    pbr("rubber",elastomer,.27*grit+.076*tooth-.43*cut+.15*dust,
+        .53+.23*dull+.11*dust+.051*grit,intensity=.33)
+    resin=light((57,54,51),.74+.48*dull+.064*grit+.15*fibres+.22*wash)
+    resin=mix(resin,(170,162,142),np.clip(.62*rub+.23*cut+.23*pits,0,1))
+    pbr("bakelite",resin,.048*grit-.63*rub-.36*pits-.27*cut,
+        .29+.27*wash+.11*dull+.043*grit-.08*rub,.7-.31*dust,intensity=.41)
+    flowers = ramp(.13,1.19,stain*.65+.43*drops+.27*tooth)
+    copper = mix(light((134,112,80),1+.092*grit+.13*fibres), (61,54,43), rust)
+    aged = mix(copper,light((80,98,84),1+.124*tooth),flowers)
+    aged = mix(aged,(175,155,123),np.clip(.72*rub+.38*cut,0,1))
+    pbr("oxide",aged,.17*fibres-.52*pits+.61*flowers+.087*grit,
+        .33+.34*flowers+.052*grit+.13*rust, .94-.65*flowers-.32*rust,intensity=.53)
+    # Powder compacts under a tyre but remains pale in its sheltered flanks.
+    talc=ramp(-1.06,1.31,N(6)+.61*N(22)+.34*N(63)+.42*grit)
+    rock=mix((77,77,74),(148,146,142),np.clip(.73*talc+.21+.13*grit,0,1))
+    rock=light(rock,1+.111*grit-.34*pits+.13*scrapes)
+    pbr("silt",rock,.54*talc-.65*pits+.21*grit-.4*cut,.49+.32*talc+.079*grit,
+        1-.73*talc,intensity=.45)
+
+
+def skins():
+    x,y,N=layers()
+    grain=N(512)
+    lines=N((92,7))+.47*N((202,23))
+    fox=N(5)+.49*N(17)+.32*N(61)
+    scratch=scores(512,242,1,-.53)
+    # A fibrous pull-up hide changes colour at flex points. Creases are radial
+    # cracks in the finish over the darker collagen, not the stitches themselves.
+    tx.N=512
+    _,edge=tx.cells(45,.22)
+    _,stress=tx.cells(8,.33)
+    crack=(1-ramp(0,.066,stress))*ramp(-.6,1.45,fox+.24*grain)
+    pore=1-ramp(.01,.23,edge)
+    polished=ramp(-1.31,.94,fox+.12*grain)
+    dye=light((145,108,79),.86+.112*fox+.063*grain-.26*crack-.12*pore+.27*scratch)
+    pbr("hide",dye,-.42*pore-.61*crack+.18*grain-.47*scratch,
+        .68-.24*polished+.088*pore+.06*grain,intensity=.36)
+    leather=mix((63,42,34),(137,107,82),ramp(-1.48,1.63,fox+.15*grain))
+    leather=light(leather,1-.092*pore-.39*crack+.052*lines+.068*grain)
+    leather=mix(leather,(196,172,139),np.clip(.81*scratch+.28*crack*polished,0,1))
+    pbr("pullup",leather,-.41*pore-.59*crack+.17*grain-.59*scratch,
+        .62-.23*polished+.077*pore+.068*grain+.19*scratch,intensity=.42)
+    tx.save("nap",light((177,154,131),1+.075*fox+.041*lines-.087*pore-.26*crack+.053*grain+.23*scratch))
+    tx.N=384
+    # Radial cut through a spherical spindle. UV wraps the circumference.
+    lat=np.pi*(y-.5)
+    v=.5+.5*np.sin(lat)
+    ray=np.cos(lat)*np.cos(TAU*x)
+    coord=v+.076*ray+.055*ray**2+.017*np.sin(ray*7+lat)+.005*N(8)+.012*np.sin(v*13+ray*4)
+    annual=np.sin(TAU*(coord*18+.035*lines))
+    late=ramp(.19,.96,annual)
+    pore=ramp(1.15,2.16,lines+.47*grain)
+    spin=np.sin(TAU*(y*167+.02*grain))*.041
+    sap=light((145,106,75),.94-.155*late-.215*pore+.079*fox+.079*lines+spin)
+    pbr("lathe",sap,-late*.19-.45*pore+.085*grain+spin,
+        .52+.084*late-.046*fox+.032*grain,intensity=.41)
+    # Humidity migrates in from the dial bezel and dries against the paper.
+    r=np.hypot(x-.5,y-.5)*2
+    db=np.hypot(x-.34,y-.82)+.008*N(19)+.002*N(83)
+    tide=ramp(.205,.193,db)-ramp(.198,.187,db)
+    foot=ramp(.209,.171,db)
+    edge=ramp(.68,1.03,r+.044*N(9)+.011*grain)
+    fleck=ramp(1.74,2.91,N(135)+.36*grain+.11*fox)
+    face=light((193,170,126),.98+.049*grain+.063*fox-.35*edge-.25*tide-.14*foot)
+    face=mix(face,(85,65,39),fleck*.8)
+    # Ink on paper shares the dial's aging and carries no sticker backing.
+    from lettering import PATHS
+    label=Image.new("L",(1024,1024))
+    lettering=ImageDraw.Draw(label)
+    for i in range(1,13):
+        a=i*np.pi/6
+        cx,cy=512+356*np.sin(a),512-356*np.cos(a)
+        for j,d in enumerate(str(i)):
+            left=cx+(j-(len(str(i))-1)/2)*49-18
+            for line in PATHS[int(d)].split():
+                xy=[(left+9*int(q),cy-34+int(v)*11) for q,v in zip(line[::2],line[1::2])]
+                lettering.line(xy,fill=239,width=9,joint="curve")
+    pigment=np.asarray(label.resize((512,512),Image.Resampling.LANCZOS))/255.
+    face=mix(face,(38,32,23),pigment*np.clip(.95+.081*grain,0,1))
+    pbr("dial",face,.128*grain+.21*fleck+.41*tide,.77+.047*grain-.041*edge,intensity=.28)
+
+
+def friction():
+    x,y,N=layers(1024)
+    r=np.hypot(x-.5,y-.5)*2
+    a=np.arctan2(y-.5,x-.5)
+    grit=N(1024)
+    wear= .49*np.sin(491*r)+.24*np.sin(1129*r)+.42*np.sin(747*r+np.sin(38*r)*3)
+    blue=ramp(.1,.92,np.sin(a*4+1.2)*.46+.73*np.sin(r*26)+.18*N(15))
+    heat=ramp(.82,.63,r)+ramp(.9,1.01,r)
+    oxide=mix((133,101,73),(75,80,100),blue)
+    metal=mix((160,156,146),oxide,np.clip(heat+.21*blue,0,1))
+    band=sum(np.exp(-((r-u)/.0045)**2) for u in (.67,.703,.736,.783,.84,.926,.985))
+    scored=light(metal,.94+.092*wear-.19*band+.034*grit+.038*N(7))
+    pbr("rotor",scored,.29*wear-.53*band+.043*grit,.31+.074*wear+.067*band+.13*heat,
+        .95-.12*heat,intensity=.45)
+
+
+def calligraphy():
+    x,y,N=layers(1024)
+    fine=N(1024)
+    water=N(13)+.42*N(74)
+    r=np.hypot((x-.5)*1.47,y-.47)
+    a=np.arctan2(y-.47,(x-.5)*1.47)
+    rho=r-.329-.012*np.cos(a*3+.25)-.003*np.sin(8*a)-.002*water
+    weight=.013+.008*np.sin(a*3+.7)+.007*np.cos(a*5+2)+.009*np.sin(2*a)
+    brush=.006+np.maximum(.004,weight)
+    ink=ramp(brush+.004,brush-.004,abs(rho)+.002*fine)
+    striae=np.sin(1200*rho+.7*water+3*np.sin(5*a))
+    veil=ramp(-.58,1.22,striae+.55*fine+.4*np.cos(a*6))
+    ink*=1-.61*veil*ramp(.003,.018,abs(rho))
+    image=Image.new("L",(1024,1024))
+    draw=ImageDraw.Draw(image)
+    for _ in range(268):
+        az=R.uniform(-np.pi,np.pi)
+        da=R.normal(0,.14)
+        def pt(t):
+            d=.329+.012*np.cos(az*3+.25)+t
+            return (int(512+1024*np.cos(az)*d/1.47),int(481+1024*np.sin(az)*d))
+        scale=R.uniform(.002,.026)
+        u,v=pt(R.normal(0,.048))
+        k=R.uniform(.5,3.3)
+        draw.ellipse((u-k,v-k,u+k,v+k),fill=int(R.integers(90,255)))
+        if R.uniform()<.33:
+            u,v=pt(0)
+            j,h=pt(R.normal(.016,.044))
+            for t in np.linspace(0,1,22):
+                q=(1-t)*u+t*(j+da*77)+R.normal(0,1.15)
+                b=(1-t)*v+t*h+R.normal(0,.62)
+                if R.random()<.41*t: continue
+                rad=R.uniform(.58,3.4)*(1.35-t)
+                draw.ellipse((q-rad,b-rad,q+rad,b+rad),fill=int(R.integers(57,249)))
+    ink=np.maximum(ink,np.asarray(image)/255)
+    ink*=np.clip(.93+.091*N(41)+.058*water+.061*fine,.06,1)
+    wipe=ramp(.1,1.2,N((51,4))+.32*N(12))
+    edge=ramp(.39,.5,np.maximum(abs(x-.5),abs(y-.5)))
+    board=light((209,211,198),.97-.047*wipe-.155*edge+.018*water+.017*fine)
+    board=mix(board,(25,25,25),ink*(.95+.052*water))
+    pbr("inkwash",board,ink*.31+fine*.027,.34+.25*ink+.031*wipe+.02*water,intensity=.22)
+
+
+if __name__=="__main__":
+    stock()
+    skins()
+    friction()
+    calligraphy()

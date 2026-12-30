@@ -138,7 +138,7 @@ def main():
     rows, kinds = inventory()
     accepted = Counter(kinds[k] for k,r in rows.items() if r["status"] == "passed")
     print(f'Inventory {len(rows)} | passed f {accepted["f"]}/386, d {accepted["d"]}/19, '
-          f'rose {accepted["b"]}/1 | books paused: 274', flush=True)
+          f'rose {accepted["b"]}/1 | books paused: 275 (includes the retained rose)', flush=True)
     if args.inventory:
         return
     complete = all(r["status"] == "passed" for r in rows.values())
