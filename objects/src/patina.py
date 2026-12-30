@@ -202,8 +202,61 @@ def calligraphy():
     pbr("inkwash",board,ink*.31+fine*.027,.34+.25*ink+.031*wipe+.02*water,intensity=.22)
 
 
+def woven():
+    # Round wires alternately pass above and below each other. Valleys reveal
+    # the dark acoustic foam, crests have had their oxide rubbed away.
+    x,y,N=layers()
+    grit=N(512)
+    u,v=(x+y)*np.pi*12,(x-y)*np.pi*12
+    cross=np.cos(u)*np.cos(v)
+    a=np.sqrt(np.maximum(0,1-(np.sin(u)/.68)**2))
+    b=np.sqrt(np.maximum(0,1-(np.sin(v)/.68)**2))
+    height=np.maximum(a*(.68+.32*cross),b*(.68-.32*cross))
+    wire=ramp(.03,.28,height)
+    rub=ramp(.33,.99,height)
+    nickel=light((94,91,86),.57+.89*rub+.089*N(8)+.077*grit)
+    face=mix(light((24,24,23),1+.15*grit),nickel,wire)
+    pbr("mesh",face,height*6+.055*grit,.85-.36*wire-.21*rub+.042*grit,
+        .14+.85*wire,intensity=.59)
+
+
+def aggregate():
+    x,y,N=layers()
+    fines=N(512)
+    stone=.63*N(89)+.29*N(193)+.21*fines
+    drips=N((5,51))+.76*N((4,18))+.53*N(6)
+    film=ramp(.35,1.8,drips+.36*stone)
+    salt=ramp(.53,1.49,N(19)+.32*N(65)+.49*drips)
+    pit=ramp(.97,1.64,stone+.29*N(11))
+    grain=ramp(1.18,1.64,.94*N(153)+.3*fines)
+    mortar=light((147,146,138),.93+.053*N(6)+.074*N(16)+.114*fines-.33*pit-.24*grain)
+    mortar=mix(mortar,(86,80,59),.74*film)
+    mortar=mix(mortar,(193,186,170),.57*salt)
+    pbr("aggregate",mortar,-.89*pit-.46*grain+.13*salt+.19*fines+.16*stone,
+        .79+.16*pit-.23*film+.07*stone,intensity=.62)
+
+
+def peel():
+    x,y,N=layers()
+    grit=N(512)
+    tone=N(5)+.57*N(13)+.26*N(37)
+    sun=ramp(-.46,1.47,tone)
+    pit=ramp(1.42,2.38,N(87)+.36*N(151)+grit*.23)
+    dot=ramp(1.67,2.32,N(110)+grit*.37)
+    russet=ramp(1.18,2.45,.76*N(24)+.69*N(12)+.27*grit)
+    fleck=ramp(1.67,2.5,N(78)+.53*N(31))
+    skin=light((216,206,184),.917+.117*sun-.076*tone+.054*grit-.43*dot+.112*fleck)
+    skin=mix(skin,(104,77,50),.92*russet)
+    skin=mix(skin,(118,83,55),pit*.75)
+    pbr("peel",skin,.14*grit-.88*pit+.29*russet-.31*dot+.16*fleck,
+        .58+.084*tone+.16*russet-.12*sun+.044*grit,intensity=.48)
+
+
 if __name__=="__main__":
     stock()
     skins()
     friction()
     calligraphy()
+    woven()
+    aggregate()
+    peel()

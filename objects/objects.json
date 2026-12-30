@@ -1820,253 +1820,774 @@
     "object": "林間的短刀",
     "why": "同一把短刀在幾個人的供詞裡換了去向，連兇手是誰也有好幾種說法。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.4299024,
+      0.0358,
+      0.0920696
+    ],
+    "tris": [
+      8130,
+      1564,
+      208
+    ],
+    "materials": [
+      "Metal.Satin",
+      "Alloy.OldNickel",
+      "Alloy.Foxed",
+      "Alloy.Tin",
+      "Timber.Ebony",
+      "Alloy.Patina",
+      "Cloth.Plum",
+      "Cloth.Wine",
+      "Alloy.Pitted",
+      "Metal.BlackOxide",
+      "Alloy.File"
+    ],
     "seed": 1532576504,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "c6957c12",
     "object": "主播讀稿機",
     "why": "主播習慣照著螢幕念稿，連有人偷偷改過的句子也照念不誤。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.476,
+      0.3608281,
+      0.408824
+    ],
+    "tris": [
+      8640,
+      1288,
+      140
+    ],
+    "materials": [
+      "Alloy.Blackened",
+      "Paint.Petrol",
+      "Optics.Iris",
+      "Cloth.Coal",
+      "Alloy.Tin",
+      "Rubber.Fretted",
+      "Optics.Blue",
+      "Dust.Seam",
+      "Resin.Polish",
+      "Steel.Cast",
+      "Alloy.Pitted",
+      "Metal.Satin",
+      "Metal.BlackOxide",
+      "Crystal.Optical",
+      "Enamel.Ivory",
+      "Paper.Return",
+      "Steel.Blue",
+      "Enamel.Carbon",
+      "Print.Stencil",
+      "Alloy.File",
+      "Oxide.Crust"
+    ],
     "seed": 3331685394,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "02fe4cea",
     "object": "犬展獎盃",
     "why": "狗在場上繞圈，場邊一心想拿獎盃的主人比狗還緊張。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.2929305,
+      0.286,
+      0.194
+    ],
+    "tris": [
+      8256,
+      1776,
+      296
+    ],
+    "materials": [
+      "Timber.Ebony",
+      "Timber.Beam",
+      "Timber.Ash",
+      "Alloy.OldNickel",
+      "Alloy.Patina",
+      "Alloy.File",
+      "Alloy.Pitted",
+      "Steel.Worn",
+      "Enamel.Carbon",
+      "Print.Stencil",
+      "Cloth.Indigo",
+      "Metal.Satin",
+      "Metal.BlackOxide"
+    ],
     "seed": 50220266,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "e3dca744",
     "object": "採訪手持麥克風",
     "why": "假記者把麥克風遞給路人，受訪者卻當成真的新聞採訪。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.071,
+      0.25045,
+      0.0707977
+    ],
+    "tris": [
+      8278,
+      1710,
+      138
+    ],
+    "materials": [
+      "Alloy.Blackened",
+      "Paint.Fog",
+      "Steel.Cast",
+      "Alloy.Woven",
+      "Resin.Moulded",
+      "Alloy.Tin",
+      "Rubber.Fretted",
+      "Enamel.Carbon",
+      "Resin.Polish",
+      "Print.Stencil",
+      "Alloy.File",
+      "Metal.Satin",
+      "Metal.BlackOxide"
+    ],
     "seed": 3822888772,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "d52082fa",
     "object": "包在牛皮紙裡的錄影帶",
     "why": "夫妻倆收到匿名包裹，帶子裡只有自家門口日復一日的動靜。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.2331399,
+      0.0477901,
+      0.1193199
+    ],
+    "tris": [
+      6740,
+      1008,
+      184
+    ],
+    "materials": [
+      "Paper.Kraft",
+      "Paper.Return",
+      "Resin.Moulded",
+      "Resin.Polish",
+      "Resin.Smoke",
+      "Metal.BlackOxide",
+      "Paint.Ivory",
+      "Enamel.Carbon",
+      "Cloth.Canvas",
+      "Paper.Tide",
+      "Rubber.Fretted",
+      "Alloy.Tin",
+      "Wax.Thread",
+      "Dust.Seam",
+      "Steel.Blue",
+      "Paper.Cut"
+    ],
     "seed": 3575677690,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "6c08bca8",
     "object": "石膏翻模像座",
     "why": "翻模留下原作的每一道凹痕，正好拿來想片中那場關於真跡和複製品的爭論。",
     "confidence": "low",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.251,
+      0.257,
+      0.2151364
+    ],
+    "tris": [
+      8188,
+      1456,
+      196
+    ],
+    "materials": [
+      "Stone.Gypsum",
+      "Paint.Linseed",
+      "Steel.Cast",
+      "Alloy.Pitted",
+      "Clay.Bisque",
+      "Paper.Return",
+      "Steel.Blue",
+      "Stone.Lime",
+      "Paper.Cut",
+      "Dust.Seam",
+      "Cloth.Duck"
+    ],
     "seed": 1812511912,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "20458d79",
     "object": "電視機選台旋鈕",
     "why": "轉過一台又一台，許多人最早認識跨性別者，靠的都是螢幕上的戲劇角色。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.133,
+      0.128,
+      0.0874
+    ],
+    "tris": [
+      7256,
+      880,
+      144
+    ],
+    "materials": [
+      "Timber.Walnut",
+      "Alloy.Blackened",
+      "Resin.Moulded",
+      "Alloy.OldNickel",
+      "Resin.Polish",
+      "Alloy.Patina",
+      "Alloy.Pitted",
+      "Paint.Ivory",
+      "Metal.Satin",
+      "Metal.BlackOxide",
+      "Steel.Blue",
+      "Enamel.Ivory",
+      "Steel.Worn",
+      "Dust.Seam"
+    ],
     "seed": 541429113,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "3ba273ff",
     "object": "蜜粉盒與粉撲",
     "why": "模特兒靠整形和化妝維持完美的臉，粉撲卻漸漸蓋不住皮膚上的變化。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.09,
+      0.0980039,
+      0.1179168
+    ],
+    "tris": [
+      8044,
+      1698,
+      264
+    ],
+    "materials": [
+      "Hide.Oxblood",
+      "Alloy.Leaf",
+      "Organic.Blush",
+      "Alloy.Pitted",
+      "Glass.Silvered",
+      "Alloy.Foxed",
+      "Dust.Seam",
+      "Cloth.Rose",
+      "Cloth.Linen",
+      "Cloth.Plum",
+      "Hide.Black",
+      "Alloy.Patina",
+      "Metal.Satin",
+      "Metal.BlackOxide",
+      "Paper.Cut",
+      "Paper.Tide",
+      "Timber.Walnut"
+    ],
     "seed": 1000502271,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "96074e19",
     "object": "手搖攝影機",
     "why": "攝影師扛著機器在城市裡跑，觀眾既看見街景，也看見他怎麼拍。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.3724,
+      0.3894,
+      0.3645
+    ],
+    "tris": [
+      9472,
+      1724,
+      192
+    ],
+    "materials": [
+      "Alloy.Blackened",
+      "Timber.Beam",
+      "Timber.Ash",
+      "Rubber.Fretted",
+      "Alloy.Tin",
+      "Paint.Petrol",
+      "Alloy.Pitted",
+      "Metal.Satin",
+      "Metal.BlackOxide",
+      "Alloy.OldNickel",
+      "Optics.Iris",
+      "Optics.Blue",
+      "Dust.Seam",
+      "Resin.Polish",
+      "Steel.Worn",
+      "Timber.Walnut",
+      "Enamel.Carbon",
+      "Print.Stencil"
+    ],
     "seed": 2517061145,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "e79096d6",
     "object": "田邊排水涵管",
     "why": "警探蹲在田邊往涵管裡看，過了多年又回到同一個洞口。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      1.3090664,
+      1.028,
+      0.9344658
+    ],
+    "tris": [
+      10170,
+      1788,
+      112
+    ],
+    "materials": [
+      "Earth.Humus",
+      "Earth.Alluvium",
+      "Stone.Ash",
+      "Paint.Asphalt",
+      "Stone.Waterline",
+      "Stone.Tuff",
+      "Cloth.Khaki",
+      "Cloth.Olive"
+    ],
     "seed": 3885012694,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "2f8d0626",
     "object": "桌上型電腦螢幕",
     "why": "未麻在網頁上讀到以自己口吻寫的日記，連日常小事都記得一清二楚。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.407,
+      0.396635,
+      0.4550125
+    ],
+    "tris": [
+      7296,
+      776,
+      120
+    ],
+    "materials": [
+      "Resin.Moulded",
+      "Paint.Asphalt",
+      "Paint.Linseed",
+      "Steel.Cast",
+      "Glass.Smoke",
+      "Paper.Return",
+      "Paint.Midnight",
+      "Enamel.Carbon",
+      "Print.Stencil",
+      "Resin.Polish",
+      "Light.Phosphor",
+      "Steel.Blue",
+      "Metal.Satin",
+      "Rubber.Soot",
+      "Metal.BlackOxide",
+      "Dust.Seam",
+      "Steel.Worn",
+      "Alloy.Tin",
+      "Alloy.Bare",
+      "Paper.Kraft"
+    ],
     "seed": 797771302,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "edd26142",
     "object": "掉漆的電視遙控器",
     "why": "兄妹按下遙控器，闖進一齣黑白影集，鎮上的東西才一件件有了顏色。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.066,
+      0.0346523,
+      0.1995
+    ],
+    "tris": [
+      5088,
+      700,
+      96
+    ],
+    "materials": [
+      "Resin.Smoke",
+      "Alloy.Tin",
+      "Resin.Moulded",
+      "Glass.Amber",
+      "Paint.Oxide",
+      "Resin.Polish",
+      "Enamel.Carbon",
+      "Print.Stencil",
+      "Rubber.Fretted",
+      "Paint.Fog",
+      "Steel.Cast",
+      "Alloy.OldNickel",
+      "Metal.Satin",
+      "Metal.BlackOxide",
+      "Enamel.Ivory",
+      "Alloy.Bare"
+    ],
     "seed": 3989987650,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "f359b4af",
     "object": "調色盤與畫筆",
     "why": "畫家白天陪女子散步，回房後得憑記憶把對方的臉畫下來。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.3347954,
+      0.02293,
+      0.2476738
+    ],
+    "tris": [
+      8372,
+      1530,
+      156
+    ],
+    "materials": [
+      "Timber.Plank",
+      "Timber.Ash",
+      "Timber.Scrape",
+      "Timber.Walnut",
+      "Paint.Ivory",
+      "Paint.Ochre",
+      "Paint.Oxide",
+      "Paint.Burgundy",
+      "Paint.Navy",
+      "Paint.Moss",
+      "Paint.Petrol",
+      "Timber.Red",
+      "Alloy.OldNickel",
+      "Cloth.Wool",
+      "Steel.Blue",
+      "Paint.Carmine"
+    ],
     "seed": 4082742447,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "d306f5eb",
     "object": "公車速度錶",
     "why": "公車一旦慢到時速五十英里以下就會爆炸，指針逼得司機一路往前開。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.217,
+      0.172,
+      0.1045
+    ],
+    "tris": [
+      7776,
+      684,
+      184
+    ],
+    "materials": [
+      "Resin.Moulded",
+      "Alloy.Blackened",
+      "Enamel.Carbon",
+      "Alloy.OldNickel",
+      "Paint.Oxide",
+      "Alloy.Tin",
+      "Enamel.Ivory",
+      "Print.Stencil",
+      "Resin.Smoke",
+      "Metal.Satin",
+      "Metal.BlackOxide",
+      "Alloy.Pitted",
+      "Hide.Black",
+      "Steel.Worn",
+      "Enamel.Vermilion",
+      "Steel.Blue",
+      "Oxide.Wash"
+    ],
     "seed": 3540448747,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "aec325d7",
     "object": "棕櫚樹形雞尾酒杯",
     "why": "女孩們嚮往海灘派對，為了湊春假的旅費，出發前就先搶了一家餐廳。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.1243479,
+      0.2814319,
+      0.1303503
+    ],
+    "tris": [
+      8860,
+      2370,
+      250
+    ],
+    "materials": [
+      "Glass.Bottle",
+      "Glass.Amber",
+      "Crystal.Flint",
+      "Glaze.Spruce",
+      "Flora.Margin",
+      "Cloth.Rose",
+      "Alloy.Foxed",
+      "Glass.Milk",
+      "Organic.Rouge",
+      "Flora.Stalk",
+      "China.Coral"
+    ],
     "seed": 2932024791,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "30ce4180",
     "object": "家庭錄音機",
     "why": "家人輪流對著麥克風說起母親，錄下來的往事卻很難拼成同一個版本。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.3125,
+      0.2155595,
+      0.1050695
+    ],
+    "tris": [
+      9148,
+      832,
+      136
+    ],
+    "materials": [
+      "Resin.Moulded",
+      "Paint.Asphalt",
+      "Steel.Cast",
+      "Alloy.Tin",
+      "Alloy.Woven",
+      "Resin.Polish",
+      "Glass.Smoke",
+      "Rubber.Fretted",
+      "Alloy.Blackened",
+      "Enamel.Carbon",
+      "Paint.Oxide",
+      "Resin.Smoke",
+      "Print.Stencil",
+      "Metal.Satin",
+      "Metal.BlackOxide",
+      "Steel.Blue",
+      "Alloy.OldNickel",
+      "Enamel.Ivory"
+    ],
     "seed": 818823552,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "4755efce",
     "object": "心形馬鈴薯",
     "why": "華達在田裡撿起一顆賣相不合規格的馬鈴薯，捨不得丟掉它那顆心的形狀。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.1016028,
+      0.08002,
+      0.0585791
+    ],
+    "tris": [
+      9342,
+      1560,
+      252
+    ],
+    "materials": [
+      "Skin.Russet",
+      "Skin.RussetEye",
+      "Earth.Humus"
+    ],
     "seed": 1196814286,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "7118ada4",
     "object": "打開的菸盒",
     "why": "菸草公司的前主管決定公開說出，業者怎麼讓人對一支菸上癮。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.0565,
+      0.0995019,
+      0.0442805
+    ],
+    "tris": [
+      5720,
+      808,
+      132
+    ],
+    "materials": [
+      "Paper.Return",
+      "Paper.Ruby",
+      "Alloy.Tin",
+      "Paper.Aged",
+      "Paper.Cut",
+      "Paper.Kraft",
+      "Alloy.Leaf",
+      "Enamel.Ivory",
+      "Paper.Ivory",
+      "Print.Stencil",
+      "Enamel.Carbon"
+    ],
     "seed": 1897442724,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "55bfb838",
     "object": "宿舍電腦鍵盤",
     "why": "一個在宿舍裡敲出來的校園網站，後來讓幾個朋友為了股份對簿公堂。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.3635,
+      0.0331389,
+      0.176
+    ],
+    "tris": [
+      5504,
+      1300,
+      160
+    ],
+    "materials": [
+      "Resin.Moulded",
+      "Alloy.Blackened",
+      "Rubber.Fretted",
+      "Resin.Polish",
+      "Alloy.Tin",
+      "Resin.Smoke",
+      "Enamel.Carbon",
+      "Print.Stencil",
+      "Paint.Garnet",
+      "Steel.Cast",
+      "Paint.Petrol",
+      "Metal.Satin",
+      "Metal.BlackOxide",
+      "Dust.Seam",
+      "Paint.Asphalt",
+      "Paint.Ivory"
+    ],
     "seed": 1438627896,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "a6d3e680",
     "object": "裝著綠色液體的安瓿",
     "why": "一劑綠色藥液讓女明星分出一個更年輕的自己，兩人得輪流使用同一段人生。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.0176071,
+      0.06602,
+      0.0175941
+    ],
+    "tris": [
+      8996,
+      1696,
+      280
+    ],
+    "materials": [
+      "Crystal.Optical",
+      "Skin.Green",
+      "Paint.Navy",
+      "Paint.Oxide",
+      "Glass.Milk",
+      "Glass.Bottle",
+      "Paper.Cut",
+      "Paint.Ivory",
+      "Paint.Fog"
+    ],
     "seed": 2798904960,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "efb875b7",
     "object": "墜落的攝影棚燈",
     "why": "一盞燈從藍天掉到街上，楚門住了一輩子的小鎮露出了破綻。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.3984326,
+      0.3714678,
+      0.4490845
+    ],
+    "tris": [
+      9880,
+      2068,
+      296
+    ],
+    "materials": [
+      "Alloy.Blackened",
+      "Paint.Petrol",
+      "Steel.Cast",
+      "Alloy.Tin",
+      "Resin.Polish",
+      "Glass.Opal",
+      "Alloy.Pitted",
+      "Glass.Milk",
+      "Rubber.Fretted",
+      "Metal.Satin",
+      "Metal.BlackOxide",
+      "Oxide.Crust",
+      "Enamel.Carbon",
+      "Print.Stencil"
+    ],
     "seed": 4021843383,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "1f77c355",
     "object": "鐘樓螺旋梯",
     "why": "史考提追著女子上鐘樓，往樓梯中央一望，懼高症就讓他再也挪不動腳。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      1.506405,
+      3.1226625,
+      1.4964216
+    ],
+    "tris": [
+      8424,
+      1700,
+      358
+    ],
+    "materials": [
+      "Stone.Tuff",
+      "Alloy.Hot",
+      "Alloy.Blackened",
+      "Timber.Beam",
+      "Alloy.Pitted",
+      "Metal.Satin",
+      "Metal.BlackOxide",
+      "Timber.Scrape",
+      "Timber.Red",
+      "Oxide.Crust"
+    ],
     "seed": 527942485,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "59eeb839",
     "object": "畫滿符號的信封",
     "why": "凶手把密碼寄給報社，記者和漫畫家從一格格陌生符號追查他的身分。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.211,
+      0.0061557,
+      0.162
+    ],
+    "tris": [
+      2656,
+      360,
+      88
+    ],
+    "materials": [
+      "Paper.Return",
+      "Paper.Tide",
+      "Paper.Ivory",
+      "Enamel.Carbon",
+      "Dust.Seam",
+      "Paper.Aged",
+      "Paper.Ruby",
+      "Print.Stencil",
+      "Paint.Burgundy",
+      "Paper.Kraft",
+      "Paper.Cut"
+    ],
     "seed": 1508816953,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "1ffcd760",

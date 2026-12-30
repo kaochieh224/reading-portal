@@ -200,3 +200,26 @@ FINISHES.update({
     "Paint.Linseed": surface("lacquer",482,.67,"C2BBA7",.57),
 })
 
+
+FINISHES["Alloy.Woven"] = surface("mesh",35,.78,metal=.8)
+
+FINISHES.update({
+    "Stone.Ash":surface("aggregate",612,.95,"D9D8CE"),
+    "Stone.Waterline":surface("aggregate",748,.91,"7E775C"),
+    "Stone.Tuff":surface("aggregate",397,1.16,"857F79"),
+    "Stone.Chalk":surface("aggregate",229,.7,"F8F3E8"),
+    "Earth.Alluvium":surface("aggregate",451,1.12,"9C7256"),
+    "Earth.Humus":surface("aggregate",394,1.18,"6E5F4F"),
+    "Stone.Shale":surface("aggregate",318,1.07,"555861"),
+})
+
+for name,swatch,pitch,relief,gloss in (
+        ("Russet","C19B6A",118,1.1,1),("RussetEye","886143",77,1,1),
+        ("Peach","F1937F",77,.57,.96),("Tomato","D64535",84,.53,.67),
+        ("Orange","F89336",73,1.08,.89),("Golden","FEC44D",65,.69,.89),
+        ("Green","7F963C",59,.75,.92),("Pale","F5D7A9",88,.64,.81),
+        ("Violet","6F4863",69,.42,.69),("Bark","7A5A47",70,1.21,1)):
+    FINISHES["Skin."+name]=surface("peel",pitch,relief,swatch,0,gloss)
+
+FINISHES["Stone.Gypsum"]=Finish("CFCDC6",0,1,"slip","aggregate-n",.5,122,"aggregate-mr")
+
