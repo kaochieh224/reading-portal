@@ -1,7 +1,13 @@
 """objpack.py <世界編號> <glb 資料夾> <輸出資料夾>：把象徵物件的 GLB 壓成網站用的量化格式
 每件合併成一個網格；頂點帶底色、粗糙度、金屬度與貼圖層。LOD1 全部放在 obj<世界>.json，LOD0 各自一檔。"""
 import json,struct,sys,os,base64,numpy as np
-W,src,out=sys.argv[1:4]; os.makedirs(out+'/obj',exist_ok=True); TX=['none','steel','nickel','brass','lacquer','grain','hide','stencil','timber','twill','washi','slip']
+W,src,out=sys.argv[1:4]; os.makedirs(out+'/obj',exist_ok=True); OLD=W=='8'; TX=['none','steel','nickel','brass','lacquer','grain','hide','stencil','timber','twill','washi','slip'] if OLD else ['none']  # 第 8 世界用舊的 11 層；其他世界各自收集，貼圖由 objtex.py 產生
+def layer(g,m,q):  # 貼圖層編號；名稱是「底色|法線」，沒有底色的寫成「|法線」
+    e=lambda t:os.path.basename(g['images'][g['textures'][t['index']]['source']]['uri'])[:-4]; c=e(q['baseColorTexture']) if 'baseColorTexture' in q else ''
+    if OLD: return 0 if not c else TX.index(c) if c in TX else (miss.add(c) or 1)
+    n=e(m['normalTexture'])[:-2] if 'normalTexture' in m else ''; r=e(q['metallicRoughnessTexture'])[:-3] if 'metallicRoughnessTexture' in q else ''
+    if not (c or n or r): return 0
+    k=c+'|'+n+'|'+r; k in TX or TX.append(k); return TX.index(k)
 CT={5120:'i1',5121:'u1',5122:'<i2',5123:'<u2',5125:'<u4',5126:'<f4'}; NC={'SCALAR':1,'VEC2':2,'VEC3':3,'VEC4':4}; miss=set()
 def load(f):
     b=open(f,'rb').read(); n=struct.unpack('<I',b[12:16])[0]; g=json.loads(b[20:20+n]); return g,b[28+n:]
@@ -16,8 +22,7 @@ def lod(g,B,k):
         for p in g['meshes'][nd['mesh']]['primitives']:
             a=p['attributes']; m=g['materials'][p['material']]; q=m['pbrMetallicRoughness']; ps=acc(g,B,a['POSITION']); n=len(ps); f=np.array(q.get('baseColorFactor',[1]*4))[:3]; c=np.tile(f,(n,1))
             if 'COLOR_0' in a: c=c*acc(g,B,a['COLOR_0'])[:,:3]
-            t=0
-            if 'baseColorTexture' in q: nm=os.path.basename(g['images'][g['textures'][q['baseColorTexture']['index']]['source']]['uri'])[:-4]; t=TX.index(nm) if nm in TX else (miss.add(nm) or 1)
+            t=layer(g,m,q)
             uv=acc(g,B,a['TEXCOORD_0']) if 'TEXCOORD_0' in a else np.zeros((n,2)); I.append(acc(g,B,p['indices'])[:,0].astype(np.uint32)+base); base+=n
             P.append(ps); N.append(acc(g,B,a['NORMAL'])); UV.append(uv); C.append(c); M.append(np.tile([t,q.get('roughnessFactor',1)*255,q.get('metallicFactor',1)*255,m.get('normalTexture',{}).get('scale',1)*127],(n,1)))
     P,N,UV,C,M,I=map(np.concatenate,(P,N,UV,C,M,I)); lo,hi=P.min(0),P.max(0); s=(hi-lo).max() or 1
@@ -27,4 +32,9 @@ pack={}; L={o['id']:o for o in json.load(open('/tmp/objs.json'))}; tot=0
 for f in sorted(os.listdir(src)):
     if not f.endswith('.glb'): continue
     i=f[:-4]; g,B=load(src+'/'+f); pack[i]={**lod(g,B,1),'o':L[i]['object'],'y':L[i]['why'],'z':L[i]['size_m']}; json.dump(lod(g,B,0),open(f'{out}/obj/{i}.json','w'),separators=(',',':')); tot+=os.path.getsize(f'{out}/obj/{i}.json')
-json.dump(pack,open(f'{out}/obj{W}.json','w'),ensure_ascii=False,separators=(',',':')); print(len(pack),'件  中景合計',os.path.getsize(f'{out}/obj{W}.json')//1000,'KB  近景合計',tot//1000,'KB  未知貼圖',miss)
+if not OLD:  # 高精度版依 /tmp/ids<世界>（場景順序）每四件一包
+    ids=[i for i in open('/tmp/ids'+W).read().split() if i in pack]; pack['_']={'tx':len(TX)-1,'near':ids}
+    for k in range(0,len(ids),4): json.dump({i:json.load(open(f'{out}/obj/{i}.json')) for i in ids[k:k+4]},open(f'{out}/obj/{W}_{k//4}.json','w'),separators=(',',':'))
+    for i in ids: os.remove(f'{out}/obj/{i}.json')
+if not OLD: open('/tmp/tx'+W+'.txt','w').write('\n'.join(TX[1:]))
+json.dump(pack,open(f'{out}/obj{W}.json','w'),ensure_ascii=False,separators=(',',':')); print(len(pack)-(not OLD),'件  中景合計',os.path.getsize(f'{out}/obj{W}.json')//1000,'KB  近景合計',tot//1000,'KB  未知貼圖',miss)

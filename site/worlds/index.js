@@ -1,5 +1,7 @@
 // 已開放的世界。這個檔只由負責合併的人修改；製作中的世界用網址 ?dev=<編號> 測試，不必登記。
 export const WORLDS = {
+  1: { dir: 'worlds/w01/', load: () => import('./w01/world.js') },
+  2: { dir: 'worlds/w02/', load: () => import('./w02/world.js') },
   8: { dir: 'assets/', load: () => import('../w8.js') },
 };
 // ?dev=1 開啟 worlds/w01；?dev=1:_example 用 worlds/_example 充當第 1 世界

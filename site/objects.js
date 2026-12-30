@@ -10,6 +10,12 @@ async function arrays(img) { // 11 種表面做成貼圖陣列：一件物件一
   if (AR) return AR; const [c, n, m] = await Promise.all(['obj_c.jpg', 'obj_n.jpg', 'obj_m.jpg'].map(f => img(f))), L = 11, S = 512, C = strip(c.image, L, S), N = strip(n.image, L, S), T = strip(m.image, L, S), mk = (d, cs) => { const t = new THREE.DataArrayTexture(d, S, S, L); t.format = THREE.RGBAFormat; t.type = THREE.UnsignedByteType; t.colorSpace = THREE.NoColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.minFilter = THREE.LinearMipmapLinearFilter; t.magFilter = THREE.LinearFilter; t.generateMipmaps = true; t.anisotropy = 4; t.needsUpdate = true; return t; };
   const a = new Uint8Array(C.length); a.set(C); for (let i = 0; i < T.length; i += 4) a[i + 3] = T[i]; const b = new Uint8Array(N.length); b.set(N); [c, n, m].forEach(t => t.dispose()); return AR = { c: mk(a), n: mk(b) };
 }
+async function sheet(img, n, L, S) { // 其他世界各有一組貼圖：obj<世界>_c/n/m.jpg，每列 8 格，由 blender/tools/objtex2.py 產生
+  const im = await Promise.all(['c', 'n', 'm'].map(k => img(`obj${n}_${k}.jpg`))), out = [], rest = () => new Promise(r => setTimeout(r)), R = Math.ceil(L / 8);
+  const cut = async t => { const c = A.canvas(S, S), g = c.getContext('2d', { willReadFrequently: true }), a = new Uint8Array(L * S * S * 4), w = t.image.width / 8, h = t.image.height / R; g.imageSmoothingQuality = 'high'; for (let i = 0; i < L; i++) { g.drawImage(t.image, i % 8 * w, (i >> 3) * h, w, h, 0, 0, S, S); a.set(g.getImageData(0, 0, S, S).data, i * S * S * 4); if (i % 8 === 7) await rest(); } return a; };
+  const C = await cut(im[0]), N = await cut(im[1]), T = await cut(im[2]); for (let i = 0; i < T.length; i += 4) C[i + 3] = T[i]; im.forEach(t => t.dispose());
+  for (const d of [C, N]) { const t = new THREE.DataArrayTexture(d, S, S, L); t.format = THREE.RGBAFormat; t.type = THREE.UnsignedByteType; t.colorSpace = THREE.NoColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.minFilter = THREE.LinearMipmapLinearFilter; t.magFilter = THREE.LinearFilter; t.generateMipmaps = true; t.anisotropy = 4; t.needsUpdate = true; out.push(t); } return { c: out[0], n: out[1] };
+}
 function geom(q) { // 二進位：位置 u16×4、法線 i8×4、uv f16×2、底色 u8×4、[貼圖層,粗糙,金屬,法線強度] u8×4、索引
   const b = Uint8Array.from(atob(q.d), c => c.charCodeAt(0)).buffer, n = q.n, g = new THREE.BufferGeometry(); let o = 0; const at = (T, k, norm) => { const a = new T(b, o, n * k); o += a.byteLength; return norm === 'h' ? new THREE.Float16BufferAttribute(a, k) : new THREE.BufferAttribute(a, k, norm); };
   g.setAttribute('position', at(Uint16Array, 4, true)); g.setAttribute('normal', at(Int8Array, 4, true)); g.setAttribute('uv', at(Uint16Array, 2, 'h')); g.setAttribute('oC', at(Uint8Array, 4, true)); g.setAttribute('oM', at(Uint8Array, 4, true)); g.setIndex(new THREE.BufferAttribute(n < 65536 ? new Uint16Array(b, o, q.i) : new Uint32Array(b, o, q.i), 1)); g.boundingSphere = new THREE.Sphere(new THREE.Vector3(.5, .5, .5), 1); return g;
@@ -20,18 +26,18 @@ const lit = (X, W, uHov, f, inst) => { const m = new THREE.MeshBasicNodeMaterial
   const c = X.shade({ alb, rough, metal, N, V, E, A, lamp: W.lamp, occ: float(.9), W }).toVar(); c.addAssign(W.lamp.mul(pow(float(1).sub(max(dot(N, V), 0)), 3)).mul(hov.mul(.35).add(.03))); return c;
 })()); return m; };
 
-export async function objects({ X, W, img, uHov, pack, M }) {
-  const [P, T] = await Promise.all([fetch(`assets/obj${pack}.json`).then(r => r.ok ? r.json() : {}).catch(() => ({})), arrays(img)]);
+export async function objects({ X, W, img, uHov, pack, M, COARSE }) {
+  const P = await fetch(`assets/obj${pack}.json`).then(r => r.ok ? r.json() : {}).catch(() => ({})), own = P._ ? await sheet(img, pack, P._.tx, COARSE ? 192 : 384) : null, T = own || await arrays(img);
   const mat = lit(X, W, uHov, (N0, P) => {
     const c = attribute('oC', 'vec4'), m = attribute('oM', 'vec4').mul(255).toVar(), L = max(floor(m.x.sub(.5)), 0).toInt().toVar(), has = step(.5, m.x), t = texture(T.c, uv()).depth(L).toVar(), n = texture(T.n, uv()).depth(L).toVar();
     const base = c.xyz.mul(c.xyz).toVar(), tc = t.rgb.mul(t.rgb), alb = mix(base, base.mul(tc), has), rough = clamp(mix(m.y.div(255), m.y.div(255).mul(n.b), has), .06, 1), metal = mix(m.z.div(255), m.z.div(255).mul(t.a), has);
     const dp1 = dFdx(P), dp2 = dFdy(P), du1 = dFdx(uv()), du2 = dFdy(uv()), p2 = cross(dp2, N0), p1 = cross(N0, dp1), TT = p2.mul(du1.x).add(p1.mul(du2.x)).toVar(), B = p2.mul(du1.y).add(p1.mul(du2.y)).toVar(), iv = float(1).div(max(max(dot(TT, TT), dot(B, B)), 1e-12).sqrt()), k = m.w.div(127).mul(has); // 由螢幕微分求切線空間
     const N = normalize(N0.add(TT.mul(iv).mul(n.r.sub(.5).mul(2)).mul(k)).add(B.mul(iv).mul(n.g.sub(.5).mul(2)).mul(k))); return { alb, rough, metal, N };
   });
-  const near = new Map();
+  const near = new Map(), PK4 = new Map(), fine = id => { const i = P._?.near?.indexOf(id) ?? -1; if (i < 0) return fetch(`assets/obj/${id}.json`).then(r => r.json()); const k = i >> 2; if (!PK4.has(k)) { const p = fetch(`assets/obj/${pack}_${k}.json`).then(r => r.json()); PK4.set(k, p); p.catch(() => PK4.delete(k)); } return PK4.get(k).then(q => q[id]); }; // 近看的高精度版每四件一包，同一區的一起讀
   function make(id, sid, size) {
     const q = P[id], out = new THREE.Group(), g = new THREE.Group(), flat = q.z[1] < .38 * Math.max(...q.z); out.add(g); if (flat) g.rotation.set(1.15, 0, 0); const k = size / Math.max(...q.z), fit = (m, a) => { m.scale.setScalar(a.s * k); m.position.set(a.lo[0], a.lo[1] - q.z[1] / 2, a.lo[2]).multiplyScalar(k); m.userData.sid = sid; m.frustumCulled = false; g.add(m); return m; }; const lo = fit(new THREE.Mesh(q.g ||= geom(q), mat), q); let st = 0;
-    out.userData.near = () => { if (st) return; st = 1; if (!near.has(id)) near.set(id, fetch(`assets/obj/${id}.json`).then(r => r.json()).then(a => ({ a, g: geom(a) }))); near.get(id).then(({ a, g: ge }) => { fit(new THREE.Mesh(ge, mat), a); lo.visible = false; }).catch(() => st = 0); }; if (sid >= 900) out.userData.near(); return out;
+    out.userData.near = () => { if (st) return; st = 1; if (!near.has(id)) near.set(id, fine(id).then(a => ({ a, g: geom(a) }))); near.get(id).then(({ a, g: ge }) => { fit(new THREE.Mesh(ge, mat), a); lo.visible = false; }).catch(() => st = 0); }; if (sid >= 900) out.userData.near(); return out;
   }
   /* 還沒有象徵物件的作品：先放書或影碟盒 */
   const flat = (g, c, r, m = 0) => { const n = g.attributes.position.count, a = new Uint8Array(n * 4), b = new Uint8Array(n * 4), k = new THREE.Color(c); for (let i = 0; i < n; i++) { a.set([Math.sqrt(k.r) * 255, Math.sqrt(k.g) * 255, Math.sqrt(k.b) * 255, 255], i * 4); b.set([0, r * 255, m * 255, 0], i * 4); } if (!g.attributes.uv) g.setAttribute('uv', new THREE.BufferAttribute(new Float32Array(n * 2), 2)); if (!g.index) g.setIndex([...Array(n).keys()]); for (const q of Object.keys(g.attributes)) if (!['position', 'normal', 'uv'].includes(q)) g.deleteAttribute(q); g.setAttribute('oC', new THREE.BufferAttribute(a, 4, true)); g.setAttribute('oM', new THREE.BufferAttribute(b, 4, true)); return g; };
@@ -51,5 +57,5 @@ export async function objects({ X, W, img, uHov, pack, M }) {
     const meshes = [[body, mb], [fc, mf]].map(([g, m]) => { const im = new THREE.InstancedMesh(g, m, list.length); list.forEach((q, i) => im.setMatrixAt(i, q.m)); im.frustumCulled = false; return im; });
     return { meshes, set: (i, m) => meshes.forEach(b => { b.setMatrixAt(i, m || list[i].m); b.instanceMatrix.needsUpdate = true; }) };
   }
-  return { pack: P, make, media, cases, T };
+  return { pack: P, make, media, cases, T, own: own ? [own.c, own.n] : [] };
 }
