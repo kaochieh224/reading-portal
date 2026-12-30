@@ -2,7 +2,6 @@
 import argparse
 from dataclasses import replace
 import importlib
-from math import sin, cos, radians
 from pathlib import Path
 import sys
 import traceback
@@ -11,12 +10,12 @@ sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import bpy
 from config import WORK, LODS, TRI_LIMIT, BYTE_TARGET, MANIFEST, STUDIOS, MM, VIEWS
-from series import BATCHES, assets, read, write, digest, ANGLES
-from parts import dot, sub, add, mul, cross
+from series import BATCHES, assets, read, write, digest, ANGLES, FRAMING
+from parts import sub, add, mul
 from workshop import Kit
 from contact import inspect
 from glb import pack_model
-from inspect_glb import geometry, Glb, require
+from inspect_glb import geometry, Glb, require, hero_span
 from render import setup, aim
 
 
@@ -67,12 +66,7 @@ def make(asset, code):
         target=min(points,key=lambda p: (p[0]-center[0]+.11*x)**2+(p[1]-center[1]-.06*y)**2+
                    .4*(p[2]-hi[2])**2)
         focus=[-26,33,target,base*.57]
-    a,e=map(radians,hero)
-    view=(sin(a)*cos(e),sin(e),cos(a)*cos(e))
-    right=(cos(a),0,-sin(a))
-    up=cross(view,right)
-    span=max(2*max(abs(dot(sub(v,center),axis)) for axis in (right,up))+
-             dot(sub(v,center),view)*.50 for v in points)
+    span=hero_span(points,center,hero)
     frame=dict(center=center, fields=[f*1.125 for f in fields],
                hero=[*hero,center,span*1.115],detail=focus)
     write(WORK/"drafts"/(asset.id+".json"),dict(record=record,frame=frame,hash=digest(path)))
@@ -102,10 +96,7 @@ def publish(code, selected):
     write(MANIFEST,rows)
 
 
-def shoot(asset, args):
-    from config import TEXTURES
-    from series import evidence
-    camdata=read(WORK/"framing"/(asset.id+".json"))
+def shoot(asset, args, camdata):
     asset=replace(asset, **camdata)
     target=WORK/"studio"/asset.id
     target.mkdir(exist_ok=True,parents=True)
@@ -192,8 +183,10 @@ def main():
     if args.publish:
         publish(code,selected)
     if args.render:
+        # Reviews keep the original framing, even when revisions changed the bounds.
         for a in selected:
-            shoot(a,args)
+            frame=FRAMING.get(a.id) or read(WORK/"framing"/(a.id+".json"))
+            shoot(a,args,frame)
 
 
 if __name__=="__main__":

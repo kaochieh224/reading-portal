@@ -90,4 +90,6 @@ if __name__=="__main__":
     index={a.id:a for a in assets()}
     ids=BATCHES[args.code][1]
     chosen=[index[ids[i-1]] for i in (args.ids or range(1,len(ids)+1))]
-    artwork(args.code,chosen,bool(args.ids))
+    # Recreating a reviewed board must leave its JPEG and receipt intact.
+    preview=bool(args.ids) or any(DATA[a.id]["status"]=="passed" for a in chosen)
+    artwork(args.code,chosen,preview)

@@ -13,6 +13,9 @@ def read(path):
     return json.loads(path.read_text(encoding="utf8"))
 
 
+FRAMING = read(ROOT/"src"/"batches"/"framing.json")
+
+
 def write(path, data):
     path.parent.mkdir(parents=True, exist_ok=True)
     tmp = path.with_suffix(".tmp")

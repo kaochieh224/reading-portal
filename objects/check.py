@@ -14,7 +14,7 @@ from config import (ROOT, CATALOG, MANIFEST, ASSETS, LODS, ROSE, CRANE, VIEWS,
                     TEXTURES, MAP_SIZE, QA, PILOT, NEUTRAL, ORIGINAL, DETAILS,
                     LOD_PLATE, COMPARISON, REVISION, REVIEW, WEAR_PLATE,
                     IMAGE_LIMIT, BYTE_TARGET, BYTE_TOTAL, POSITION_EPS_M, LOD_SIZE_TOLERANCE)
-from series import (read, write, assets, SAMPLES, BATCHES, GROUP, sheet, evidence, receipt, digest)
+from series import (read, write, assets, SAMPLES, BATCHES, GROUP, FRAMING, sheet, evidence, receipt, digest)
 from inspect_glb import Glb, geometry, require
 
 
@@ -72,7 +72,8 @@ def inspect_asset(asset, record):
     require(0 < asset.path.stat().st_size <= BYTE_TARGET, "GLB size "+asset.id)
     model = Glb(asset.path)
     names, textures = model.check_palette()
-    levels = [geometry(tris) for tris in model.levels()]
+    frame = FRAMING[asset.id] if asset.id not in SAMPLES else None
+    levels = [geometry(tris, frame if i == 0 else None) for i, tris in enumerate(model.levels())]
     require(record["materials"] == names and record["tris"] == [s["tris"] for s in levels],
             "Material or triangle list mismatch "+asset.id)
     sizes = record["size_m"]

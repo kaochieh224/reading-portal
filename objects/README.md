@@ -1,10 +1,10 @@
 # 視閱單的象徵物件
 
-目前通過驗收 406 件（電影 386 部、紀錄片 19 部、保留的玫瑰 1 件）。本期製作 386 部電影和 19 部紀錄片，其餘書籍暫停。網站端從 [objects.json](objects.json) 讀取物件名稱、說明、尺寸、材質與製作狀態，只載入 `passed`。
+406 件都已通過驗收，包含 386 部電影、19 部紀錄片和保留的玫瑰。其餘書籍暫停製作。網站端從 [objects.json](objects.json) 讀取物件名稱、說明、尺寸、材質與製作狀態，只載入 `passed`。
 
 ## 依作品 ID 載入
 
-每件作品用 `site/data.json` 的 `id` 做資料夾名稱。模型位於 `objects/<id>/<id>.glb`。同層的 `why.txt` 存放一句 UTF-8 中文說明，內容與清單的 `why` 一致。
+每件作品用 `site/data.json` 的 `id` 做資料夾名稱。模型位於 `objects/<id>/<id>.glb`。同層的 `why.txt` 存放一句 UTF-8 中文說明，內容與清單的 `why` 一致。清單中有 62 件標為 `confidence: low`，表示物件依片名、分類或主題發想，無法確認片中是否出現。
 
 | 作品 | 模型 | 說明 |
 | --- | --- | --- |
@@ -24,7 +24,7 @@
 
 模型以公尺為單位，+Y 朝上、+Z 朝前。原點在底部接觸面的中心。清單的 `size_m` 按 X、Y、Z 記錄近景的寬、高、深，`tris` 依序列出近、中、遠景的三角面數。中遠景會省略小零件，各軸尺寸與近景相差不超過 5%。每件 GLB 上限為 600,000 位元組，全部 GLB 含共用貼圖合計不超過 250,000,000 位元組。
 
-三層共用 [材質庫](src/materials.py) 的 glTF PBR 金屬度與粗糙度設定。每層按材質合併網格。頂點位置使用 32 位元浮點數，法線與切線透過 `KHR_mesh_quantization` 儲存為正規化的 16 位元有號整數。複製或部署時請保留 `objects/textures/`，GLB 會透過 `../textures/` 讀取共用 PNG。
+三層共用 [材質庫](src/materials.py) 的 glTF PBR 金屬度與粗糙度設定。每層按材質合併網格。頂點位置使用 32 位元浮點數，法線與切線透過 `KHR_mesh_quantization` 儲存為正規化的 16 位元有號整數。部署時請保留 `objects/textures/`，GLB 會透過 `../textures/` 讀取共用 PNG。406 個 GLB 與 139 張共用貼圖合計 233,240,924 位元組。驗收圖、原始碼和 `.work/` 都不需要上線。
 
 | 貼圖 | 像素 |
 | --- | --- |
@@ -41,8 +41,8 @@
 
 ## 驗收
 
-以《春光乍現》的相機為質感基準。暗棚用柔和主光和較弱的輪廓光，另以中性光檢查色偏。每張驗收圖小於 1,000,000 位元組。
+以《春光乍現》的相機為質感基準。[16 批驗收圖](PROGRESS.md)每列一件，依序為正面、右側、背面、底部、四分之三、近距離和中性光對照。暗棚用柔和主光和較弱的輪廓光，另以中性光檢查色偏。每張驗收圖小於 1,000,000 位元組。
 
-[六角度總圖](qa/pilot.png) · [磨損特寫](qa/wear.jpg) · [中性光對照](qa/neutral.jpg) · [精度比較](qa/lod.jpg)
+[三件樣品六角度總圖](qa/pilot.png) · [磨損特寫](qa/wear.jpg) · [中性光對照](qa/neutral.jpg) · [精度比較](qa/lod.jpg)
 
-從儲存庫根目錄執行 `python objects/check.py`。檢查需要 Python、Node.js、本機的 `gltf-validator` 與 Blender 4.5。參數、檔案路徑、老化程度和驗收鏡頭集中在 [config.py](src/config.py)。製作紀錄和重建指令見 [PROGRESS.md](PROGRESS.md)。
+在儲存庫根目錄執行 `python -B objects/check.py --complete`，可檢查全部 406 件。檢查需要 Python、Node.js、本機的 `gltf-validator` 與 Blender 4.5。共用設定見 [config.py](src/config.py)，各批的驗收鏡位存放在 [framing.json](src/batches/framing.json)。製作紀錄和重建指令見 [PROGRESS.md](PROGRESS.md)。

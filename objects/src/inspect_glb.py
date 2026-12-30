@@ -1,12 +1,12 @@
 """Read back the actual GLB streams and check watertight, positive-volume shells."""
 from collections import defaultdict
-from math import isfinite
+from math import isfinite, cos, sin, radians
 import json
 import struct
 
 from config import MM, LODS, SCENES, TRI_LIMIT, POSITION_EPS_M, CONTACT_EPS_MM, TEXTURES
 from materials import FINISHES, OPTICAL, EMITTERS
-from parts import sub, cross, dot, length
+from parts import sub, cross, dot, length, mul
 
 TYPES = {5120: "b", 5121: "B", 5122: "h", 5123: "H", 5125: "I", 5126: "f"}
 SIZE = {"SCALAR": 1, "VEC2": 2, "VEC3": 3, "VEC4": 4}
@@ -117,7 +117,27 @@ class Glb:
         require(referenced == {m["name"] for m in doc["materials"]}, "Unused material")
 
 
-def geometry(tris):
+def hero_span(points, center, angles):
+    """Required field at the focus plane for the studio's 72 mm lens, 36 mm sensor."""
+    a, e = map(radians, angles)
+    view = sin(a)*cos(e), sin(e), cos(a)*cos(e)
+    right = cos(a), 0, -sin(a)
+    up = cross(view, right)
+    offsets = (sub(v, center) for v in points)
+    return max(2*max(abs(dot(p, right)), abs(dot(p, up)))+.5*dot(p, view) for p in offsets)
+
+
+def check_framing(points, frame):
+    # Only the detail view may crop. The neutral exposure shares the hero camera.
+    center = frame["center"]
+    spans = [2*max(abs(p[i]-center[i]) for p in points) for i in range(3)]
+    for i, (u, v) in enumerate(((0, 1), (2, 1), (0, 1), (0, 2))):
+        require(max(spans[u], spans[v]) < frame["fields"][i], f"Cropped orthographic view {i}")
+    a, e, focus, width = frame["hero"]
+    require(hero_span(points, focus, (a, e)) < width, "Cropped three-quarter view")
+
+
+def geometry(tris, frame=None):
     # Weld exact position tuples across material / hard normal / UV seams.
     # Distinct shells remain separate; no tolerance that can hide hairline cracks.
     ids, points = {}, []
@@ -180,6 +200,8 @@ def geometry(tris):
                     remaining.remove(j)
         require(volume6 > 6e-17, f"Zero or negative volume at {start}")
         volumes.append(volume6/6)
+    if frame is not None:
+        check_framing([mul(v, 1/MM) for v in points], frame)
     low, high = [tuple(op(seq) for seq in zip(*points)) for op in (min, max)]
     require(abs(low[1]) <= POSITION_EPS_M, f"Ground offset {low[1]}")
     feet = [v for v in points if v[1] < low[1]+CONTACT_EPS_MM*MM]
