@@ -4,6 +4,9 @@
 set -euo pipefail
 SRC="${1:-/mnt/project-files/reading-portal}"; SITE="${2:-site}"
 cd "$(dirname "$0")/.."
+if [ -f tools/SYNC_PAUSED ]; then
+  echo '整批同步暫停中，請改為逐檔加入：' >&2; cat tools/SYNC_PAUSED >&2; exit 1
+fi
 # 海報與書封（圖集及其座標表）一律不進版本紀錄
 EX=(--exclude='poster*' --exclude='cover*' --exclude=images.json --exclude=__pycache__ --exclude='.env*' --exclude=.DS_Store)
 put() { # 來源資料夾 目標資料夾
@@ -20,11 +23,12 @@ sed -e 's/^- `data\/`.*/- `data\/` 從 Notion 匯出的原始清單（不公開�
 grep -rlIE 'netflix\.com[^"[:space:]]*\?' site blender README.md | while read -r f; do
   sed -i -E 's#(netflix\.com/[^"?[:space:]]*)\?[^"[:space:]]*#\1#g' "$f"; echo "已清除 Netflix 追蹤碼：$f"
 done || true
-if grep -rnIE 'netflix\.com[^"[:space:]]*\?|trackId=|trkid=|tctx=' site blender README.md; then
+if grep -rnIE 'netflix\.com[^"[:space:]]*\?|trackId=|trkid=|tctx=' site blender README.md | cut -c1-160 | grep .; then
   echo '仍有 Netflix 追蹤碼，請先處理再提交。' >&2; exit 1
 fi
 # 公開儲存庫：擋下私人連結、信箱與金鑰
-if grep -rnIE 'app\.notion\.com|AIza[0-9A-Za-z_-]{20}|gh[pousr]_[A-Za-z0-9]{20}|sk-[A-Za-z0-9-]{20}|[A-Za-z0-9._%+-]+@(gmail|outlook|hotmail|yahoo|icloud)\.' site blender README.md; then
+# 金鑰前後要有邊界，避免誤判模型檔裡的 base64；只印前 160 字
+if grep -rnIoP 'app\.notion\.com|(?<![A-Za-z0-9+/_-])(AIza[\w-]{35}|gh[pousr]_[A-Za-z0-9]{20,}|sk-[A-Za-z0-9-]{20,})(?![A-Za-z0-9+/=_-])|[\w.%+-]+@(gmail|outlook|hotmail|yahoo|icloud)\.' site blender README.md | cut -c1-160 | grep .; then
   echo '發現私人連結、信箱或金鑰，請先移除再提交。' >&2; exit 1
 fi
 big="$(find site blender qa -type f -size +50M)"
