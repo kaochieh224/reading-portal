@@ -27,7 +27,8 @@ def blade_leaf(p, path, width, side=X, mat=LEAF, ripple=.13, vein=True,
             colors.append(tint)
             thick.append(max(.165,width*.012)*(1.29-.43*t-.22*abs(q)))
     edge="Flora.Margin" if mat==LEAF else mat
-    p.put(sheet("blade",mat,pts,grid(m,n),thick,uv=coords,edge=edge,colors=colors,
+    faces=[tri for a,b,c,d in grid(m,n) for tri in ((a,b,c),(a,c,d))]
+    p.put(sheet("blade",mat,pts,faces,thick,uv=coords,edge=edge,colors=colors,
                 crease=71,underside=(.87,.88,.79)))
     if p.near and vein:
         p.wire("Flora.Vein",rib[:-1],[max(.15,width*.013*(1-.78*t/m)) for t in range(m-1)],5)

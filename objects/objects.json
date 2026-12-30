@@ -2594,374 +2594,1029 @@
     "object": "溫室蘭花",
     "why": "編劇受託把一本談蘭花採集的書改成電影，寫到最後連自己的困境都寫進去了。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.248429,
+      0.353,
+      0.2210415
+    ],
+    "tris": [
+      12326,
+      2168,
+      382
+    ],
+    "materials": [
+      "Clay.Foot",
+      "Regolith.Chalk",
+      "Clay.Bisque",
+      "Earth.Loam",
+      "Flora.Stalk",
+      "Flora.Leaf",
+      "Flora.Margin",
+      "Flora.Vein",
+      "Flora.Spotted",
+      "Flora.Throat",
+      "Organic.Gold",
+      "Flora.Sepal",
+      "Flora.Bast",
+      "Cloth.Khaki"
+    ],
     "seed": 536663904,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "f97d5467",
     "object": "絹印刮刀",
     "why": "刮刀推著油墨穿過網版，同一張影像就能在沃荷的工作室裡一印再印。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.296,
+      0.107,
+      0.032
+    ],
+    "tris": [
+      10636,
+      656,
+      136
+    ],
+    "materials": [
+      "Timber.Plank",
+      "Rubber.Fretted",
+      "Pigment.Print",
+      "Pigment.Dry",
+      "Timber.Walnut",
+      "Timber.Ash",
+      "Alloy.Pitted",
+      "Metal.Satin",
+      "Metal.BlackOxide",
+      "Oxide.Crust",
+      "Timber.Scrape",
+      "Paper.Aged",
+      "Print.Stencil"
+    ],
     "seed": 4185740391,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "d3f4db15",
     "object": "廣告版面裁切尺",
     "why": "文案想好一句廣告詞，美術拿起裁切尺，試著把這句話和圖排在一起。",
     "confidence": "low",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.346,
+      0.02483,
+      0.0525
+    ],
+    "tris": [
+      7324,
+      244,
+      84
+    ],
+    "materials": [
+      "Skin.RussetEye",
+      "Alloy.Zinc",
+      "Alloy.OldNickel",
+      "Steel.Blue",
+      "Alloy.File",
+      "Rubber.Fretted",
+      "Resin.Polish",
+      "Enamel.Ivory",
+      "Metal.Satin",
+      "Metal.BlackOxide",
+      "Oxide.Crust",
+      "Residue.Oil"
+    ],
     "seed": 3556039445,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "18d52334",
     "object": "彎管鋼椅",
     "why": "包浩斯的設計師把鋼管彎成椅架，原本厚重的扶手椅只剩幾道線條。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.661,
+      0.7969,
+      0.5228591
+    ],
+    "tris": [
+      10232,
+      2476,
+      352
+    ],
+    "materials": [
+      "Alloy.Pipe",
+      "Rubber.Fretted",
+      "Alloy.Pitted",
+      "Alloy.Tin",
+      "Hide.Tobacco",
+      "Hide.Saddle",
+      "Wax.Thread",
+      "Metal.Satin",
+      "Metal.BlackOxide",
+      "Hide.Charred",
+      "Alloy.OldNickel"
+    ],
     "seed": 416621364,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "3090e6a7",
     "object": "顛茄果枝",
     "why": "顛茄的果子看來飽滿卻有毒，片名借了這種植物的名字來說一個女人的悲劇。",
     "confidence": "low",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.169,
+      0.0309758,
+      0.237
+    ],
+    "tris": [
+      8644,
+      1740,
+      298
+    ],
+    "materials": [
+      "Paper.Return",
+      "Paper.Tide",
+      "Flora.Thorn",
+      "Flora.Wilt",
+      "Flora.Vein",
+      "Flora.Fruit",
+      "Flora.Sepal",
+      "Flora.Throat",
+      "Paper.Aged",
+      "Enamel.Carbon",
+      "Print.Stencil",
+      "Paper.Ivory",
+      "Dust.Seam"
+    ],
     "seed": 814802599,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "591f6063",
     "object": "教室木課桌",
     "why": "老師請學生站上課桌，從高一點的地方再看一次熟悉的教室。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.658,
+      0.73478,
+      0.4675
+    ],
+    "tris": [
+      7732,
+      1020,
+      232
+    ],
+    "materials": [
+      "Timber.Plank",
+      "Timber.Beam",
+      "Timber.Ash",
+      "Alloy.Pitted",
+      "Metal.Satin",
+      "Metal.BlackOxide",
+      "Alloy.Blackened",
+      "Timber.Incision",
+      "Enamel.Carbon",
+      "Paint.Primer",
+      "Timber.Birch",
+      "Dust.Seam",
+      "Paper.Aged",
+      "Print.Stencil",
+      "Timber.Scrape"
+    ],
     "seed": 1495228515,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "11340729",
     "object": "排版格線透明尺",
     "why": "設計一張地圖或一本刊物，維涅里夫婦都得先安排文字和圖形共用的格線。",
     "confidence": "low",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.3455419,
+      0.00665,
+      0.2038137
+    ],
+    "tris": [
+      8240,
+      1284,
+      36
+    ],
+    "materials": [
+      "Paper.Aged",
+      "Paper.Ivory",
+      "Paper.Carbon",
+      "Enamel.Carbon",
+      "Print.Stencil",
+      "Crystal.Optical",
+      "Pigment.Print",
+      "Alloy.Tin",
+      "Dust.Talc"
+    ],
     "seed": 288622377,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "09f48ce4",
     "object": "曲木腿夾板",
     "why": "伊姆斯夫婦研究怎麼讓夾板順著傷兵的腿彎曲，這門技術後來也用在家具上。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.8779652,
+      0.2598371,
+      0.2410805
+    ],
+    "tris": [
+      9774,
+      2764,
+      340
+    ],
+    "materials": [
+      "Timber.Birch",
+      "Timber.Ply",
+      "Timber.Scrape",
+      "Timber.Incision",
+      "Cloth.Duck",
+      "Hide.Lining"
+    ],
     "seed": 167021796,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "329ff177",
     "object": "立體眼鏡",
     "why": "高達讓左右眼一度各看一個畫面，戴著立體眼鏡反而得選擇要跟著哪一眼看。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.146,
+      0.049,
+      0.1563674
+    ],
+    "tris": [
+      5840,
+      1228,
+      360
+    ],
+    "materials": [
+      "Resin.Polish",
+      "Resin.Smoke",
+      "Glass.Smoke",
+      "Alloy.Tin",
+      "Metal.Satin",
+      "Metal.BlackOxide",
+      "Alloy.File",
+      "Rubber.Fretted",
+      "Dust.Seam"
+    ],
     "seed": 849342839,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "abfcdfbb",
     "object": "綁著粗繩的掃帚",
     "why": "小魔女騎著掃帚替人送貨，到了陌生的海港城市，飛行也成了她謀生的手藝。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      1.4522917,
+      0.1463307,
+      0.2146853
+    ],
+    "tris": [
+      8666,
+      2218,
+      244
+    ],
+    "materials": [
+      "Timber.Beam",
+      "Timber.Plank",
+      "Skin.Bark",
+      "Flora.Bast",
+      "Cloth.Wool",
+      "Cloth.Canvas",
+      "Cloth.Khaki",
+      "Timber.Salt",
+      "Timber.Oak",
+      "Wax.Thread"
+    ],
     "seed": 2885476283,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "a4f6de4d",
     "object": "鑄排行列字模",
     "why": "排字工敲下鍵盤，黃銅字模依序落下，機器一次就能鑄出整行鉛字。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.073,
+      0.035285,
+      0.021
+    ],
+    "tris": [
+      6036,
+      872,
+      144
+    ],
+    "materials": [
+      "Alloy.Blackened",
+      "Alloy.Pitted",
+      "Alloy.Tin",
+      "Alloy.Patina",
+      "Timber.Incision",
+      "Alloy.File",
+      "Alloy.Foxed",
+      "Alloy.Zinc",
+      "Metal.Satin",
+      "Metal.BlackOxide"
+    ],
     "seed": 2767642189,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "2ee69345",
     "object": "沾著厚顏料的油畫筆",
     "why": "畫家一筆筆重畫人物的每個動作，才讓梵谷畫裡的人走上銀幕。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.2936497,
+      0.020485,
+      0.0353694
+    ],
+    "tris": [
+      10602,
+      1300,
+      194
+    ],
+    "materials": [
+      "Timber.Oiled",
+      "Timber.Scrape",
+      "Alloy.Tin",
+      "Alloy.Pitted",
+      "Organic.Pale",
+      "Organic.Gold",
+      "China.Ochre",
+      "China.Cobalt",
+      "Alloy.OldNickel"
+    ],
     "seed": 786862917,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "05b64b13",
     "object": "網球滾輪",
     "why": "小小的馬塞爾鑽進網球裡滾動，客廳一下子就成了能開車兜風的地方。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.066825,
+      0.0656391,
+      0.060713
+    ],
+    "tris": [
+      8104,
+      2222,
+      380
+    ],
+    "materials": [
+      "Cloth.Felted",
+      "Cloth.FeltWorn",
+      "Rubber.Fretted",
+      "Cloth.Fleece",
+      "Cloth.Wool"
+    ],
     "seed": 95832851,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "e35612b9",
     "object": "復古汽車喇叭",
     "why": "午夜一到，老爺車來到巴黎街角接走作家，把他載回嚮往的年代。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.3021711,
+      0.19173,
+      0.1773876
+    ],
+    "tris": [
+      7186,
+      1920,
+      380
+    ],
+    "materials": [
+      "Alloy.Trumpet",
+      "Alloy.Patina",
+      "Alloy.Foxed",
+      "Rubber.Fretted",
+      "Alloy.Pitted",
+      "Alloy.Tin",
+      "Enamel.Carbon",
+      "Metal.BlackOxide",
+      "Oxide.Crust",
+      "Rubber.Soot"
+    ],
     "seed": 3814068921,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "323608fb",
     "object": "棒球縫線球",
     "why": "球團買不起明星球員，總經理改從數字裡找出能替球隊多上幾次壘的人。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.0732289,
+      0.0729085,
+      0.0734
+    ],
+    "tris": [
+      8120,
+      2300,
+      368
+    ],
+    "materials": [
+      "Hide.Raw",
+      "Hide.RawSeam",
+      "Twine.Crimson"
+    ],
     "seed": 842402043,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "cf8d9f8c",
     "object": "葉包橡實",
     "why": "姊妹倆把收到的橡實種進土裡，每天都跑去看它們發芽了沒。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.1003972,
+      0.028753,
+      0.0832765
+    ],
+    "tris": [
+      10934,
+      2662,
+      344
+    ],
+    "materials": [
+      "Flora.Wilt",
+      "Flora.Margin",
+      "Skin.Chestnut",
+      "Timber.Husk",
+      "Skin.Bark",
+      "Flora.Thorn",
+      "Flora.Vein",
+      "Flora.Bast"
+    ],
     "seed": 3482165132,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "4844a62c",
     "object": "滅蟲噴粉器",
     "why": "比爾靠噴藥除蟲維生，手邊的藥粉卻把他帶進一連串真假難分的經歷。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.4395,
+      0.18771,
+      0.1117983
+    ],
+    "tris": [
+      7272,
+      1866,
+      294
+    ],
+    "materials": [
+      "Paint.Moss",
+      "Alloy.Pitted",
+      "Alloy.Tin",
+      "Paint.Primer",
+      "Alloy.Foxed",
+      "Timber.Walnut",
+      "Alloy.Blackened",
+      "Alloy.OldNickel",
+      "Paper.Return",
+      "Paper.Carbon",
+      "Paper.Aged",
+      "Print.Stencil",
+      "Metal.Satin",
+      "Metal.BlackOxide",
+      "Alloy.Bare"
+    ],
     "seed": 1212458540,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "d954f140",
     "object": "卡式錄音帶",
     "why": "平山開車去清掃公廁的路上，總會挑一卷錄音帶放進車裡聽。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.1004,
+      0.01279,
+      0.064365
+    ],
+    "tris": [
+      7156,
+      1068,
+      156
+    ],
+    "materials": [
+      "Resin.Smoke",
+      "Rubber.Fretted",
+      "Paper.Return",
+      "Paper.Ruby",
+      "Enamel.Carbon",
+      "Glass.Smoke",
+      "Paper.Carbon",
+      "Paper.Aged",
+      "Print.Stencil",
+      "Organic.Brown",
+      "Paper.Cut",
+      "Metal.Satin",
+      "Metal.BlackOxide",
+      "Enamel.Ivory",
+      "Paper.Kraft",
+      "Cloth.Wool"
+    ],
     "seed": 3646222656,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "d5a4cc01",
     "object": "玻璃門把",
     "why": "玻璃門碎了，門房還握著把手替客人開門，進出的人也照樣配合。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.32,
+      0.10114,
+      0.1
+    ],
+    "tris": [
+      5626,
+      1188,
+      384
+    ],
+    "materials": [
+      "Alloy.Pipe",
+      "Rubber.Fretted",
+      "Crystal.Optical",
+      "Alloy.Tin",
+      "Metal.Satin",
+      "Metal.BlackOxide",
+      "Oxide.Wash",
+      "Alloy.Foxed",
+      "Glass.Milk",
+      "Alloy.OldNickel"
+    ],
     "seed": 3584347137,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "b1243102",
     "object": "桌上型電晶體收音機",
     "why": "選台、調音量，轉兩個旋鈕就辦得到，拉姆斯設計收音機時把這些動作都想過一遍。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.337,
+      0.174,
+      0.1239
+    ],
+    "tris": [
+      6880,
+      648,
+      140
+    ],
+    "materials": [
+      "Timber.Birch",
+      "Timber.Ash",
+      "Alloy.Blackened",
+      "Paint.Linseed",
+      "Steel.Cast",
+      "Alloy.Woven",
+      "Rubber.Fretted",
+      "Resin.Polish",
+      "Enamel.Carbon",
+      "Resin.Smoke",
+      "Dust.Seam",
+      "Glass.Smoke",
+      "Alloy.OldNickel",
+      "Metal.BlackOxide",
+      "Paint.Oxide",
+      "Paint.Ivory",
+      "Enamel.Ivory",
+      "Paper.Aged",
+      "Print.Stencil",
+      "Enamel.Vermilion",
+      "Alloy.Tin",
+      "Alloy.Bare",
+      "Organic.Green"
+    ],
     "seed": 2971939074,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "cb8b6fb4",
     "object": "橢圓焗烤盤",
     "why": "一圈圈薄切蔬菜排進烤盤，端上桌的家常菜讓挑剔的評論家想起童年。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.369,
+      0.0664448,
+      0.214
+    ],
+    "tris": [
+      8308,
+      1786,
+      398
+    ],
+    "materials": [
+      "Clay.Unglazed",
+      "China.Cobalt",
+      "Clay.Iron",
+      "China.Bone",
+      "Organic.Broth",
+      "Clay.Bisque",
+      "Organic.Aubergine",
+      "Organic.Flesh",
+      "Skin.Tomato",
+      "Organic.Courgette",
+      "Skin.Golden",
+      "Pigment.Green"
+    ],
     "seed": 3414912948,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "577a4384",
     "object": "撕到生日的日曆",
     "why": "女孩每天都說明天是自己的生日，日曆翻過一頁，生日又往後挪了一天。",
     "confidence": "low",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.167,
+      0.2402,
+      0.1142112
+    ],
+    "tris": [
+      7150,
+      1136,
+      96
+    ],
+    "materials": [
+      "Timber.Beam",
+      "Paper.Return",
+      "Paper.Tide",
+      "Paint.Garnet",
+      "Alloy.Pitted",
+      "Metal.Satin",
+      "Metal.BlackOxide",
+      "Oxide.Crust",
+      "Paper.Aged",
+      "Alloy.Tin",
+      "Paint.Oxide",
+      "Pigment.Print",
+      "Enamel.Carbon",
+      "Enamel.Vermilion",
+      "Paper.Ivory",
+      "Paper.Cut",
+      "Alloy.Foxed",
+      "Steel.Worn",
+      "Paper.Carbon",
+      "Timber.Walnut",
+      "Paper.Ruby"
+    ],
     "seed": 1467630468,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "668c4318",
     "object": "粗陶飯碗",
     "why": "村民拿僅有的白米招待前來抵禦山賊的武士，自己卻捨不得吃。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.1539521,
+      0.0787994,
+      0.1539043
+    ],
+    "tris": [
+      10088,
+      2352,
+      324
+    ],
+    "materials": [
+      "Clay.Unglazed",
+      "Clay.Iron",
+      "Glaze.Spruce",
+      "Organic.Steamed",
+      "Paper.Cut",
+      "Organic.Rice"
+    ],
     "seed": 1720468248,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "154353ac",
     "object": "木製藥浴牌",
     "why": "千尋得拿到藥浴牌，才能替澡堂裡那位滿身汙泥的客人放一池熱水。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.078,
+      0.2146417,
+      0.0429569
+    ],
+    "tris": [
+      8394,
+      1880,
+      336
+    ],
+    "materials": [
+      "Timber.Oiled",
+      "Timber.Plank",
+      "Timber.Scrape",
+      "Timber.Incision",
+      "Pigment.Print",
+      "Enamel.Carbon",
+      "Print.Stencil",
+      "Cloth.Plum"
+    ],
     "seed": 356733868,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "a67c147e",
     "object": "炸玉米餅",
     "why": "家人回老家為長子掃墓，母親又炸起他生前愛吃的玉米餅。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.1915524,
+      0.0409584,
+      0.192
+    ],
+    "tris": [
+      9524,
+      2204,
+      326
+    ],
+    "materials": [
+      "China.Bone",
+      "Clay.Unglazed",
+      "China.Ink",
+      "Organic.Corn",
+      "Organic.Fried",
+      "Skin.Golden",
+      "Organic.Seed",
+      "Organic.Crust"
+    ],
     "seed": 2793149566,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "6f3a8b6e",
     "object": "製鞋木楦",
     "why": "想當鞋匠的少年替在雨亭相識的女子量腳，打算做一雙合腳的鞋送她。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.263,
+      0.10575,
+      0.0805338
+    ],
+    "tris": [
+      6832,
+      1364,
+      284
+    ],
+    "materials": [
+      "Timber.Birch",
+      "Timber.Walnut",
+      "Alloy.Pitted",
+      "Enamel.Carbon",
+      "Alloy.OldNickel",
+      "Metal.Satin",
+      "Metal.BlackOxide",
+      "Timber.Incision"
+    ],
     "seed": 1866107758,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "c7b8e117",
     "object": "陽台高腳酒杯",
     "why": "作家端著酒杯穿梭羅馬的一場場派對，出了第一本小說就再也沒寫第二本。",
     "confidence": "low",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.0919747,
+      0.21804,
+      0.0919494
+    ],
+    "tris": [
+      7864,
+      2470,
+      270
+    ],
+    "materials": [
+      "Crystal.Optical",
+      "Pigment.Print",
+      "Crystal.Flint",
+      "Alloy.Foxed",
+      "Alloy.Gilt"
+    ],
     "seed": 3350782231,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "5e29a38d",
     "object": "碼頭綠燈",
     "why": "蓋茲比隔著海灣望向黛西家碼頭的綠燈，整片水面就隔在兩人之間。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.2018518,
+      0.309,
+      0.2017036
+    ],
+    "tris": [
+      9250,
+      2326,
+      356
+    ],
+    "materials": [
+      "Alloy.Pitted",
+      "Paint.Moss",
+      "Glass.Signal",
+      "Alloy.OldNickel",
+      "Alloy.Foxed",
+      "Metal.Satin",
+      "Metal.BlackOxide",
+      "Oxide.Verdigris"
+    ],
     "seed": 1579787149,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "59f375b1",
     "object": "羽管筆與墨池",
     "why": "修道院的少年學著用筆描出細密花紋，接手一部還沒畫完的手抄本。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.1422669,
+      0.2826717,
+      0.104
+    ],
+    "tris": [
+      8388,
+      1644,
+      336
+    ],
+    "materials": [
+      "Alloy.Pitted",
+      "Glass.Bottle",
+      "Enamel.Carbon",
+      "Alloy.Gilt",
+      "Pigment.Print",
+      "Paper.Cut",
+      "Paper.Return",
+      "Flora.Bast",
+      "Paper.Ivory",
+      "Residue.Oil"
+    ],
     "seed": 1509127601,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "c7bc7cf7",
     "object": "借來的方糖",
     "why": "人類用來泡茶的一塊方糖，對住在地板下的小人一家來說得費一番力氣才能搬回家。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.0156043,
+      0.0149967,
+      0.0157206
+    ],
+    "tris": [
+      6172,
+      1268,
+      140
+    ],
+    "materials": [
+      "Mineral.Sugar",
+      "Paper.Fuzz"
+    ],
     "seed": 3351018743,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "a3bcf810",
     "object": "旅館鑰匙牌",
     "why": "父親帶著一家人看守整座空旅館，偏有一間客房再三交代孩子別進去。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.205077,
+      0.0215315,
+      0.06
+    ],
+    "tris": [
+      5184,
+      852,
+      200
+    ],
+    "materials": [
+      "Paint.Garnet",
+      "Alloy.Patina",
+      "Alloy.Tin",
+      "Alloy.OldNickel",
+      "Alloy.Pitted",
+      "Alloy.File",
+      "Paper.Cut",
+      "Paper.Aged",
+      "Print.Stencil",
+      "Alloy.Bare"
+    ],
     "seed": 2747070480,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "7fab0b7a",
     "object": "老式茶壺",
     "why": "老夫妻到東京看孩子，願意坐下來陪他們喝杯茶的時間卻少得可憐。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.2299219,
+      0.2119174,
+      0.1578236
+    ],
+    "tris": [
+      8400,
+      2338,
+      388
+    ],
+    "materials": [
+      "Glaze.Pine",
+      "Clay.Unglazed",
+      "Clay.Iron",
+      "Glaze.Spruce",
+      "Clay.Foot",
+      "Enamel.Carbon",
+      "Flora.Bast",
+      "Cloth.Wool"
+    ],
     "seed": 2141916026,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "0911408c",
     "object": "人行道行人號誌",
     "why": "號誌留幾秒給人過街，就看得出一座城市怎麼在車和行人之間分配道路。",
     "confidence": "low",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.382,
+      0.676,
+      0.4485008
+    ],
+    "tris": [
+      9436,
+      1580,
+      244
+    ],
+    "materials": [
+      "Paint.Asphalt",
+      "Steel.Cast",
+      "Paint.Petrol",
+      "Alloy.Blackened",
+      "Enamel.Carbon",
+      "Alloy.Zinc",
+      "Alloy.Pitted",
+      "Metal.Satin",
+      "Metal.BlackOxide",
+      "Alloy.Bare",
+      "Steel.Worn",
+      "Light.Phosphor",
+      "Light.Amber"
+    ],
     "seed": 152125580,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "903c3092",
     "object": "圖書館借書卡",
     "why": "小雫翻開好幾本借來的書，發現借書卡上總有同一個男孩的名字。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.113,
+      0.00465,
+      0.2077506
+    ],
+    "tris": [
+      7408,
+      272,
+      48
+    ],
+    "materials": [
+      "Paper.Return",
+      "Paper.Tide",
+      "Paper.Teal",
+      "Enamel.Carbon",
+      "Pigment.Print",
+      "Paper.Kraft",
+      "Paper.Cut",
+      "Paper.Ivory",
+      "Paper.Aged"
+    ],
     "seed": 2419863698,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "acb1a94b",

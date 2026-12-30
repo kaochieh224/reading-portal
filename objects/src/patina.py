@@ -252,6 +252,102 @@ def peel():
         .58+.084*tone+.16*russet-.12*sun+.044*grit,intensity=.48)
 
 
+def orchid():
+    x,y,N=layers()
+    u=x-.5
+    grit=N(512)
+    rib=np.cos(142*u+6*np.sin(y*4)*u+6*u*y+.37*N(11))
+    veins=ramp(.61,.97,rib+.10*N(41))*(.5+.17*N(6))
+    freckles=ramp(.78,1.27,N(26)+.28*N(64)-.32)*(y**1.13)
+    blush=ramp(.37,1.02,y+.12*N(7)-.4*abs(u))
+    dry=ramp(.42,.51,abs(u)+.021*N(8)+.019*grit)
+    petals=light((239,217,197),.99+.036*grit+.024*N(9))
+    petals=mix(petals,(189,100,112),.61*blush+.41*veins)
+    petals=mix(petals,(112,28,55),freckles)
+    petals=mix(petals,(158,116,76),.49*dry)
+    pbr("orchid",petals,.55*veins+.1*grit+.11*N(42),
+        .52+.086*dry+.021*grit-.13*veins,intensity=.81)
+
+
+def felt():
+    x,y,N=layers()
+    n=512
+    g=np.random.default_rng(88076)
+    data=Image.new("L",(n,n))
+    pencil=ImageDraw.Draw(data)
+    for i in range(33000):
+        u,v=g.uniform(0,n,2)
+        a=g.normal(0,1.41)
+        size=g.uniform(2,11)
+        for ox in (-n,0,n):
+            for oy in (-n,0,n):
+                if 12<u+ox<n-12 and (oy or ox):continue
+                if -11<u+ox<n+11 and -11<v+oy<n+11:
+                    pencil.line((u+ox,v+oy,u+ox+size*np.cos(a),v+oy+size*np.sin(a)),int(g.integers(66,252)),1)
+    nap=np.asarray(data)/255.
+    grain=N(512)
+    soil=ramp(.23,1.67,N(6)+.52*N(13)+.26*N(31)+.19*grain)
+    dust=ramp(.63,1.55,grain*.68+.51*N(74))
+    grit=ramp(1.45,2.43,N(118)+.55*grain+.31*N(19))
+    cloth=light((206,201,176),.87+.095*grain+.23*nap+.14*dust-.54*grit)
+    cloth=mix(cloth,(112,94,77),.67*soil)
+    pbr("felt",cloth,.36*grain+1.28*nap-.56*grit,
+        .84+.07*grain-.3*soil+.07*nap,intensity=.66)
+
+
+def rice():
+    x,y,N=layers()
+    g=np.random.default_rng(99082)
+    n=512
+    h=np.zeros((n,n))
+    value=np.zeros_like(h)
+    # Overlapping ellipsoids in a periodic patch. The exposed tips are modelled
+    # separately where they change the silhouette.
+    for j in range(630):
+        x0,y0=g.integers(0,n,2)
+        a=g.random()*TAU
+        dx,dy=np.mgrid[-25:26,-25:26]
+        u=(dx*np.cos(a)+dy*np.sin(a))/g.uniform(14,23)
+        v=(dx*np.sin(a)-dy*np.cos(a))/g.uniform(6.9,10.2)
+        w=1-u*u-(v+.15*u*u)**2
+        idx=((x0+dx)%n,(y0+dy)%n)
+        lift=np.where(w>0,np.sqrt(np.maximum(w,0))+.87*j/630,0.)
+        mask=lift>h[idx]
+        h[idx]=np.maximum(h[idx],lift)
+        value[idx]=np.where(mask,.74+.18*np.sqrt(np.maximum(w,0))+.1*g.random()-.045*u,value[idx])
+    k=N(512)
+    tone=np.maximum(value,.76)+.025*k+.033*N(11)
+    pbr("rice",light((235,222,188),tone),h+.024*k,
+        .48+.05*k+.07*N(16),intensity=1.26)
+
+
+def crystals():
+    x,y,N=layers()
+    g=np.random.default_rng(151032)
+    n=28
+    px,py=x*n,y*n
+    jitter=g.random((n,n,4))
+    near=np.full_like(x,10)
+    runner=near.copy()
+    gain=np.zeros_like(x)
+    slope=np.zeros_like(x)
+    for u in (-1,0,1):
+        for v in (-1,0,1):
+            i,j=px.astype(int)+u,py.astype(int)+v
+            q=jitter[i%n,j%n]
+            dx,dy=px-i-q[:,:,0],py-j-q[:,:,1]
+            a=q[:,:,2]*TAU
+            d=np.abs(dx*np.cos(a)+dy*np.sin(a))**2.7+np.abs(dy*np.cos(a)-dx*np.sin(a))**2.7
+            runner,near=np.minimum(runner,np.maximum(d,near)),np.minimum(near,d)
+            gain=np.where(d<=near,q[:,:,3],gain)
+            slope=np.where(d<=near,dx*np.cos(a)+dy*np.sin(a),slope)
+    line=np.exp(-23*(runner-near))
+    grit=N(512)
+    base=light((221,216,204),.887+.15*gain-.11*line+.055*grit+.026*N(8))
+    pbr("crystals",base,-.65*line+.55*slope+.42*gain+.083*grit,
+        .55-.33*gain+.12*line+.071*grit,intensity=1.38)
+
+
 if __name__=="__main__":
     stock()
     skins()
@@ -260,3 +356,7 @@ if __name__=="__main__":
     woven()
     aggregate()
     peel()
+    orchid()
+    felt()
+    rice()
+    crystals()

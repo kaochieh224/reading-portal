@@ -155,3 +155,31 @@ def blade(p,x,y,z,stations,mat=IRON,edge="Alloy.File",grain=.2):
             if i%8 in (0,6,7):f.mat=edge
     return item
 
+
+def pierced(p, mat, fn, rows, cols, holes, thick, edge=None, underside=(.83,.81,.76)):
+    """Form a sheet after punching rounded slots in its flat pattern.
+
+    Holes are located on grid lines (left, right, bottom, top). The intervening
+    faces are removed, the boundary nodes pushed to an ellipse and the entire
+    remaining perimeter stitched to the return face in one continuous shell.
+    """
+    m,n=p.count(rows),p.count(cols)
+    blocked=set()
+    uv={}
+    for a,b,c,d in holes:
+        assert 0<a<b<n-1 and 0<c<d<m-1
+        for i in range(c,d+1):
+            for j in range(a,b+1):
+                if i<d and j<b:blocked.add(i*n+j)
+                if i in (c,d) or j in (a,b):
+                    u,v=(2*j-b-a)/(b-a),(2*i-c-d)/(d-c)
+                    r=hypot(u,v)
+                    uv[i*n+j]=((a+b)*.5+.5*(b-a)*u/r,(c+d)*.5+.5*(d-c)*v/r)
+    faces=[f for f in grid(m,n) if f[0] not in blocked]
+    order=sorted(set(i for f in faces for i in f))
+    ids={v:k for k,v in enumerate(order)}
+    coords=[(u/(n-1),v/(m-1)) for u,v in (uv.get(i,(i%n,i//n)) for i in order)]
+    points=[fn(*q) for q in coords]
+    tris=[tuple(ids[k] for k in t) for a,b,c,d in faces for t in ((a,b,c),(a,c,d))]
+    return p.put(sheet("pierced",mat,points,tris,thick,edge=edge,underside=underside))
+

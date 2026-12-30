@@ -87,3 +87,43 @@ def harness(p,pts,r,mat=GRIP,clamps="Alloy.Tin",k=(24,10,4),n=(10,6,3)):
                 p.d(clamps if t<.7 else RUBBER,add(loc,mul(d,t*r)),r*(1.6-.18*t),
                     r*(1 if t<.7 else .47),d,n=12)
 
+
+def mottled(part, mask, tint):
+    """Pigment loss varies continuously along the surface of one part."""
+    for i,q in enumerate(part.vertices):
+        amount=max(0,min(1,mask(*q)))
+        part.colors[i]=tuple(min(1,a*(1+amount*(b-1))) for a,b in zip(part.colors[i],tint))
+    return part
+
+
+@contextmanager
+def surface_print(p, target, z0):
+    """Conform a thin stamp to the front of a curved component in local space."""
+    from glb import triangles
+    begin=len(p.parts)
+    yield
+    items=p.parts[begin:]
+    if not items:return
+    pts=[q for a in items for q in a.vertices]
+    x0,y0=min(q[0] for q in pts),min(q[1] for q in pts)
+    x1,y1=max(q[0] for q in pts),max(q[1] for q in pts)
+    patches=[]
+    for f in target.faces:
+        data=[target.vertices[j] for j in f.ids]
+        if (max(q[0] for q in data)<x0 or min(q[0] for q in data)>x1 or
+            max(q[1] for q in data)<y0 or min(q[1] for q in data)>y1):continue
+        for a,b,c in triangles(target.vertices,f.ids):
+            base=data[a]
+            u,v=sub(data[b],base),sub(data[c],base)
+            det=u[0]*v[1]-u[1]*v[0]
+            if abs(det)>1e-8:patches.append((base,u,v,det))
+    def sample(x,y,z):
+        heights=[]
+        for (a,b,c),u,v,det in patches:
+            s=((x-a)*v[1]-(y-b)*v[0])/det
+            t=((y-b)*u[0]-(x-a)*u[1])/det
+            if min(s,t,1-s-t)>-1e-5:heights.append(c+u[2]*s+v[2]*t)
+        assert heights, (x,y,"outside stamp area")
+        return x,y,max(heights)+z-z0
+    for part in items:part.transform(sample)
+

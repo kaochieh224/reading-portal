@@ -223,3 +223,88 @@ for name,swatch,pitch,relief,gloss in (
 
 FINISHES["Stone.Gypsum"]=Finish("CFCDC6",0,1,"slip","aggregate-n",.5,122,"aggregate-mr")
 
+
+# Petals carry a pigment gradient in the vertex colours. The vein and grain
+# relief comes from the same sheet as the rose.
+FINISHES.update({
+    "Flora.Cream": Finish("F1DFCA",0,1,"","velvet-n",.44,41,"velvet-mr"),
+    "Flora.Throat": Finish("A04262",0,1,"","velvet-n",.51,31,"velvet-mr"),
+    "Flora.Fruit": surface("peel",23,.37,"352834",0,.46),
+    "Flora.Bast": surface("timber",41,.89,"B7AA80"),
+    "Flora.Wilt": surface("pinnate",31,.56,"C2B883"),
+    "Pigment.Dry":surface("aggregate",82,.6,"823550",0,.7),
+    "Pigment.Print":surface("slip",61,.6,"5A233B",0,.68),
+    "Alloy.Pipe":Finish("BEBAB3",.9,.64,"","steel-n",.19,287,"steel-mr"),
+    "Alloy.Zinc":surface("steel",258,.68,"B2B4B9",.81),
+    "Timber.Birch":surface("timber",326,.64,"DDCDB7"),
+    "Timber.Ply":surface("timber",289,.65,"996E54")
+})
+
+FINISHES["Flora.Spotted"]=surface("orchid",0,.71)
+
+FINISHES.update({
+    "Felt.Tennis": Finish("9FA34D",0,1,"","twill-n",1.14,19,"twill-mr"),
+    "Felt.Soil": Finish("847C49",0,1,"","grain-n",.91,24,"grain-mr"),
+    "Hide.Raw": surface("peel",69,.78,"E7DCCA"),
+    "Hide.RawSeam":surface("peel",53,.76,"B4A18C"),
+    "Twine.Crimson":surface("twill",11,.72,"A2322D"),
+    "Alloy.Trumpet":surface("steel",146,.44,"DCAF75",.91,.63),
+    "Pigment.Green":surface("peel",32,.32,"56683F",0,.76),
+    "Timber.Nut":surface("lathe",39,.63,"BFAC8F"),
+    "Timber.Husk":surface("aggregate",45,1.04,"A7815F"),
+})
+
+FINISHES.update({
+    "Cloth.Felted":surface("felt",59,.89,"D9DD75"),
+    "Cloth.FeltWorn":surface("felt",78,.82,"B1AF74"),
+    "Cloth.Soft":surface("felt",138,.72,"BDB6B0"),
+    "Cloth.Fleece":surface("felt",122,.86,"DBCCB9"),
+    "Cloth.Fuzz":surface("felt",94,1.08,"545456")
+})
+
+FINISHES.update({
+    "Skin.Chestnut":surface("peel",37,.48,"A86C42",0,.63),
+    "Clay.Iron":surface("aggregate",111,.87,"794C39"),
+    "Clay.Unglazed":surface("aggregate",112,.95,"C48E69"),
+    "Organic.Rice":surface("peel",75,.74,"E7E0BE",0,.8),
+    "Organic.Fried":surface("aggregate",84,1.17,"DF863D",0,.76),
+    "Organic.Crust":surface("aggregate",78,1.2,"BA632D",0,.85),
+    "Organic.Corn":surface("peel",43,.6,"E9AF44",0,.8),
+    "Organic.Seed":surface("peel",51,.6,"F4C98F",0,.83),
+    "Organic.Broth":surface("peel",85,.59,"95482C",0,.4),
+    "Organic.Aubergine":surface("peel",54,.63,"553847",0,.55),
+    "Organic.Courgette":surface("peel",43,.7,"617749",0,.65),
+    "Organic.Flesh":surface("peel",44,.53,"C3BC7E",0,.68)
+})
+
+FINISHES["Organic.Steamed"]=surface("rice",87,.83)
+
+FINISHES.update({
+    "Mineral.Sugar":surface("crystals",15,.96),
+    "Mineral.Salt":surface("crystals",38,.75,"EEEAE5"),
+    "Mineral.Frost":surface("crystals",126,.8,"CDDBE0"),
+    "Glass.Signal": Finish("327953",.17,.36,"","lacquer-n",.075,172,"slip-mr"),
+})
+
+# Textiles and the surfaces that sit next to them in the touring cases.
+FINISHES.update({
+    "Cloth.Pointe":Finish("BC867E",.085,.61,"twill","twill-n",.51,40,"twill-mr"),
+    "Cloth.Satin":Finish("E2AFA1",.14,.55,"twill","twill-n",.36,55,"twill-mr"),
+    "Cloth.Binding":surface("twill",37,.57,"BF9F87",0,.69),
+    "Cloth.Strap":surface("twill",81,.91,"753337"),
+    "Cloth.Kapok":surface("felt",47,.74,"D9CCB4"),
+    "Cloth.Night":surface("twill",97,.83,"3E4456"),
+    "Cloth.Melon":surface("twill",92,.63,"B57D64"),
+    "Cloth.Straw":surface("twill",124,.91,"CFB485"),
+    "Metal.Dull":surface("steel",243,.58,"BDB6A2",.81,.74),
+    "Metal.Stained":surface("oxide",174,.81,"BFB6A3",.77),
+    "Metal.Grey":surface("steel",298,.61,"5F6769",.7),
+    "Paint.SageMilk":surface("lacquer",195,.74,"96A68D",.53),
+    "Paint.Sienna":surface("lacquer",228,.69,"844B33",.59),
+    "Paint.Cream":surface("lacquer",284,.66,"CCC2A3",.42),
+    "Paint.Havana":surface("lacquer",227,.73,"583F33",.51),
+    "Timber.Handle":surface("timber",245,.62,"B6956F"),
+    "Timber.Fingerboard":surface("timber",348,.47,"433335"),
+    "Timber.Maple":surface("timber",431,.7,"C89E78"),
+    "Rubber.Case":surface("grain",122,.71,"716B64"),
+})
