@@ -123,7 +123,7 @@ def aim(cam, lights, asset, view, studio):
         angle, elevation = ((0, 0), (90, 0), (180, 0), (0, -90))[i]
         target, field = asset.center, asset.fields[i]
     else:
-        angle, elevation, target, field = (asset.hero, asset.detail, MACROS[asset.id])[i-4]
+        angle, elevation, target, field = MACROS[asset.id] if i == 6 else (asset.hero, asset.detail)[i-4]
     a, e = math.radians(angle), math.radians(elevation)
     d = blender((math.sin(a)*math.cos(e), math.sin(e), math.cos(a)*math.cos(e)))
     right = blender((math.cos(a), 0, -math.sin(a)))

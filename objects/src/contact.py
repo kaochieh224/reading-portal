@@ -1,6 +1,5 @@
 """Inspect the contact graph and non-adjacent self-crossings in millimetres."""
 from collections import Counter
-import importlib
 from pathlib import Path
 import sys
 
@@ -9,9 +8,9 @@ import bpy
 from mathutils import Vector
 from mathutils.bvhtree import BVHTree
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from config import ASSETS, CONTACT_EPS_MM, LODS
-from build import GENERATORS
-from glb import triangles
+from config import CONTACT_EPS_MM, LODS
+from glb import triangles, pack_model
+from series import assets, model
 
 
 def inspect(parts):
@@ -55,16 +54,28 @@ def inspect(parts):
 
 
 def main():
-    for asset in ASSETS:
-        bpy.ops.wm.read_factory_settings(use_empty=True)
+    selected = set(sys.argv[sys.argv.index("--audit")+1:])
+    by_id = {a.id: a for a in assets()}
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    for key in sorted(selected):
+        asset = by_id[key]
+        print("Loading", key, flush=True)
+        for obj in list(bpy.data.objects):
+            bpy.data.objects.remove(obj, do_unlink=True)
+        for scene in list(bpy.data.scenes):
+            if scene != bpy.context.scene:
+                bpy.data.scenes.remove(scene)
+        bpy.data.orphans_purge(do_recursive=True)
         result = bpy.ops.import_scene.gltf(filepath=str(asset.path), import_shading='NORMALS')
         if "FINISHED" not in result:
             raise ValueError("Blender failed to import "+asset.id)
         if any(im.source == "FILE" and not all(im.size) for im in bpy.data.images):
             raise ValueError("Blender failed to decode a texture")
-        make = importlib.import_module(GENERATORS[asset.id]).model
+        levels = [model(asset, i) for i in range(len(LODS))]
+        if pack_model(asset, levels)[0] != asset.path.read_bytes():
+            raise ValueError("Not reproducible "+key)
         for i, name in enumerate(LODS):
-            parts = make(i)
+            parts = levels[i]
             mesh = bpy.data.objects[name].data
             if len(mesh.polygons) != sum(len(f.ids)-2 for p in parts for f in p.faces):
                 raise ValueError("Blender triangle count mismatch")

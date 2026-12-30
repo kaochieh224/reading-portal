@@ -44,7 +44,8 @@ def main():
         if any(a>b for a,b in zip(item["tris"], TRI_LIMIT)) or len(glb) > BYTE_TARGET:
             print("Over budget. This build cannot pass review.")
         items.append(item)
-    write_manifest(items)
+    old.update({item["id"]: item for item in items})
+    write_manifest(list(old.values()))
 
 
 if __name__ == "__main__":

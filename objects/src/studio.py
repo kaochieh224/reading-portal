@@ -17,7 +17,8 @@ def run():
     env = dict(os.environ, PYTHONDONTWRITEBYTECODE="1", OMP_NUM_THREADS=str(THREADS),
                BLENDER_USER_RESOURCES=str(cache), TMP=str(cache), TEMP=str(cache),
                BLENDER_USER_EXTENSIONS=str(cache/"extensions"))
-    task = "contact.py" if sys.argv[1:] == ["--audit"] else "render.py"
+    task = {"--audit": "contact.py", "--batch": "production.py"}.get(
+        sys.argv[1] if len(sys.argv) > 1 else "", "render.py")
     cmd = [str(path), "-b", "--factory-startup", "-t", str(THREADS),
            "--python-exit-code", "1", "--python", str(Path(__file__).with_name(task)),
            "--", *sys.argv[1:]]

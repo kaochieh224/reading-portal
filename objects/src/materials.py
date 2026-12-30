@@ -75,3 +75,49 @@ FINISHES = {
     "Optics.Violet": Finish("493D64", .74, .168),
     "Optics.Cyan": Finish("367479", .59, .19),
 }
+
+# Shared workshop stock. Colours modulate the same periodic base, normal and
+# roughness maps. The finish name is the batching key, never an asset ID.
+for family, tile, pitch, relief, metal, rough, swatches in (
+    ("Timber", "timber", 173, .69, 0, 1, {
+        "Ash": "EAD8BB", "Oak": "C69B71", "Walnut": "855239", "Ebony": "483B35",
+        "Oiled": "AE684B", "Red": "9A4538", "Drift": "968E81"}),
+    ("Paint", "lacquer", 93, .52, .58, 1, {
+        "Ivory": "DACDB2", "Coal": "36373B", "Oxide": "8E3224", "Ochre": "D39632",
+        "Forest": "325248", "Sea": "36706F", "Navy": "304960", "Sage": "717762",
+        "Burgundy": "682534", "Slate": "70757C", "Peach": "BA795D", "Wine": "694D64"}),
+    ("Steel", "steel", 86, .6, .89, 1, {
+        "Cast": "8D8E8B", "Worn": "EBEAE2", "Blue": "626A73", "Rust": "B3764B"}),
+    ("Cloth", "twill", 48, .81, 0, 1, {
+        "Linen": "DDD0B7", "Canvas": "A5875F", "Indigo": "42556F", "Khaki": "6A6C49",
+        "Wine": "892F35", "Flax": "CF9846", "Coal": "3A393B", "Teal": "376F6F",
+        "Rose": "CE978F", "Violet": "72516C"}),
+    ("Hide", "hide", 73, .66, 0, 1, {
+        "Saddle": "E3C9AF", "Tobacco": "886959", "Black": "49566B", "Oxblood": "BD645F"}),
+    ("China", "slip", 67, .41, 0, .94, {
+        "Bone": "EFECE5", "Jade": "7CACA3", "Cobalt": "384F77", "Ink": "353537",
+        "Ochre": "CE8946", "Coral": "B94437"}),
+    ("Paper", "washi", 101, .28, 0, 1, {
+        "Kraft": "C8A475", "Teal": "438186", "Carbon": "3D3C3C", "Ruby": "A24338",
+        "Saffron": "E8B552"}),
+    ("Organic", "slip", 48, .68, 0, 1.9, {
+        "Pale": "E8C89A", "Gold": "EA983A", "Green": "758B41", "Rouge": "CA4735",
+        "Brown": "865035", "Blush": "E38A73", "Violet": "533855"}),
+):
+    for label, rgb in swatches.items():
+        FINISHES[family+"."+label] = surface(tile, pitch, relief, rgb, metal, min(rough, 1))
+
+FINISHES.update({
+    "Glass.Bottle": Finish("20473D", .24, .138, "lacquer", "lacquer-n", .12, 68, "slip-mr"),
+    "Glass.Milk": Finish("D3D4BB", .135, .58, "slip", "slip-n", .09, 50, "slip-mr"),
+    "Glass.Amber": Finish("7F421A", .24, .54, "lacquer", "lacquer-n", .16, 58, "slip-mr"),
+    "Glass.Smoke": Finish("3F505A", .31, .54, "lacquer", "lacquer-n", .095, 72, "slip-mr"),
+    "Glass.Mirror": Finish("ABB7BA", .93, .31, "lacquer", "lacquer-n", .08, 93, "slip-mr"),
+    "Stone.Basalt": surface("damp-clay", 90, .79, "96ABBF"),
+    "Stone.Lime": surface("washi", 153, 1.15, "BBBDBA"),
+    "Metal.Copper": Finish("DB8F68", .92, 1, "nickel", "nickel-n", .54, 37, "nickel-mr"),
+    "Light.Phosphor": Finish("79C8A4", .19, .31),
+    "Light.Amber": Finish("F5B15A", .1, .29),
+})
+
+FINISHES["Print.Stencil"] = surface("stencil", 0, .41, metal=.46)

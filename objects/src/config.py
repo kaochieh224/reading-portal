@@ -26,10 +26,10 @@ TRI_LIMIT = (15000, 3000, 400)
 BYTE_TARGET = 600_000
 IMAGE_LIMIT = 1_000_000
 # Source noise is evaluated at a fixed resolution before resampling for the GPU.
-MAP_SIZE = {"default": (256, 256), "craquele": (1024, 256),
+MAP_SIZE = {"default": (256, 256), "stencil": (512, 512), "craquele": (1024, 256),
             "washi": (512, 512), "washi-stained": (512, 512), "kozo": (512, 512),
             "crosshatch": (1024, 64), "scale": (2048, 128)}
-BYTE_TOTAL = 150_000_000
+BYTE_TOTAL = 250_000_000
 PACK_DIRECTIONS = True  # KHR_mesh_quantization, normal + tangent only; positions stay float32
 POSITION_EPS_M = 0.000002
 CONTACT_EPS_MM = 0.012

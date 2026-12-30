@@ -1,6 +1,21 @@
-# 象徵物件樣品驗收紀錄
+# 象徵物件製作紀錄
 
-2026-12-30 完成 3 件樣品。[清單](objects.json) 只有這 3 筆，狀態都是 `passed`。模型與 `why.txt` 放在各自的作品 ID 資料夾。網站載入方式見 [README.md](README.md)。
+本期依 [清單](objects.json) 製作 386 部電影、19 部紀錄片。書籍暫停，保留玫瑰。已通過 30/406 件（電影 28/386、紀錄片 1/19、玫瑰 1 件），尚有 376 件待驗收。批次與列序見 [batches](src/batches/__init__.py)。
+
+| 批次 | 驗收圖 | 件數 | 實際檢查與修正 |
+| --- | --- | ---: | --- |
+| 01 未來科技 | [逐列看完七欄](qa/batch-01.jpg) | 27 | 補手輪、碟煞與測試儀底板，修正木球銘牌遮字、耳機底圈、線尾、聽筒接縫與幼苗朝向。同鏡位複看。 |
+<!-- batches -->
+
+## 接續製作
+
+以 `python objects/check.py --inventory` 查狀態。每批先用 `python -B objects/src/studio.py --batch 01 --make --publish --render` 建模、檢查及算圖，再用有 Pillow 的 Python 執行 `objects/src/boards.py 01`。只重做某幾列時，在前一條指令加上 `--ids 2 5` 等列號，全批再排一次圖。中間圖和固定鏡位留在 `objects/.work/`。
+
+看完該批七欄、檢查需要修正的部位後，執行 `python objects/check.py --batch 01 --approve`。審核前可用 `--built` 試驗。已簽核的批次用 `python objects/check.py --batch 01` 複查。最後執行 `python objects/check.py --complete`。第 16 批須等電影全數通過才建模。
+
+## 樣品原始紀錄
+
+2026-12-30 完成 3 件樣品，原驗收圖與模型保留不動。模型與 `why.txt` 放在各自的作品 ID 資料夾。網站載入方式見 [README.md](README.md)。
 
 | 作品與驗收圖 | ID | 近景寬 × 高 × 深（毫米） | LOD0 | LOD1 | LOD2 | GLB 位元組 |
 | --- | --- | --- | ---: | ---: | ---: | ---: |
@@ -45,4 +60,3 @@ python -B objects/src/plates.py
 
 `studio.py` 用 Blender 背景模式和原廠設定啟動 Cycles，使用 CPU 的四個執行緒。中間算圖只留在 `objects/.work/`。若本機沒有當時的 `.work/draft/` 草稿，排圖程式會保留現有的 `qa/revision.jpg`。
 
-重新製作後，逐張看完驗收圖才執行 `python objects/check.py --approve` 更新紀錄與狀態。平時用 `python objects/check.py` 複查即可。這一輪到三件樣品為止。

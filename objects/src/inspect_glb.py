@@ -74,7 +74,7 @@ class Glb:
         require(len(used) == len(doc["images"]), "Unused or embedded texture")
         return names, used
 
-    def levels(self):
+    def levels(self, *, enforce_limit=True):
         doc = self.doc
         require([n["name"] for n in doc["nodes"]] == list(LODS), "Unexpected LOD names")
         require([s["name"] for s in doc["scenes"]] == list(SCENES), "Unexpected scene names")
@@ -109,7 +109,7 @@ class Glb:
                     n = cross(sub(b, a), sub(c, a))
                     require(all(dot(n, normals[idx]) > 0 for idx in face), "Inverted corner normal")
                     tris.append((a, b, c))
-            require(0 < len(tris) <= TRI_LIMIT[i], f"{LODS[i]} over budget: {len(tris)}")
+            require(0 < len(tris) and (not enforce_limit or len(tris) <= TRI_LIMIT[i]), f"{LODS[i]} over budget: {len(tris)}")
             yield tris
         require(referenced == {m["name"] for m in doc["materials"]}, "Unused material")
 
