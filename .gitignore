@@ -1,17 +1,37 @@
-# 海報與書封不進版本紀錄
-poster*
-cover*
-images.json
+# 規則見 CONTRIBUTING.md 第 7 點
 
-# 金鑰與暫存
-.env*
-*.key
-*.pem
-__pycache__/
-*.bak-*
-backups/
-node_modules/
-.DS_Store
+# 海報與書封圖片，以及圖集座標表
+poster*.jpg
+poster*.jpeg
+poster*.png
+poster*.webp
+cover*.jpg
+cover*.jpeg
+cover*.png
+cover*.webp
+images.json
 
 # Notion 原始清單不公開
 /data/
+
+# 金鑰
+.env*
+*.pem
+*.key
+
+# Blender 備份與算圖中間檔
+*.blend[0-9]*
+*.blend@
+*.exr
+render_tmp/
+
+# 暫存與備份
+tmp/
+*.tmp
+*.log
+*~
+*.bak*
+backups/
+__pycache__/
+node_modules/
+.DS_Store
