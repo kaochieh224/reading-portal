@@ -339,3 +339,8 @@ FINISHES["Stone.Classroom"]=surface("slip",585,.41,"3F534B",0,.79)
 FINISHES["Skin.Cetacean"]=surface("peel",761,.64,"69727C",0,.96)
 FINISHES["Skin.Fleck"]=surface("peel",644,.59,"A9A89E",0,.88)
 FINISHES["Pigment.Cobalt"]=surface("slip",38,.45,"21478D",0,.46)
+
+FINISHES["Cloth.Ranch"]=surface("flannel",119,.83,"E8DFD3")
+FINISHES["Skin.Down"]=Finish("F2C093",0,1,"peel","velvet-n",.43,81,"velvet-mr")
+FINISHES["Paint.Claret"]=surface("lacquer",1331,.61,"633132",.48)
+FINISHES["Glass.Tinted"]=Finish("424D50",.39,.61,"","slip-n",.13,610,"slip-mr")

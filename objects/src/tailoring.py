@@ -134,3 +134,22 @@ def channel(p,outline,levels,mat,inside,rim,steps=(6,3,1),fillet=2):
         face.mat=inside
     return part,row
 
+
+def garment(p,mat,stations,n=(26,13,6),steps=(3,2,1),fold=.051,phase=0,base=False):
+    """Draped fabric around a form. Each station is y, centre x/z, and half width/depth."""
+    sections=[]
+    cols=p.count(n)
+    for y,x,z,w,d in loft_spline(stations,p.count(steps)):
+        ring=[]
+        for j in range(cols):
+            a=TAU*j/cols
+            wave=phase+.0035*y+5*a
+            t=fold*(sin(wave)+.74*cos(8*a+.016*y)+.61*sin(.028*y+2*a))
+            dy=(1.6*sin(6*a)+.9*cos(3*a+.01*y))*d*fold
+            ring.append((x+w*sin(a)*(1+.48*t),max(0,y+dy) if base else y+dy,
+                         z+d*cos(a)*(1+t)+.45*t*d))
+        sections.append(ring)
+    item=star_caps(p.loft(mat,sections,crease=69))
+    mottled(item,lambda x,y,z:.29+.23*cos(x*.029+y*.004)+.16*sin(y*.035+z*.013),(.6,.53,.46))
+    return item
+

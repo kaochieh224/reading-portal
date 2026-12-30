@@ -6984,275 +6984,811 @@
     "object": "旅館櫃檯登記簿",
     "why": "在禁止墮胎的羅馬尼亞，兩名女大學生得先設法租到一間不受打擾的旅館房間。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.46,
+      0.040215,
+      0.297
+    ],
+    "tris": [
+      8842,
+      1768,
+      164
+    ],
+    "materials": [
+      "Cloth.Olive",
+      "Hide.Black",
+      "Hide.Saddle",
+      "Hide.Porter",
+      "Paper.Aged",
+      "Paper.Cut",
+      "Pigment.Print",
+      "Paper.Carbon",
+      "Enamel.Carbon",
+      "Paint.Midnight",
+      "Paper.Tide",
+      "Resin.Moulded",
+      "Alloy.Tin",
+      "Alloy.Pitted",
+      "Alloy.OldNickel",
+      "Alloy.Zinc",
+      "Paper.Ruby"
+    ],
     "seed": 3290870485,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "5d5f249c",
     "object": "擠出藍色顏料的軟管",
     "why": "女孩在街頭一眼記住畫家的一頭藍髮，那抹藍也跟著進了兩人的日子。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.1635091,
+      0.02927,
+      0.0443099
+    ],
+    "tris": [
+      7904,
+      1626,
+      198
+    ],
+    "materials": [
+      "Alloy.Tin",
+      "Paper.Return",
+      "Pigment.Cobalt",
+      "Enamel.Carbon",
+      "Alloy.Pitted"
+    ],
     "seed": 1566516380,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "b3cd381b",
     "object": "套在一起的兩件襯衫",
     "why": "衣櫃裡一件襯衫抱著另一件，衣服上還留著兩人在山上打鬧時的血跡。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.673997,
+      0.8624037,
+      0.2211583
+    ],
+    "tris": [
+      10814,
+      2918,
+      326
+    ],
+    "materials": [
+      "Cloth.Ranch",
+      "Cloth.Indigo",
+      "Cloth.Night",
+      "Cloth.Warp",
+      "Hide.Raw",
+      "Alloy.Pitted",
+      "Cloth.Soft",
+      "Cloth.Canvas",
+      "Pigment.Print",
+      "Alloy.Foxed",
+      "Timber.Birch"
+    ],
     "seed": 3016570907,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "dc6903d4",
     "object": "夏日水蜜桃",
     "why": "一顆熟透的桃子讓艾里歐藏不住慾望，也讓他在奧利佛面前露出難為情的一面。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.0947109,
+      0.0824502,
+      0.0799653
+    ],
+    "tris": [
+      7816,
+      2130,
+      378
+    ],
+    "materials": [
+      "Skin.Down",
+      "Bark.Twig",
+      "Flora.Leaf",
+      "Flora.Margin",
+      "Flora.Vein",
+      "Skin.RussetEye"
+    ],
     "seed": 3697869780,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "dbd6700a",
     "object": "百貨公司櫃檯的皮手套",
     "why": "卡蘿把手套留在玩具櫃檯，年輕店員寄還手套，兩人才又有了見面的機會。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.1908494,
+      0.0306955,
+      0.2731099
+    ],
+    "tris": [
+      8564,
+      2276,
+      320
+    ],
+    "materials": [
+      "Hide.Oxblood",
+      "Hide.Tobacco",
+      "Hide.Saddle",
+      "Hide.Lining",
+      "Hide.Charred",
+      "Hide.Pullup",
+      "Alloy.OldNickel",
+      "Hide.Nap"
+    ],
     "seed": 3688263690,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "144e6c01",
     "object": "翻開的塔羅牌",
     "why": "等待檢查報告的歌手先去算命，牌一翻開，她更擔心剩下的時間。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.2115975,
+      0.00426,
+      0.1509347
+    ],
+    "tris": [
+      7184,
+      960,
+      120
+    ],
+    "materials": [
+      "Paper.Tide",
+      "Enamel.Carbon",
+      "Paper.Teal",
+      "Paint.Ochre",
+      "Hide.Raw",
+      "Pigment.Print",
+      "Paper.Kraft",
+      "Paper.Ruby",
+      "Paint.Cream"
+    ],
     "seed": 340683777,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "c4ceac3c",
     "object": "秋日庭院的耙子",
     "why": "白人主婦和黑人園丁在院子裡聊得投緣，鄰居卻容不下他們走在一起。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.5642296,
+      1.537,
+      0.0737689
+    ],
+    "tris": [
+      6704,
+      1348,
+      312
+    ],
+    "materials": [
+      "Timber.Handle",
+      "Alloy.Pipe",
+      "Oxide.Crust",
+      "Alloy.Pitted",
+      "Alloy.File",
+      "Steel.Blue",
+      "Alloy.Foxed",
+      "Oxide.Wash",
+      "Hide.Tobacco",
+      "Flora.Wilt",
+      "Flora.Vein",
+      "Timber.Husk",
+      "Alloy.Tin",
+      "Wax.Thread"
+    ],
     "seed": 3301878844,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "0aa1fccb",
     "object": "手持擴音器",
     "why": "米爾克從卡斯楚街頭向人群喊話，邀請同志一起站出來爭取權利。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.3521252,
+      0.304,
+      0.3058656
+    ],
+    "tris": [
+      7304,
+      2032,
+      264
+    ],
+    "materials": [
+      "Paint.Midnight",
+      "Paint.Cream",
+      "Rubber.Soot",
+      "Paint.Ivory",
+      "Paint.Fog",
+      "Alloy.Woven",
+      "Paint.Havana",
+      "Metal.Dull",
+      "Paint.Garnet",
+      "Steel.Cast",
+      "Alloy.Pitted",
+      "Cloth.Strap",
+      "Rubber.Case",
+      "Resin.Polish",
+      "Clay.Chip"
+    ],
     "seed": 178388171,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "27a809f5",
     "object": "門口的彩繩",
     "why": "女人在院門前拉起一道繩子，宣告跑來求助的女孩在她家受保護，誰也不能帶走。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      1.2304325,
+      0.9250715,
+      0.2053462
+    ],
+    "tris": [
+      9802,
+      2056,
+      164
+    ],
+    "materials": [
+      "Bark.Oak",
+      "Cloth.Wine",
+      "Cloth.Straw",
+      "Cloth.Indigo",
+      "Cloth.Jute"
+    ],
     "seed": 665324021,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "538df7bf",
     "object": "沙灘上的小浪板",
     "why": "男孩在海邊學游泳，得先相信托著自己後背的胡安，才能放心讓海水把人浮起來。",
     "confidence": "low",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.6442589,
+      0.13,
+      0.993
+    ],
+    "tris": [
+      7824,
+      1906,
+      296
+    ],
+    "materials": [
+      "Rubber.Case",
+      "Paint.Midnight",
+      "Cloth.Teal",
+      "Resin.Moulded",
+      "Rubber.Fretted",
+      "Cloth.Night",
+      "Enamel.Carbon",
+      "Hide.Charred",
+      "Hide.Saddle",
+      "Cloth.Binding",
+      "Paint.Fog",
+      "Rubber.Soot",
+      "Mineral.Salt",
+      "Cloth.Warp"
+    ],
     "seed": 1401812927,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "c01ab4fb",
     "object": "騎士的斷劍",
     "why": "一名遭到王國通緝的騎士和會變身的少女結伴，劍指向的敵人也跟著換了邊。",
     "confidence": "low",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.626967,
+      0.0518385,
+      0.307
+    ],
+    "tris": [
+      7012,
+      1668,
+      244
+    ],
+    "materials": [
+      "Steel.Blue",
+      "Alloy.OldNickel",
+      "Hide.Charred",
+      "Alloy.Pitted",
+      "Hide.Tobacco",
+      "Hide.Nap",
+      "Alloy.Foxed",
+      "Alloy.Tempered",
+      "Alloy.File",
+      "Alloy.Blackened"
+    ],
     "seed": 3222975739,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "71c76046",
     "object": "藏在背包裡的鴨舌帽",
     "why": "少女在外頭穿自己喜歡的衣服，回家前又得換成母親能接受的模樣。",
     "confidence": "low",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.359,
+      0.4775,
+      0.3738349
+    ],
+    "tris": [
+      8962,
+      1956,
+      346
+    ],
+    "materials": [
+      "Hide.Porter",
+      "Hide.Saddle",
+      "Cloth.Olive",
+      "Cloth.Night",
+      "Cloth.Wine",
+      "Hide.Oxblood",
+      "Alloy.Blackened",
+      "Cloth.Strap",
+      "Hide.Tobacco",
+      "Alloy.Zinc",
+      "Metal.BlackOxide",
+      "Wax.Thread",
+      "Cloth.Plum"
+    ],
     "seed": 1908891718,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "e52b7d93",
     "object": "舞會裁判評分牌",
     "why": "紐約地下舞會的參賽者走過評審席，台上的幾步路得靠台下長久的練習。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.2939281,
+      0.469,
+      0.0401372
+    ],
+    "tris": [
+      6288,
+      1092,
+      240
+    ],
+    "materials": [
+      "Timber.Birch",
+      "Timber.Ply",
+      "Pigment.Print",
+      "Paper.Tide",
+      "Enamel.Carbon",
+      "Paint.Ochre",
+      "Hide.Porter",
+      "Alloy.Bare",
+      "Metal.BlackOxide",
+      "Cloth.Strap",
+      "Cloth.FeltWorn",
+      "Paper.Ivory",
+      "Timber.Scrape"
+    ],
     "seed": 3844832659,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "b672a156",
     "object": "空氣濾淨機",
     "why": "郊區主婦愈來愈受不了日常氣味，連在自己家裡呼吸都讓她不安。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.355,
+      0.47271,
+      0.3721811
+    ],
+    "tris": [
+      6952,
+      1516,
+      224
+    ],
+    "materials": [
+      "Rubber.Fretted",
+      "Steel.Blue",
+      "Resin.Moulded",
+      "Paint.SageMilk",
+      "Paint.Cream",
+      "Steel.Cast",
+      "Alloy.Woven",
+      "Resin.Polish",
+      "Paint.Havana",
+      "Alloy.File",
+      "Glass.Signal",
+      "Steel.Worn",
+      "Metal.BlackOxide",
+      "Enamel.Carbon",
+      "Alloy.Pitted"
+    ],
     "seed": 3060965718,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "eb21c183",
     "object": "闔上的筆記型電腦",
     "why": "布蘭登習慣在螢幕前獨處，妹妹突然搬來，他再也藏不住自己的生活。",
     "confidence": "low",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.325135,
+      0.0271512,
+      0.223955
+    ],
+    "tris": [
+      6420,
+      1012,
+      128
+    ],
+    "materials": [
+      "Rubber.Fretted",
+      "Steel.Blue",
+      "Metal.Grey",
+      "Resin.Polish",
+      "Metal.Dull",
+      "Alloy.File",
+      "Resin.Smoke",
+      "Light.Phosphor",
+      "Alloy.OldNickel",
+      "Resin.Moulded",
+      "Alloy.Woven",
+      "Alloy.Tin",
+      "Enamel.Carbon",
+      "Alloy.Blackened",
+      "Alloy.Pitted",
+      "Metal.BlackOxide",
+      "Dust.Seam"
+    ],
     "seed": 3944857987,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "11392a42",
     "object": "劍道護面",
     "why": "面罩遮住練劍人的臉，讓人想起《禁色》裡藏在武士規矩下的愛慕。",
     "confidence": "low",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.3715381,
+      0.36251,
+      0.2660875
+    ],
+    "tris": [
+      9760,
+      2492,
+      224
+    ],
+    "materials": [
+      "Cloth.Night",
+      "Cloth.Indigo",
+      "Hide.Oxblood",
+      "Hide.Black",
+      "Paint.Garnet",
+      "Alloy.OldNickel",
+      "Alloy.Pitted",
+      "Cloth.Warp",
+      "Cloth.Binding"
+    ],
     "seed": 288959042,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "ea931e05",
     "object": "車內遮陽板鏡",
     "why": "鏡頭留在德黑蘭的一輛車裡，女駕駛和不同乘客談起婚姻、離婚和信仰。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.462,
+      0.241,
+      0.122
+    ],
+    "tris": [
+      6140,
+      864,
+      140
+    ],
+    "materials": [
+      "Cloth.Duck",
+      "Steel.Cast",
+      "Paint.Havana",
+      "Glass.Silvered",
+      "Resin.Moulded",
+      "Alloy.Tin",
+      "Alloy.OldNickel",
+      "Paint.Cream",
+      "Cloth.Warp",
+      "Alloy.Pitted",
+      "Resin.Polish",
+      "Resin.Smoke",
+      "Paint.Peach",
+      "Paper.Tide",
+      "Metal.BlackOxide",
+      "Wax.Thread"
+    ],
     "seed": 3935510021,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "40b6725d",
     "object": "兔籠飼料碗",
     "why": "安妮女王養著一群兔子，每一隻都讓她想起曾經失去的孩子。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.2033707,
+      0.0811129,
+      0.2032214
+    ],
+    "tris": [
+      8640,
+      2294,
+      276
+    ],
+    "materials": [
+      "Clay.Foot",
+      "China.Bone",
+      "China.Cobalt",
+      "Clay.Bisque",
+      "Earth.Bark",
+      "Timber.Husk",
+      "Flora.Bast",
+      "Cloth.Warp",
+      "Pigment.Green",
+      "Flora.Vein",
+      "Flora.Leaf",
+      "Flora.Margin",
+      "Skin.Golden",
+      "Skin.Orange"
+    ],
     "seed": 1085698653,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "62646294",
     "object": "金屬指套",
     "why": "女僕把指套伸進小姐嘴裡，替她磨平一顆刮傷口腔的尖牙。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.02084,
+      0.021625,
+      0.02084
+    ],
+    "tris": [
+      12298,
+      2404,
+      266
+    ],
+    "materials": [
+      "Alloy.Pitted",
+      "Alloy.Blackened",
+      "Alloy.OldNickel",
+      "Alloy.Bare",
+      "Alloy.File",
+      "Alloy.Foxed",
+      "Alloy.Tin"
+    ],
     "seed": 1650746004,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "b905dbcc",
     "object": "凹陷的汽車保險桿",
     "why": "女子開車撞上什麼東西，事後愈多人替她善後，愈難弄清路上發生過什麼。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      1.8028633,
+      0.2974949,
+      0.446983
+    ],
+    "tris": [
+      11324,
+      2012,
+      312
+    ],
+    "materials": [
+      "Paint.Petrol",
+      "Alloy.Pitted",
+      "Steel.Cast",
+      "Metal.Satin",
+      "Alloy.Foxed",
+      "Alloy.Blackened",
+      "Alloy.OldNickel",
+      "Rubber.Soot",
+      "Resin.Smoke",
+      "Alloy.Tin",
+      "Metal.BlackOxide",
+      "Rubber.Case",
+      "Glass.Amber",
+      "Oxide.Crust",
+      "Alloy.Zinc",
+      "Alloy.File",
+      "Paint.Sienna",
+      "Steel.Worn"
+    ],
     "seed": 3104168908,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "eb06bd0d",
     "object": "捐精樣本杯",
     "why": "姊弟決定去找當年捐精的男子，兩位媽媽也得重新想想這個家能讓他走多近。",
     "confidence": "low",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.0620758,
+      0.075,
+      0.0620125
+    ],
+    "tris": [
+      7364,
+      1826,
+      144
+    ],
+    "materials": [
+      "Crystal.Flint",
+      "Paint.Forest",
+      "Paint.SageMilk",
+      "Paint.Cream",
+      "Paper.Return",
+      "Paper.Cut",
+      "Paint.Midnight",
+      "Paper.Teal",
+      "Paper.Ruby"
+    ],
     "seed": 3943087373,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "5efdf9c5",
     "object": "海灘上的方形鋼琴",
     "why": "不開口說話的艾達被迫把鋼琴留在海灘上，為了再彈琴，她得和鄰居談條件。",
     "confidence": "low",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      1.597,
+      0.9113117,
+      0.7345129
+    ],
+    "tris": [
+      6580,
+      2464,
+      244
+    ],
+    "materials": [
+      "Alloy.Foxed",
+      "Timber.Handle",
+      "Timber.Fingerboard",
+      "Timber.Salt",
+      "Timber.Violin",
+      "Timber.Ash",
+      "Timber.Walnut",
+      "Timber.Oiled",
+      "Timber.Ebony",
+      "Alloy.Patina",
+      "Paper.Cut",
+      "Hide.Raw",
+      "Alloy.Pitted",
+      "Timber.Plank",
+      "Alloy.Tin",
+      "Metal.BlackOxide",
+      "Dust.Seam",
+      "Timber.Scrape",
+      "China.Bone"
+    ],
     "seed": 1593702853,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "64aa4821",
     "object": "廂型車滑門",
     "why": "女子開車在蘇格蘭街上尋找獨行男子，幾句搭訕就讓人跟著她上了車。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      1.423901,
+      1.6621049,
+      0.3332803
+    ],
+    "tris": [
+      6108,
+      1208,
+      268
+    ],
+    "materials": [
+      "Alloy.Pitted",
+      "Steel.Cast",
+      "Paint.Claret",
+      "Rubber.Soot",
+      "Glass.Tinted",
+      "Paint.Asphalt",
+      "Rubber.Case",
+      "Hide.Black",
+      "Hide.Saddle",
+      "Alloy.Blackened",
+      "Resin.Moulded",
+      "Cloth.Grille",
+      "Alloy.Zinc",
+      "Alloy.Pipe",
+      "Metal.Satin",
+      "Steel.Rust",
+      "Alloy.File",
+      "Metal.BlackOxide",
+      "Alloy.Bare",
+      "Oxide.Wash",
+      "Alloy.Foxed"
+    ],
     "seed": 1688881185,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "aaeeface",
     "object": "移民文件袋",
     "why": "妻子想帶女兒出國，丈夫要留下來照顧失智的父親，一家人的行李就此卡在門口。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.264,
+      0.03002,
+      0.3491337
+    ],
+    "tris": [
+      7836,
+      1504,
+      280
+    ],
+    "materials": [
+      "Paper.Kraft",
+      "Paper.Cut",
+      "Paper.Teal",
+      "Paper.Return",
+      "Paper.Tide",
+      "Paper.Ruby",
+      "Alloy.Foxed",
+      "Hide.Charred",
+      "Twine.Crimson",
+      "Paint.Midnight",
+      "Enamel.Carbon",
+      "Paint.Oxide"
+    ],
     "seed": 2867788494,
-    "status": "concept"
+    "status": "built"
   },
   {
     "id": "e2ab7212",
     "object": "藏在牆裡的鐵皮糖果盒",
     "why": "艾蜜莉拆開浴室鬆動的磁磚，找到了上一個住戶小時候藏起來的寶貝。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.1926856,
+      0.1612195,
+      0.1554602
+    ],
+    "tris": [
+      6898,
+      1196,
+      260
+    ],
+    "materials": [
+      "Alloy.Foxed",
+      "Paint.English",
+      "Alloy.Tin",
+      "Oxide.Crust",
+      "Paint.Cream",
+      "Steel.Cast",
+      "Paint.Garnet",
+      "Paper.Tide",
+      "Paint.Ochre",
+      "Crystal.Optical",
+      "Pigment.Cobalt",
+      "Light.Amber",
+      "Glass.Tinted",
+      "Rubber.Fretted"
+    ],
     "seed": 3802886674,
-    "status": "concept"
+    "status": "built"
   },
   {
     "id": "1d0e9702",

@@ -470,6 +470,25 @@ def roast():
     pbr("roast",pigment,z*7+.074*N(431),.74-.22*z+.03*N(36),intensity=1.2)
 
 
+def flannel():
+    """Warp-faced plaid where the dark bands overlap. The pale yarn has pilled."""
+    x,y,N=layers()
+    p=N(6)*.0014+.0009*N(34)
+    q=N(8)*.0019+.0008*N(26)
+    grain=N(512)
+    def yarn(c):
+        v=np.abs((c*2)%1-.5)
+        return .56*ramp(.32,.331,v)+.21*(1-ramp(.066,.078,v))+.43*(1-ramp(.009,.015,np.abs(v-.247)))
+    a,b=yarn(x+p),yarn(y+q)
+    twill=.5+.5*np.sin(TAU*(x+y)*76)
+    weft=(np.sin(TAU*106*x)*twill+np.sin(TAU*106*y)*(1-twill))
+    dye=light((190,154,106),.96+.069*weft+.043*N(33)+.071*grain)
+    dye=mix(dye,(68,55,49),np.minimum(1,(.51+.38*twill)*a+(.89-.38*twill)*b))
+    red=np.maximum(1-ramp(.01,.019,np.abs((x*2)%1-.56)),1-ramp(.01,.019,np.abs((y*2)%1-.56)))
+    dye=mix(dye,(123,61,43),red*.75)
+    pbr("flannel",dye,.28*weft+.23*grain-.17*(a+b),.84+.049*N(50)+.04*grain,intensity=.49)
+
+
 if __name__=="__main__":
     stock()
     skins()
@@ -486,3 +505,4 @@ if __name__=="__main__":
     press()
     opal()
     roast()
+    flannel()
