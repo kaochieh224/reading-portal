@@ -344,3 +344,19 @@ FINISHES["Cloth.Ranch"]=surface("flannel",119,.83,"E8DFD3")
 FINISHES["Skin.Down"]=Finish("F2C093",0,1,"peel","velvet-n",.43,81,"velvet-mr")
 FINISHES["Paint.Claret"]=surface("lacquer",1331,.61,"633132",.48)
 FINISHES["Glass.Tinted"]=Finish("424D50",.39,.61,"","slip-n",.13,610,"slip-mr")
+FINISHES["Film.Refuse"]=Finish("2B2C2D",.015,.93,"","lacquer-n",.68,228,"slip-mr")
+FINISHES["Liquid.Malt"]=Finish("CB7E3E",0,.112)
+OPTICAL["Liquid.Malt"]={
+    "KHR_materials_ior":{"ior":1.36},
+    "KHR_materials_transmission":{"transmissionFactor":.85},
+    "KHR_materials_volume":{"thicknessFactor":.031,"attenuationDistance":.038,
+        "attenuationColor":[.94,.47,.16]}
+}
+FINISHES["Ice.Clear"]=Finish("DFE9E9",0,.21,"","peel-n",.17,61)
+OPTICAL["Ice.Clear"]={
+    "KHR_materials_ior":{"ior":1.31},
+    "KHR_materials_transmission":{"transmissionFactor":.78},
+    "KHR_materials_volume":{"thicknessFactor":.024,"attenuationDistance":.062,
+        "attenuationColor":[.75,.90,.91]}
+}
+FINISHES["Vinyl.Groove"]=Finish("202024",.24,.38,"","slip-n",.07,280,"slip-mr")

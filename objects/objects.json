@@ -7735,9 +7735,9 @@
       0.3491337
     ],
     "tris": [
-      7836,
-      1504,
-      280
+      7992,
+      1532,
+      292
     ],
     "materials": [
       "Paper.Kraft",
@@ -7751,10 +7751,11 @@
       "Twine.Crimson",
       "Paint.Midnight",
       "Enamel.Carbon",
-      "Paint.Oxide"
+      "Paint.Oxide",
+      "Paper.Carbon"
     ],
     "seed": 2867788494,
-    "status": "built"
+    "status": "passed"
   },
   {
     "id": "e2ab7212",
@@ -7788,315 +7789,958 @@
       "Rubber.Fretted"
     ],
     "seed": 3802886674,
-    "status": "built"
+    "status": "passed"
   },
   {
     "id": "1d0e9702",
     "object": "藤背輪椅",
     "why": "妻子中風後，丈夫在兩人住了多年的公寓裡，學著扶她從床上移到輪椅上。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.642,
+      0.932,
+      0.9761557
+    ],
+    "tris": [
+      8864,
+      1788,
+      384
+    ],
+    "materials": [
+      "Hide.Black",
+      "Hide.Tobacco",
+      "Hide.Saddle",
+      "Rubber.Fretted",
+      "Alloy.Pipe",
+      "Alloy.OldNickel",
+      "Alloy.Pitted",
+      "Alloy.File",
+      "Hide.Nap",
+      "Timber.Handle",
+      "Cloth.Warp",
+      "Cloth.Jute",
+      "Cloth.Grille",
+      "Steel.Worn"
+    ],
     "seed": 487495426,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "27e91c5c",
     "object": "閣樓窗框",
     "why": "丈夫倒在雪地裡，法庭上每個人都試著從樓上的窗戶還原他墜落的那一刻。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      1.367,
+      1.498,
+      0.5256154
+    ],
+    "tris": [
+      10208,
+      1472,
+      252
+    ],
+    "materials": [
+      "Timber.Salt",
+      "Timber.Ash",
+      "Timber.Beam",
+      "Timber.Plank",
+      "Timber.Oak",
+      "Crystal.Optical",
+      "Timber.Birch",
+      "Timber.Handle",
+      "Alloy.Pitted",
+      "Alloy.Foxed",
+      "Alloy.Blackened",
+      "Alloy.Tin",
+      "Metal.BlackOxide",
+      "Timber.Scrape",
+      "Alloy.OldNickel",
+      "Mineral.Frost"
+    ],
     "seed": 669588572,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "4bd8f4b5",
     "object": "喜劇俱樂部高腳凳",
     "why": "替別人寫笑話的年輕人，碰上自己的感情難題時也得向老前輩討主意。",
     "confidence": "low",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.4062059,
+      0.88,
+      0.4118
+    ],
+    "tris": [
+      10582,
+      2382,
+      392
+    ],
+    "materials": [
+      "Rubber.Fretted",
+      "Alloy.Blackened",
+      "Alloy.Foxed",
+      "Alloy.Pitted",
+      "Metal.BlackOxide",
+      "Alloy.Pipe",
+      "Alloy.OldNickel",
+      "Timber.Ply",
+      "Hide.Oxblood",
+      "Hide.Charred",
+      "Hide.Nap",
+      "Metal.Grey",
+      "Alloy.Woven",
+      "Resin.Polish",
+      "Rubber.Soot",
+      "Alloy.File"
+    ],
     "seed": 1272509621,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "a6bb224f",
     "object": "咖啡館雙人小桌",
     "why": "九年前在火車上相識的兩人在巴黎重逢，趁班機起飛前坐下喝咖啡、沿街散步。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.7049655,
+      0.83688,
+      0.7046311
+    ],
+    "tris": [
+      9478,
+      2328,
+      334
+    ],
+    "materials": [
+      "Alloy.Blackened",
+      "Alloy.Foxed",
+      "Alloy.Pitted",
+      "Stone.Tuff",
+      "Alloy.OldNickel",
+      "China.Bone",
+      "Organic.Roast",
+      "China.Cobalt",
+      "Metal.Grey",
+      "Alloy.File",
+      "Oxide.Wash",
+      "Stone.Chalk"
+    ],
     "seed": 2797281871,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "e67426fc",
     "object": "畫滿身高刻度的門框",
     "why": "梅森跟著家人搬了好幾次家，銀幕上每長高一截，演員也真的長大了一點。",
     "confidence": "low",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      1.139,
+      2.1745,
+      0.2195
+    ],
+    "tris": [
+      8440,
+      764,
+      108
+    ],
+    "materials": [
+      "Timber.Birch",
+      "Timber.Ash",
+      "Paint.Cream",
+      "Steel.Cast",
+      "Paint.SageMilk",
+      "Timber.Maple",
+      "Alloy.Tin",
+      "Metal.BlackOxide",
+      "Alloy.Foxed",
+      "Alloy.OldNickel",
+      "Oxide.Crust",
+      "Timber.Scrape",
+      "Alloy.Pitted",
+      "Hide.Charred",
+      "Paper.Carbon",
+      "Pigment.Print",
+      "Paint.Midnight"
+    ],
     "seed": 3866371836,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "3433b8cc",
     "object": "試穿中的伴娘裙",
     "why": "伴娘們相約試禮服，午餐惹出的腸胃不適卻在高級禮服店裡一起發作。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.8977413,
+      1.5506474,
+      0.5629451
+    ],
+    "tris": [
+      10088,
+      2344,
+      384
+    ],
+    "materials": [
+      "Cloth.Plum",
+      "Cloth.Rose",
+      "Timber.Handle",
+      "Alloy.OldNickel",
+      "China.Bone"
+    ],
     "seed": 875804876,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "644c8c5d",
     "object": "鳳梨罐頭",
     "why": "失戀的警察每天買一罐五月一日到期的鳳梨，想替這段感情也訂個期限。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.0884358,
+      0.103,
+      0.0886616
+    ],
+    "tris": [
+      8812,
+      2824,
+      150
+    ],
+    "materials": [
+      "Alloy.OldNickel",
+      "Alloy.Tin",
+      "Paper.Tide",
+      "Alloy.Pitted",
+      "Paint.English",
+      "Alloy.File",
+      "Alloy.Foxed",
+      "Paint.Ochre",
+      "Paint.Havana",
+      "Enamel.Carbon",
+      "Oxide.Crust"
+    ],
     "seed": 1682738269,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "5af265ab",
     "object": "消除記憶的電極帽",
     "why": "喬爾躺著接受記憶清除，直到共同回憶一段段消失，才發現自己捨不得。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.333,
+      0.1479759,
+      0.2815327
+    ],
+    "tris": [
+      9592,
+      2518,
+      274
+    ],
+    "materials": [
+      "Cloth.Night",
+      "Cloth.Duck",
+      "Hide.Black",
+      "Resin.Polish",
+      "Rubber.Soot",
+      "Rubber.Case",
+      "Alloy.Tin",
+      "Cloth.Melon",
+      "Cloth.Strap",
+      "Twine.Crimson",
+      "Rubber.Fretted",
+      "Alloy.Pitted",
+      "Metal.Grey",
+      "Alloy.OldNickel",
+      "Alloy.File",
+      "Cloth.Warp"
+    ],
     "seed": 1525835179,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "8a432b1b",
     "object": "投幣式點唱機",
     "why": "殺手留下一首歌給搭檔，讓她戴上耳機聽完兩人難以當面說出的告別。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.726,
+      1.2935,
+      0.6785
+    ],
+    "tris": [
+      8068,
+      1792,
+      216
+    ],
+    "materials": [
+      "Hide.Charred",
+      "Hide.Saddle",
+      "Timber.Walnut",
+      "Paint.Garnet",
+      "Steel.Cast",
+      "Metal.Grey",
+      "Cloth.Grille",
+      "Glass.Smoke",
+      "Resin.Polish",
+      "Alloy.OldNickel",
+      "Light.NeonRose",
+      "Alloy.Blackened",
+      "Light.NeonMilk",
+      "Alloy.Foxed",
+      "Enamel.Carbon",
+      "Pigment.Print",
+      "Paper.Tide",
+      "Paper.Carbon",
+      "Paper.Aged",
+      "Paper.Return",
+      "Paint.Burgundy",
+      "Paint.Cream",
+      "Steel.Worn",
+      "Metal.BlackOxide",
+      "Resin.Moulded",
+      "Alloy.Pipe",
+      "Paint.Coal",
+      "Paint.Ivory"
+    ],
     "seed": 2319657755,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "3722c162",
     "object": "週年紀念尋寶信封",
     "why": "妻子失蹤後，丈夫沿著結婚週年留下的線索找下去，每一步都讓自己更可疑。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.197,
+      0.0116,
+      0.1875267
+    ],
+    "tris": [
+      6508,
+      796,
+      212
+    ],
+    "materials": [
+      "Paper.Tide",
+      "Paper.Kraft",
+      "Paper.Fuzz",
+      "Paper.Ivory",
+      "Enamel.Carbon",
+      "Pigment.Print",
+      "Paint.Midnight",
+      "Paper.Return",
+      "Paper.Cut",
+      "Paint.Carmine",
+      "Paint.Wine",
+      "Paint.Burgundy"
+    ],
     "seed": 925024610,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "016f036c",
     "object": "裝滿舊物的黑垃圾袋",
     "why": "女子打算把家裡清空，丟進袋裡的東西卻一件件牽出她欠別人的交代。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.5560777,
+      0.5371184,
+      0.4112269
+    ],
+    "tris": [
+      9144,
+      2122,
+      374
+    ],
+    "materials": [
+      "Film.Refuse",
+      "Hide.Black",
+      "Timber.Salt",
+      "Timber.Ash",
+      "Paper.Tide",
+      "Timber.Oiled",
+      "Paper.Teal",
+      "Cloth.Plum",
+      "Rubber.Case"
+    ],
     "seed": 24052588,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "ce4c4dba",
     "object": "東京飯店吧檯酒杯",
     "why": "兩個睡不著的美國人在東京的飯店酒吧相遇，終於找到可以說話的人。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.0845929,
+      0.0901,
+      0.0845857
+    ],
+    "tris": [
+      9056,
+      2280,
+      292
+    ],
+    "materials": [
+      "Crystal.Flint",
+      "Liquid.Malt",
+      "Ice.Clear",
+      "Glass.Opal",
+      "Crystal.Optical"
+    ],
     "seed": 3461107130,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "d0319107",
     "object": "夜店唱盤",
     "why": "薇琪在台北的夜店和住處之間來回，反覆轉動的唱盤像她一直離不開的那段關係。",
     "confidence": "low",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.456,
+      0.17221,
+      0.357
+    ],
+    "tris": [
+      8288,
+      1474,
+      332
+    ],
+    "materials": [
+      "Rubber.Fretted",
+      "Steel.Blue",
+      "Rubber.Case",
+      "Metal.Grey",
+      "Alloy.Blackened",
+      "Alloy.OldNickel",
+      "Vinyl.Groove",
+      "Resin.Polish",
+      "Paper.Ruby",
+      "Alloy.Pitted",
+      "Resin.Moulded",
+      "Paint.Cream",
+      "Steel.Cast",
+      "Steel.Worn",
+      "Alloy.Tin",
+      "Paper.Kraft",
+      "Enamel.Carbon",
+      "Light.NeonRose",
+      "Alloy.File",
+      "Paper.Cut"
+    ],
     "seed": 3492909319,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "7e99b4e9",
     "object": "紅色風車",
     "why": "巴黎夜總會屋頂的紅風車下，年輕作家愛上了登台表演的莎婷。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      6.5437993,
+      7.1778997,
+      3.5625
+    ],
+    "tris": [
+      9100,
+      2002,
+      260
+    ],
+    "materials": [
+      "Stone.Shale",
+      "Paint.Garnet",
+      "Alloy.Pitted",
+      "Alloy.Pipe",
+      "Paint.Carmine",
+      "Steel.Cast",
+      "Paint.Burgundy",
+      "Light.NeonMilk",
+      "Timber.Scrape",
+      "Alloy.Blackened",
+      "Alloy.Foxed",
+      "Light.Amber"
+    ],
     "seed": 2124002537,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "6632ec30",
     "object": "視訊鏡頭",
     "why": "在紐約和首爾分開長大的童年玩伴，得算著時差才能隔著螢幕相見。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.123,
+      0.063,
+      0.082
+    ],
+    "tris": [
+      7432,
+      1360,
+      244
+    ],
+    "materials": [
+      "Rubber.Case",
+      "Rubber.Fretted",
+      "Resin.Moulded",
+      "Alloy.Pitted",
+      "Resin.Smoke",
+      "Metal.Grey",
+      "Metal.BlackOxide",
+      "Alloy.OldNickel",
+      "Optics.Iris",
+      "Optics.Blue",
+      "Dust.Seam",
+      "Resin.Polish",
+      "Alloy.File",
+      "Alloy.Woven",
+      "Alloy.Tin",
+      "Light.Phosphor"
+    ],
     "seed": 1714613296,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "53c84e40",
     "object": "別著珠針的人台",
     "why": "裁縫師習慣把祕密縫進衣襬，替他試衣的女子也慢慢摸清了他的脾氣。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.5261966,
+      1.726,
+      0.528
+    ],
+    "tris": [
+      9156,
+      2414,
+      272
+    ],
+    "materials": [
+      "Timber.Fingerboard",
+      "Timber.Handle",
+      "Timber.Walnut",
+      "Alloy.Foxed",
+      "Alloy.OldNickel",
+      "Alloy.Pitted",
+      "Cloth.Jute",
+      "Timber.Oiled",
+      "Cloth.Strap",
+      "Cloth.Warp",
+      "China.Bone",
+      "Paint.Garnet",
+      "Enamel.Carbon",
+      "Alloy.Tin"
+    ],
     "seed": 1405636160,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "75c98051",
     "object": "疊起的布丁杯",
     "why": "巴瑞算出用布丁換航空里程比買機票便宜，還一口氣買下店裡的存貨。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.248,
+      0.1725288,
+      0.0947702
+    ],
+    "tris": [
+      6648,
+      2400,
+      276
+    ],
+    "materials": [
+      "Paint.Cream",
+      "Paint.Havana",
+      "Alloy.Tin",
+      "Paper.Saffron",
+      "Paper.Cut",
+      "Paper.Ruby",
+      "Paper.Tide",
+      "Enamel.Carbon"
+    ],
     "seed": 1976139857,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "5d5bcb3d",
     "object": "病床邊的點滴架",
     "why": "年輕護士每天替昏迷的舞者打理生活，對她說話，卻聽不見她的回答。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.6076297,
+      1.9245191,
+      0.6282025
+    ],
+    "tris": [
+      7842,
+      1834,
+      354
+    ],
+    "materials": [
+      "Metal.Grey",
+      "Metal.Stained",
+      "Rubber.Fretted",
+      "Alloy.Zinc",
+      "Resin.Moulded",
+      "Alloy.OldNickel",
+      "Alloy.File",
+      "Resin.Polish",
+      "Alloy.Tin",
+      "Metal.Dull",
+      "Crystal.Optical",
+      "Paper.Return",
+      "Resin.Smoke",
+      "Glass.Opal",
+      "Paint.Midnight",
+      "Steel.Cast",
+      "Paint.Sea",
+      "Paint.Forest",
+      "Enamel.Carbon",
+      "Alloy.Pitted",
+      "Paper.Tide"
+    ],
     "seed": 1566296893,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "6b35b65c",
     "object": "海灘遮陽傘",
     "why": "新郎才剛開始度蜜月，就在海灘上對另一個人動了心。",
     "confidence": "low",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      1.9623334,
+      2.134,
+      1.9623366
+    ],
+    "tris": [
+      11636,
+      2634,
+      308
+    ],
+    "materials": [
+      "Timber.Handle",
+      "Metal.Stained",
+      "Alloy.Zinc",
+      "Rubber.Fretted",
+      "Alloy.Pitted",
+      "Cloth.Duck",
+      "Alloy.File",
+      "Cloth.Binding",
+      "Resin.Polish",
+      "Cloth.Rose",
+      "Cloth.Linen",
+      "Cloth.Wine",
+      "Oxide.Wash"
+    ],
     "seed": 1798682204,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "1e0fa5bd",
     "object": "網球拍",
     "why": "曾是網球神童的里奇在一場比賽中崩潰，連觀眾也看得出他的心思早已飄到看台上。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.2810674,
+      0.6775507,
+      0.04158
+    ],
+    "tris": [
+      11268,
+      1420,
+      276
+    ],
+    "materials": [
+      "Hide.Tobacco",
+      "Rubber.Fretted",
+      "Paint.Claret",
+      "Timber.Violin",
+      "Timber.Maple",
+      "Paint.English",
+      "Steel.Cast",
+      "Timber.Scrape",
+      "Hide.Pullup",
+      "Wax.Thread",
+      "Cloth.Flax"
+    ],
     "seed": 504341949,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "91ce8f54",
     "object": "水煮蛋計時器",
     "why": "艾莉莎把每天煮的蛋帶去實驗室，和被關在水槽裡的陌生生物分著吃。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.0665,
+      0.0770943,
+      0.06673
+    ],
+    "tris": [
+      9956,
+      1742,
+      164
+    ],
+    "materials": [
+      "Paint.English",
+      "Paint.Cream",
+      "Rubber.Fretted",
+      "Oxide.Wash",
+      "Alloy.Tin",
+      "Enamel.Ivory",
+      "Paint.Oxide",
+      "Enamel.Carbon",
+      "Alloy.Foxed",
+      "Alloy.Pitted",
+      "Metal.BlackOxide"
+    ],
     "seed": 2446233428,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "5444d57c",
     "object": "相機記憶卡",
     "why": "茱莉試過幾條不同的生涯路，後來拿起相機，在片場替演員留下影像。",
     "confidence": "low",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.024385,
+      0.032,
+      0.00258
+    ],
+    "tris": [
+      8424,
+      760,
+      128
+    ],
+    "materials": [
+      "Resin.Smoke",
+      "Resin.Moulded",
+      "Resin.Polish",
+      "Paper.Tide",
+      "Paper.Teal",
+      "Paint.Sienna",
+      "Paint.Cream",
+      "Alloy.Gilt",
+      "Alloy.Leaf",
+      "Alloy.File",
+      "Enamel.Carbon",
+      "Paper.Cut",
+      "Paper.Ivory",
+      "Paper.Kraft",
+      "Paper.Fuzz",
+      "Paint.Fog",
+      "Alloy.Pitted"
+    ],
     "seed": 1413797244,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "70f78da6",
     "object": "一副滑稽假牙",
     "why": "父親一戴上假牙就換了身分，混進忙著談生意的女兒身邊。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.0685739,
+      0.0276923,
+      0.0502925
+    ],
+    "tris": [
+      8590,
+      2596,
+      248
+    ],
+    "materials": [
+      "Soap.Rose",
+      "Skin.Peach",
+      "China.Bone",
+      "Alloy.OldNickel"
+    ],
     "seed": 1895271846,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "727995c0",
     "object": "叢林巡邏羅盤",
     "why": "士兵和青年在小鎮相戀，故事轉進森林後，尋找愛人的路也成了追蹤野獸的路。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.066,
+      0.0767407,
+      0.0996649
+    ],
+    "tris": [
+      7436,
+      1566,
+      204
+    ],
+    "materials": [
+      "Paint.Moss",
+      "Paper.Return",
+      "Alloy.Pitted",
+      "Alloy.Patina",
+      "Steel.Cast",
+      "Resin.Smoke",
+      "Glass.Silvered",
+      "Enamel.Carbon",
+      "Dust.Talc",
+      "Alloy.OldNickel",
+      "Alloy.Foxed",
+      "Metal.Satin",
+      "Metal.BlackOxide",
+      "Alloy.Tempered",
+      "Alloy.Blackened",
+      "Crystal.Optical",
+      "Enamel.Vermilion",
+      "Pigment.Dry",
+      "Metal.Stained",
+      "Alloy.Bare"
+    ],
     "seed": 1920570816,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "4ed3ec33",
     "object": "舞會運動館籃框",
     "why": "兩幫年輕人在體育館舞會上各據一方，東尼和瑪麗亞卻在人群中看見了彼此。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      1.66,
+      1.335,
+      0.7503391
+    ],
+    "tris": [
+      8138,
+      2260,
+      360
+    ],
+    "materials": [
+      "Paint.Linseed",
+      "Steel.Cast",
+      "Timber.Ply",
+      "Paint.Asphalt",
+      "Metal.Stained",
+      "Paint.Carmine",
+      "Metal.Grey",
+      "Alloy.Zinc",
+      "Paint.Claret",
+      "Paint.Oxide",
+      "Alloy.Boiler",
+      "Metal.BlackOxide",
+      "Timber.Birch",
+      "Dust.Seam",
+      "Timber.Scrape",
+      "Cloth.Flax",
+      "Alloy.Pitted",
+      "Cloth.Khaki",
+      "Cloth.Binding",
+      "Paint.Slate"
+    ],
     "seed": 1322511411,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "59b23140",
     "object": "救回來的狗項圈",
     "why": "蒙提入獄前只剩一天，還得替當年從路邊救回來的狗找個能照顧牠的人。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.1898839,
+      0.0385302,
+      0.1742932
+    ],
+    "tris": [
+      11700,
+      1652,
+      264
+    ],
+    "materials": [
+      "Hide.Oxblood",
+      "Hide.Nap",
+      "Wax.Thread",
+      "Alloy.OldNickel",
+      "Metal.Dull",
+      "Alloy.Pitted",
+      "Hide.Saddle",
+      "Hide.Tobacco",
+      "Alloy.Zinc",
+      "Enamel.Carbon",
+      "Alloy.Bare"
+    ],
     "seed": 1504850240,
-    "status": "concept"
+    "status": "built"
   },
   {
     "id": "333ddcb8",
     "object": "登山冰斧",
     "why": "冰斧在雪地留下的痕跡會隨融雪消失，讓人想到上山尋找故人足跡的旅程。",
     "confidence": "low",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.2634636,
+      0.629,
+      0.073
+    ],
+    "tris": [
+      7172,
+      1236,
+      182
+    ],
+    "materials": [
+      "Timber.Handle",
+      "Alloy.Bare",
+      "Metal.Grey",
+      "Alloy.Foxed",
+      "Paint.Forest",
+      "Alloy.Pitted",
+      "Cloth.Strap",
+      "Cloth.Olive",
+      "Alloy.File",
+      "Oxide.Wash",
+      "Cloth.Binding",
+      "Oxide.Crust"
+    ],
     "seed": 859692216,
-    "status": "concept"
+    "status": "built"
   },
   {
     "id": "98662fce",
     "object": "摩托車快遞箱",
     "why": "馬達騎著摩托車在上海送貨，有一天接到的差事是接送一個叫牡丹的女孩。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.498,
+      0.3535,
+      0.4035
+    ],
+    "tris": [
+      7160,
+      1484,
+      156
+    ],
+    "materials": [
+      "Alloy.Blackened",
+      "Alloy.Zinc",
+      "Alloy.Pitted",
+      "Paint.Claret",
+      "Rubber.Soot",
+      "Steel.Blue",
+      "Metal.Satin",
+      "Metal.BlackOxide",
+      "Alloy.Tin",
+      "Alloy.Foxed",
+      "Metal.Dull",
+      "Glass.Signal",
+      "Paint.Wine",
+      "Steel.Cast",
+      "Resin.Polish",
+      "Paper.Tide",
+      "Enamel.Carbon",
+      "Dust.Talc",
+      "Paint.Primer",
+      "Alloy.OldNickel"
+    ],
     "seed": 2556833742,
-    "status": "concept"
+    "status": "built"
   },
   {
     "id": "9aa4be16",
