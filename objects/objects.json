@@ -10622,242 +10622,758 @@
     "object": "小孩拍照用的數位相機",
     "why": "父親翻看相機時，才發現養了六年的兒子趁他睡著拍了那麼多張照片。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.0995,
+      0.06184,
+      0.050165
+    ],
+    "tris": [
+      8800,
+      1432,
+      232
+    ],
+    "materials": [
+      "Alloy.Blackened",
+      "Alloy.OldNickel",
+      "Paint.Aubergine",
+      "Steel.Cast",
+      "Alloy.Zinc",
+      "Enamel.Carbon",
+      "Alloy.Tin",
+      "Rubber.Fretted",
+      "Optics.Violet",
+      "Optics.Blue",
+      "Dust.Seam",
+      "Resin.Polish",
+      "Glass.Opal",
+      "Resin.Moulded",
+      "Glass.Tinted",
+      "Alloy.File",
+      "Light.Amber",
+      "Alloy.Pitted",
+      "Light.NeonMilk",
+      "Alloy.Bare",
+      "Paint.Primer",
+      "Paint.Linseed",
+      "Metal.BlackOxide",
+      "Alloy.Foxed"
+    ],
     "seed": 4040959299,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "7ed6e168",
     "object": "寶石八音盒",
     "why": "失去記憶的少女聽見八音盒熟悉的旋律，童年和祖母相處的日子才有了線索。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.1962105,
+      0.1522399,
+      0.154083
+    ],
+    "tris": [
+      7504,
+      1560,
+      374
+    ],
+    "materials": [
+      "Paint.Garnet",
+      "Alloy.Gilt",
+      "Cloth.Plum",
+      "Alloy.Foxed",
+      "Steel.Cast",
+      "Glass.Silvered",
+      "Mineral.Opal",
+      "Metal.BlackOxide",
+      "Alloy.Patina",
+      "Alloy.Blackened",
+      "Alloy.File"
+    ],
     "seed": 2128011624,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "07b05eb5",
     "object": "機器人動力核心",
     "why": "父親造了一個長得像兒子的機器男孩，胸口的動力核心讓他能跑也能飛。",
     "confidence": "low",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.0983278,
+      0.12557,
+      0.0982556
+    ],
+    "tris": [
+      8518,
+      2230,
+      220
+    ],
+    "materials": [
+      "Alloy.Blackened",
+      "Crystal.Optical",
+      "Light.Ion",
+      "Metal.Stained",
+      "China.Bone",
+      "Alloy.Patina",
+      "Alloy.Zinc",
+      "Alloy.Pitted",
+      "Metal.BlackOxide",
+      "Metal.Copper",
+      "Optics.Cyan"
+    ],
     "seed": 128999093,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "5e11410c",
     "object": "雞舍孵蛋箱",
     "why": "母雞每天都得交出足夠的蛋，為了逃離農場，牠們決定一起學飛。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.481,
+      0.364,
+      0.4195115
+    ],
+    "tris": [
+      9026,
+      1414,
+      308
+    ],
+    "materials": [
+      "Timber.Beam",
+      "Timber.Ash",
+      "Timber.Plank",
+      "Paint.Havana",
+      "Paint.SageMilk",
+      "Steel.Cast",
+      "Crystal.Optical",
+      "Timber.Spruce",
+      "Hide.Raw",
+      "China.Bone",
+      "Timber.Scrape",
+      "Metal.Stained",
+      "Paper.Tide",
+      "Enamel.Carbon",
+      "Paint.Burgundy",
+      "Steel.Blue",
+      "Metal.Satin",
+      "Metal.BlackOxide",
+      "Alloy.Blackened",
+      "Alloy.Pitted",
+      "Timber.Incision",
+      "Oxide.Wash"
+    ],
     "seed": 1578189068,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "a4e69a2e",
     "object": "吊掛沙包",
     "why": "女孩看著別人練拳就學會出招，後來用這身本事替生病的母親討債。",
     "confidence": "low",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.3413675,
+      1.37572,
+      0.3394783
+    ],
+    "tris": [
+      7682,
+      1500,
+      204
+    ],
+    "materials": [
+      "Hide.Oxblood",
+      "Alloy.Tin",
+      "Hide.Charred",
+      "Alloy.Foxed",
+      "Wax.Thread",
+      "Hide.Black",
+      "Hide.Nap",
+      "Hide.Pullup",
+      "Hide.Lining"
+    ],
     "seed": 2766576174,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "055e86ae",
     "object": "船形湯碗",
     "why": "船形湯碗把航船和餐桌湊在一起，讓人想到女孩走進海底餐廳的奇遇。",
     "confidence": "low",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.3179222,
+      0.1657,
+      0.1729925
+    ],
+    "tris": [
+      7268,
+      1826,
+      382
+    ],
+    "materials": [
+      "Glaze.Spruce",
+      "Alloy.Leaf",
+      "China.Bone",
+      "Clay.Foot",
+      "Glaze.Pine",
+      "Alloy.Gilt"
+    ],
     "seed": 90080942,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "06961bc2",
     "object": "牙醫的小臼齒盒",
     "why": "小鼠得替牙醫蒐集牙齒，這份差事卻讓她和本該避開的大熊成了朋友。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.046,
+      0.0408301,
+      0.0435031
+    ],
+    "tris": [
+      7356,
+      1520,
+      308
+    ],
+    "materials": [
+      "Alloy.Foxed",
+      "Paint.SageMilk",
+      "Cloth.Fleece",
+      "Alloy.Tin",
+      "Steel.Cast",
+      "Paint.Cream",
+      "Paper.Tide",
+      "Resin.Moulded",
+      "Metal.Stained",
+      "Alloy.File",
+      "Alloy.OldNickel",
+      "Steel.Blue",
+      "Metal.Satin",
+      "Metal.BlackOxide",
+      "China.Bone",
+      "Hide.Raw",
+      "Alloy.Pitted"
+    ],
     "seed": 110500802,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "0fa30027",
     "object": "地窖蘋果酒桶",
     "why": "狐狸惦記著農場地窖裡的蘋果酒，又一次忍不住帶著同伴出門偷東西。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.4904781,
+      0.541,
+      0.7142869
+    ],
+    "tris": [
+      8228,
+      2486,
+      388
+    ],
+    "materials": [
+      "Timber.Plank",
+      "Timber.Spruce",
+      "Timber.Beam",
+      "Timber.Ash",
+      "Alloy.Pitted",
+      "Alloy.Patina",
+      "Timber.Handle",
+      "Timber.Turned",
+      "Timber.Nut",
+      "Enamel.Carbon",
+      "Alloy.Foxed",
+      "Timber.Incision",
+      "Paint.Garnet",
+      "Oxide.Wash"
+    ],
     "seed": 262340647,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "70eb945f",
     "object": "潛水面鏡",
     "why": "潛水員丟下的面鏡上寫著雪梨的地址，魚爸爸靠這條線索游過大海找兒子。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.1753477,
+      0.0736074,
+      0.2007663
+    ],
+    "tris": [
+      9752,
+      2996,
+      388
+    ],
+    "materials": [
+      "Rubber.Soot",
+      "Paint.Midnight",
+      "Rubber.Case",
+      "Alloy.Tin",
+      "Crystal.Optical",
+      "Alloy.Pitted",
+      "Alloy.OldNickel",
+      "Steel.Cast",
+      "Alloy.File",
+      "Metal.BlackOxide",
+      "Paint.Navy",
+      "Paint.Linseed",
+      "Paint.Primer"
+    ],
     "seed": 1894487135,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "3c2b10c8",
     "object": "松果與嫩苗",
     "why": "木匠和兒子撿到的松果長成一棵樹，樹木後來成了他刻出小男孩的材料。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.066166,
+      0.1389039,
+      0.0583022
+    ],
+    "tris": [
+      8784,
+      2288,
+      236
+    ],
+    "materials": [
+      "Timber.Husk",
+      "Bark.Twig",
+      "Timber.Scrape",
+      "Timber.Nut",
+      "Timber.Beam",
+      "Timber.Plank",
+      "Flora.Stalk",
+      "Flora.Leaf",
+      "Flora.Margin",
+      "Flora.Wilt",
+      "Flora.Sepal"
+    ],
     "seed": 1009455304,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "7ec9cf80",
     "object": "闔上琴蓋的三角鋼琴",
     "why": "女孩在姨媽家彈起鋼琴，琴鍵竟反過來咬住了她的手指。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      1.5015082,
+      0.90862,
+      1.807757
+    ],
+    "tris": [
+      8716,
+      1620,
+      304
+    ],
+    "materials": [
+      "Timber.Ebony",
+      "Alloy.Patina",
+      "Resin.Polish",
+      "Timber.Ash",
+      "Timber.Fingerboard",
+      "Resin.Moulded",
+      "Alloy.Gilt",
+      "Alloy.Foxed",
+      "Timber.Beam",
+      "Alloy.Tin",
+      "Timber.Scrape",
+      "Hide.Lining"
+    ],
     "seed": 2127155072,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "6ca3c209",
     "object": "皮革飛行鞍",
     "why": "少年學著替受傷的龍做飛行裝備，坐上鞍座後，兩個夥伴得靠彼此才能轉彎。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.437,
+      0.4442087,
+      0.5764928
+    ],
+    "tris": [
+      9720,
+      2528,
+      356
+    ],
+    "materials": [
+      "Cloth.Wool",
+      "Cloth.Binding",
+      "Hide.Pullup",
+      "Hide.Nap",
+      "Hide.Porter",
+      "Hide.Blonde",
+      "Alloy.OldNickel",
+      "Hide.Saddle",
+      "Hide.Lining",
+      "Hide.Black",
+      "Alloy.Patina",
+      "Alloy.Foxed"
+    ],
     "seed": 1822671369,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "3f45e201",
     "object": "滾入軌道的記憶珠",
     "why": "女孩搬家後，原本快樂的記憶也染上了思念舊家的顏色。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.2302728,
+      0.092,
+      0.0887008
+    ],
+    "tris": [
+      10014,
+      1742,
+      298
+    ],
+    "materials": [
+      "Metal.Stained",
+      "Resin.Polish",
+      "Alloy.Pitted",
+      "Alloy.Zinc",
+      "Paint.Aubergine",
+      "Steel.Cast",
+      "Crystal.Flint",
+      "Glass.Opal",
+      "Light.NeonMilk",
+      "Optics.Blue",
+      "Optics.Cyan",
+      "Light.Amber"
+    ],
     "seed": 1061544449,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "c51ab9a3",
     "object": "渡河偵察小艇",
     "why": "年幼的伊凡趁夜越過河面替軍隊打探消息，只有夢裡還能像孩子一樣玩耍。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      3.3905629,
+      0.4971501,
+      1.0069903
+    ],
+    "tris": [
+      7500,
+      1996,
+      244
+    ],
+    "materials": [
+      "Paint.Asphalt",
+      "Paint.Moss",
+      "Timber.Salt",
+      "Timber.Beam",
+      "Timber.Plank",
+      "Timber.Ash",
+      "Cloth.Olive",
+      "Timber.Handle",
+      "Metal.Stained",
+      "Cloth.Wool",
+      "Hide.Porter",
+      "Hide.Saddle",
+      "Alloy.Blackened",
+      "Cloth.Warp"
+    ],
     "seed": 3306863011,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "944aac31",
     "object": "塞滿信的郵差包",
     "why": "郵差為了湊足寄信數量，請鎮上的孩子把想要的玩具寫進信裡。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.4367395,
+      0.3945609,
+      0.3104286
+    ],
+    "tris": [
+      7142,
+      1296,
+      372
+    ],
+    "materials": [
+      "Hide.Porter",
+      "Cloth.Plum",
+      "Hide.Oxblood",
+      "Hide.Saddle",
+      "Hide.Lining",
+      "Alloy.Foxed",
+      "Steel.Blue",
+      "Metal.Satin",
+      "Metal.BlackOxide",
+      "Paper.Aged",
+      "Paint.Garnet",
+      "Steel.Cast",
+      "Paper.Kraft",
+      "Paper.Carbon",
+      "Paper.Return",
+      "Paper.Ivory",
+      "Paint.Oxide",
+      "Paper.Tide",
+      "Cloth.Olive",
+      "Wax.Thread",
+      "Alloy.Gilt",
+      "Hide.Blonde"
+    ],
     "seed": 2487921713,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "f962dfac",
     "object": "三味線",
     "why": "酷寶在市集撥動三根弦，紙片就跟著曲調演起他父親冒險的故事。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.2366392,
+      1.006,
+      0.137648
+    ],
+    "tris": [
+      6036,
+      1308,
+      400
+    ],
+    "materials": [
+      "Timber.Beam",
+      "Timber.Ash",
+      "Hide.Raw",
+      "Hide.RawSeam",
+      "Hide.Saddle",
+      "Timber.Fingerboard",
+      "Timber.Ebony",
+      "Timber.Maple",
+      "Resin.Polish",
+      "Alloy.Gilt",
+      "Alloy.Tin",
+      "Cloth.Strap",
+      "China.Bone",
+      "Clay.Bisque",
+      "Wax.Thread",
+      "Cloth.Flax",
+      "Hide.Lining",
+      "Hide.Porter",
+      "Cloth.Plum"
+    ],
     "seed": 4184006572,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "4305bb2f",
     "object": "打著石膏的手臂吊帶",
     "why": "女孩和母親在車上吵到開門跳車，手臂上的石膏成了新學期最顯眼的記號。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.3683213,
+      0.346,
+      0.1609665
+    ],
+    "tris": [
+      6212,
+      2164,
+      324
+    ],
+    "materials": [
+      "Stone.Gypsum",
+      "Cloth.Sacking",
+      "Cloth.Indigo",
+      "Cloth.Binding",
+      "Cloth.Night",
+      "Cloth.Wool",
+      "Cloth.Kapok",
+      "Pigment.Dry",
+      "Alloy.OldNickel",
+      "Pigment.Print"
+    ],
     "seed": 1124449071,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "027b775c",
     "object": "刻著摩斯電碼的牆板",
     "why": "住在隔壁的兩個孩子隔著牆敲出摩斯電碼，夜裡也能聊彼此的祕密。",
     "confidence": "low",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.646,
+      0.59,
+      0.1305
+    ],
+    "tris": [
+      9736,
+      2268,
+      176
+    ],
+    "materials": [
+      "Timber.Plank",
+      "Timber.Ash",
+      "Timber.Beam",
+      "Stone.Gypsum",
+      "Paper.Wallpaper",
+      "Paper.Aged",
+      "Paper.Cut",
+      "Paint.Linseed",
+      "Timber.Spruce",
+      "Timber.Scrape",
+      "Paint.Havana",
+      "Alloy.Foxed",
+      "Stone.Lime",
+      "Clay.Unglazed",
+      "Timber.Incision",
+      "Timber.Salt",
+      "Stone.Chalk",
+      "Alloy.Zinc",
+      "Metal.BlackOxide"
+    ],
     "seed": 41645916,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "83bcd077",
     "object": "黃色廂型車離合器",
     "why": "一家人開車陪女兒去參加選美，離合器壞了，從此每次上路全家都得下來推車。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.216,
+      0.037,
+      0.216
+    ],
+    "tris": [
+      8220,
+      2936,
+      352
+    ],
+    "materials": [
+      "Alloy.Blackened",
+      "Alloy.File",
+      "Rubber.Case",
+      "Steel.Worn",
+      "Alloy.Foxed",
+      "Paint.Ochre",
+      "Alloy.Zinc",
+      "Alloy.Pitted",
+      "Paint.Primer",
+      "Oxide.Wash"
+    ],
     "seed": 2210189431,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "e60e12ee",
     "object": "四格漫畫原稿紙",
     "why": "兩個女孩先後在校刊的四個方格裡畫漫畫，還沒見面就已經拿對方的畫跟自己比。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.291,
+      0.0274593,
+      0.4039076
+    ],
+    "tris": [
+      5160,
+      1268,
+      184
+    ],
+    "materials": [
+      "Paper.Kraft",
+      "Paper.Return",
+      "Paper.Aged",
+      "Paper.InkStrip",
+      "Paper.Ivory",
+      "Paper.Fuzz",
+      "Alloy.Blackened",
+      "Alloy.OldNickel",
+      "Alloy.Tin",
+      "Timber.Fingerboard",
+      "Alloy.Foxed",
+      "Enamel.Carbon",
+      "Metal.Grey",
+      "Alloy.File",
+      "Paper.Carbon",
+      "Rubber.Backing"
+    ],
     "seed": 3859682030,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "a4668884",
     "object": "海邊樂團電子琴",
     "why": "少年在海邊和朋友練團，琴聲引來一個一聽見音樂就想跳舞的海中女孩。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.643,
+      0.076,
+      0.25777
+    ],
+    "tris": [
+      6824,
+      868,
+      152
+    ],
+    "materials": [
+      "Resin.Moulded",
+      "Paint.Claret",
+      "Steel.Cast",
+      "Alloy.Blackened",
+      "Alloy.Woven",
+      "Paint.Linseed",
+      "Resin.Polish",
+      "Paint.Cream",
+      "Paint.SageMilk",
+      "Enamel.Carbon",
+      "Paint.Carmine",
+      "Paint.Fog",
+      "Alloy.Zinc",
+      "Rubber.Fretted",
+      "Paper.Cut",
+      "Alloy.OldNickel",
+      "Rubber.Case",
+      "Alloy.Bare",
+      "Alloy.Pitted",
+      "Metal.BlackOxide",
+      "Paint.Havana"
+    ],
     "seed": 2758183044,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "bd482392",
     "object": "馬拉松跑鞋",
     "why": "母親陪兒子練習長跑，到了馬拉松賽場，他得自己決定要不要跑下去。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.303,
+      0.1249266,
+      0.1206584
+    ],
+    "tris": [
+      8852,
+      2412,
+      276
+    ],
+    "materials": [
+      "Rubber.Case",
+      "Hide.Raw",
+      "Cloth.Wool",
+      "Hide.Porter",
+      "Cloth.Ranch",
+      "Cloth.Jersey",
+      "Cloth.Night",
+      "Cloth.Binding",
+      "Cloth.Strap",
+      "Hide.Charred",
+      "Cloth.Duck",
+      "Alloy.Foxed",
+      "Rubber.Fretted"
+    ],
     "seed": 3175621522,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "c19044e4",

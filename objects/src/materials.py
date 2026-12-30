@@ -380,3 +380,10 @@ FINISHES["Liquid.Clot"]=Finish("671E24",.032,.202,"","peel-n",.028,47)
 EMITTERS["Light.Ion"]=[.038,.385,.64]
 FINISHES["Light.Ion"]=Finish("326D8C",.11,.27)
 
+
+FINISHES["Paper.Wallpaper"]=surface("wallpaper",504,.71)
+
+FINISHES["Paper.InkStrip"]=surface("stripart",0,.57)
+
+FINISHES["Cloth.Jersey"]=surface("mesh",37,.63,"D6C9B8",0,.94)
+

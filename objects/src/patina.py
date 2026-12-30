@@ -563,6 +563,95 @@ def nacre():
         intensity=.48)
 
 
+def wallpaper():
+    """Faded, overprinted sprigs on a half-drop repeat. A small misregister exposes the pulp."""
+    x,y,N=layers()
+    f=N(512)
+    grain=.38*f+.34*N((97,17))+.23*N(41)
+    stain=ramp(.19,1.42,.75*N(4)+.47*N((7,28))+.13*f)
+    fibre=.65*N((46,153))+.4*N(191)
+    xx=x*3+.0031*N((27,7))
+    yy=y*4+.0036*N(17)
+    u=xx%1-.5
+    v=(yy+.5*np.floor(xx))%1-.5
+    leaf=np.zeros_like(x)
+    for angle in np.arange(6)*np.pi/3:
+        a=u*np.cos(angle)+v*np.sin(angle)
+        b=v*np.cos(angle)-u*np.sin(angle)
+        distance=((a-.172)/.147)**2+((b-.032*np.sin(a*11))/.066)**2
+        leaf+=ramp(.024,.3,1-distance+.091*grain)*(.75+.25*(b>0))
+    dots=ramp(0,.013,.055-np.hypot(u,v))
+    twig=ramp(.0,.012,.014-np.abs(u+.068*np.sin(v*TAU))) * ramp(.11,.22,np.abs(v))
+    line=ramp(.0,.012,.018-np.abs(np.abs(u)+.74*np.abs(v)-.425))
+    ink=np.clip(leaf+twig+.42*line,0,1)*np.clip(.89+.21*grain-.57*stain,0,1)
+    colour=light((175,160,124),.89+.076*fibre+.109*grain-.2*stain)
+    colour=mix(colour,(68,79,65),ink)
+    colour=mix(colour,(120,69,54),dots*.86)
+    pbr("wallpaper",colour,.124*fibre+.13*grain+.22*ink+.085*dots-.25*stain,
+        .81+.064*f-.05*ink+.09*stain,intensity=.53)
+
+
+def stripart():
+    """Original four-panel pencil strip. A puddle, an empty pot and an unexpected bloom."""
+    x,y,N=layers()
+    img=Image.new("L",(512,512))
+    pen=ImageDraw.Draw(img)
+    rng=np.random.default_rng(631181)
+    for i in range(4):
+        top=31+114*i
+        pen.rectangle((56,top,457,top+105),outline=238,width=3)
+        for j in range(3):
+            pen.line((60,top+81+6*j,451,top+84+5*j),99-j*19)
+        for j in range(39):
+            u=int(rng.integers(61,450))
+            pen.line((u,top+int(rng.integers(84,97)),u+5,top+98),79)
+        for u in (37,470):
+            pen.line((u,top-3,u+8,top-3),97)
+            pen.line((u,top-7,u,top+1),96)
+        cx=216+i*17
+        pen.ellipse((cx-51,top+78,cx+73,top+90),122)
+        pen.polygon([(cx-42,top+51),(cx+40,top+51),(cx+26,top+85),(cx-27,top+85)],211)
+        pen.polygon([(cx-37,top+54),(cx+30,top+54),(cx+17,top+80),(cx-23,top+82)],41)
+        pen.rectangle((cx-44,top+49,cx+43,top+58),32,221,2)
+        pen.ellipse((cx-45,top+44,cx+44,top+53),202,245,2)
+        for j in range(7):
+            u=cx+2+4*j
+            pen.line((u,top+60,u-17,top+81),139)
+        if i<2:
+            for j in range(36 if i==0 else 12):
+                u=int(rng.integers(90,437))
+                v=int(rng.integers(5,47))
+                pen.line((u,top+v,u-12,top+v+12),149,1)
+        if i==0:
+            pen.polygon([(cx,top+8),(cx-9,top+27),(cx+10,top+27)],210)
+            pen.ellipse((cx-10,top+21,cx+10,top+36),212)
+            pen.ellipse((cx-6,top+24,cx-2,top+29),16)
+        if i==1:
+            for j in (-1,1):
+                pen.arc((cx+j*28-23,top+19,cx+j*28+23,top+74),185,353,221,3)
+                pen.ellipse((cx+j*54-5,top+27,cx+j*54+6,top+33),201)
+        if i>=2:
+            pen.line((cx,top+50,cx+6,top+32,cx+6,top+21),232,3)
+            pen.polygon([(cx+4,top+38),(cx-13,top+21),(cx-32,top+22),(cx-18,top+33)],218)
+            pen.polygon([(cx+4,top+42),(cx+32,top+28),(cx+41,top+29),(cx+29,top+38)],230)
+        if i==3:
+            for j in range(7):
+                u=cx+6+13*np.cos(TAU*j/7)
+                v=top+19+9*np.sin(TAU*j/7)
+                pen.ellipse((u-8,v-5,u+8,v+5),30,219,2)
+            pen.ellipse((cx-1,top+14,cx+12,top+24),231)
+            for j in (-1,1):
+                pen.line((cx+j*71,top+34,cx+j*99,top+11),210,3)
+                pen.line((cx+j*76,top+38,cx+j*117,top+32),210,2)
+                pen.line((cx+j*77,top+46,cx+j*104,top+48),170,2)
+    ink=np.asarray(img)/255.
+    fibre=.071*N(512)+.023*N(38)
+    brown=ramp(.54,1.72,N(7)+.31*N(23))*.29
+    colour=mix(light((225,220,203),.966+fibre),(167,119,73),brown)
+    colour=mix(colour,(32,31,33),ink)
+    pbr("stripart",colour,fibre-.18*ink,.86+.05*N(512)-.14*ink,intensity=.63)
+
+
 if __name__=="__main__":
     stock()
     skins()
@@ -582,3 +671,5 @@ if __name__=="__main__":
     flannel()
     instant()
     nacre()
+    wallpaper()
+    stripart()
