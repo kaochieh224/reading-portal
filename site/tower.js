@@ -27,8 +27,10 @@ export function keys({ st }) { // 進門 → 仰望塔頂 → 沿螺旋逐一經
 }
 
 export async function media({ X, place, img, M, films, docs, lay, group, COARSE }) {
-  const uHov = uniform(-1), W = { lamp: vec3(1, .70, .43), env: X.env, sun: Fn(([N, P]) => X.roseWash(P, N).mul(1.1).add(vec3(.075, .070, .10).mul(N.y.mul(.4).add(.6)))), fog: c => X.fog(c), up: () => vec3(0, 1, 0) };
-  const obj = await objects({ X, W, img, uHov, pack: 0, M }), all = [...films, ...docs], items = [], cases = [], LM = [];
+  const uHov = uniform(-1), W = { pyramid: true, lamp: vec3(1, .70, .43), env: X.env, sun: Fn(([N, P]) => X.roseWash(P, N).mul(1.1).add(vec3(.075, .070, .10).mul(N.y.mul(.4).add(.6)))), fog: c => X.fog(c), up: () => vec3(0, 1, 0) };
+  // 展台上的片盒保持閉合，省去藏在盒內的卡榫。點開時仍用完整模型。
+  const shell = M.dvd.clone(); shell.getObjectByName('dvd_hub')?.removeFromParent();
+  const obj = await objects({ X, W, img, uHov, pack: 0, M: { ...M, dvd: shell } }), all = [...films, ...docs], items = [], cases = [], LM = [];
   const seats = []; lay.st.forEach(q => { if (q.k === 'shelf') return; const m = M4().makeTranslation(...q.pos.toArray()).multiply(M4().makeRotationY(q.yaw)).multiply(M4().makeRotationZ(.055 * Math.sin(q.i * 2.9 + 1))).multiply(M4().makeRotationX(.03 * Math.sin(q.i * 4.1))); LM.push(m); q.m = m; const n = q.k === 'film' ? films.length : docs.length, list = (q.k === 'film' ? films : docs).slice(q.i * 14, q.i * 14 + 14); const ord = n - q.i * 14 >= 14 ? SLOT : [SLOT[2], SLOT[1], SLOT[3], SLOT[7], SLOT[6], SLOT[8], SLOT[11], SLOT[12], SLOT[0], SLOT[4], SLOT[10], SLOT[13], SLOT[5], SLOT[9]]; list.forEach((o, j) => seats.push({ o, q, s: ord[j], j })); });
   place('ledge', group, LM, { warm: 1, gA: .55, gain: 3.2, rose: 1.0, rim: .2 });
   seats.forEach(({ o, q, s, j }, i) => { const r = A.rng(A.hash(o.id)), sym = obj.pack[o.id], top = s[1] > 4, sz = sym ? (top ? 2.0 + r() * .7 : 1.45 + r() * .35) : top ? 1.65 : 1.38, z = sym ? Math.min(1, sym.z[1] / Math.max(...sym.z)) : 1, h = sz * (sym && z < .38 ? .75 : z) / 2 + .10 + r() * .12, m = q.m.clone().multiply(M4().makeTranslation(s[0], s[1] + h, s[2])).multiply(M4().makeRotationY((r() - .5) * .5)), n = V3(0, 0, 1).transformDirection(q.m), p = V3().setFromMatrixPosition(m); items.push({ o, i, p, n, up: V3(0, 1, 0), sz, sym, m, u: q.u, ph: i * 1.7, s, q }); });
@@ -45,7 +47,7 @@ export async function media({ X, place, img, M, films, docs, lay, group, COARSE 
   /* 塔心：從沙地被拔起的混凝土巨塊，繞著光束緩緩升空，到玻璃底下才散去 */
   const ND = COARSE ? 26 : 54, DR = Array.from({ length: ND }, (_, i) => { const r = A.rng(i * 71 + 3); return { a: r() * 6.283, r: 3 + r() ** .7 * 10, y: r() * 74, v: .35 + r() * .55, w: (r() - .5) * .16, s: V3(.5 + r() ** 3 * 3.6, .35 + r() ** 2 * 2.2, .5 + r() ** 3 * 2.6), k: r() * 6 }; });
   const sh = new THREE.Shape([[-.44, -.5], [.44, -.5], [.5, -.44], [.5, .3], [.28, .5], [-.44, .5], [-.5, .44], [-.5, -.44]].map(p => new THREE.Vector2(...p))), bg = new THREE.ExtrudeGeometry(sh, { depth: .9, bevelThickness: .05, bevelSize: .04, bevelSegments: 1 }).translate(0, 0, -.45).scale(2.4, 2.4, 2.4); bg.setAttribute('iR', new THREE.InstancedBufferAttribute(new Float32Array(ND * 2).map((_, i) => i % 2 ? 0 : 1), 2));
-  const drift = new THREE.InstancedMesh(bg, X.stoneMat({ mn: 'conc', rose: 1.5, rim: .3 }), ND); drift.frustumCulled = false; group.add(drift); const dq = new THREE.Quaternion(), dp = V3(), ds = V3(), de = new THREE.Euler();
+  const drift = new THREE.InstancedMesh(bg, X.stoneMat({ mn: 'conc', rose: 1.5, rim: .3, mobile: true }), ND); drift.frustumCulled = false; group.add(drift); const dq = new THREE.Quaternion(), dp = V3(), ds = V3(), de = new THREE.Euler();
   function rise(t) { DR.forEach((d, i) => { const y = (d.y + t * d.v) % 74, k = clamp(y / 6, 0, 1) * clamp((68 - y) / 8, 0, 1), a = d.a + t * d.w * .35 + y * .03, r = d.r * (1 + .25 * Math.sin(y * .08 + d.k)); dp.set(r * Math.sin(a), y - 2, C[1] + r * Math.cos(a)); dq.setFromEuler(de.set(.25 * Math.sin(d.k + t * .05), d.k + t * d.w * .5, .22 * Math.sin(d.k * 2 + t * .04))); ds.copy(d.s).multiplyScalar(.80 * k + .0001); drift.setMatrixAt(i, mm.compose(dp, dq, ds)); }); drift.instanceMatrix.needsUpdate = true; }
   const v0 = V3(), qa = new THREE.Quaternion(), YA = V3(0, 1, 0), ZERO = M4().makeScale(0, 0, 0); let selC = null;
   function tick(t, cam, sel, dt, RM) {
@@ -54,5 +56,88 @@ export async function media({ X, place, img, M, films, docs, lay, group, COARSE 
     const s = sel ? items.find(i => i.o.id === sel) : null, c = s && !s.sym ? s : null; if (c !== selC) { if (selC) dvd.set(selC.ci, null); if (c) dvd.set(c.ci, ZERO); selC = c; }
   }
   function pick(ray, far = 30) { let b = null; for (const it of items) { const t = v0.copy(it.p).sub(ray.origin).dot(ray.direction); if (t < .4 || t > far) continue; const e = v0.copy(ray.origin).addScaledVector(ray.direction, t).distanceTo(it.p); if (e < it.sz * .52 && (!b || t < b.t)) b = { t, id: it.o.id }; } return b; }
-  return { uHov, items, tick, pick, pack: obj.pack, dvd };
+  return { uHov, items, tick, pick, pack: obj.pack, dvd, drift };
+}
+
+// 書的封面、書頁共用一批可見實例，片盒只需裁掉外殼。原始實例留給點選、投影和穿越相機。
+function cullInstances(group, sources, books) {
+  const src = sources[0], first = src.geometry.attributes;
+  const data = books ? first.iF.data : first.iId, width = data.stride || data.itemSize;
+  const values = new Float32Array(data.array.length);
+  const buffer = books ? new THREE.InstancedInterleavedBuffer(values, width) : new THREE.InstancedBufferAttribute(values, width);
+  const bounds = new THREE.Sphere(), matrix = new THREE.InstancedBufferAttribute(new Float32Array(src.count * 16), 16);
+  const batch = sources.map(o => {
+    const g = new THREE.BufferGeometry(), base = o.geometry;
+    g.setIndex(base.index);
+    for (const [key, v] of Object.entries(base.attributes)) {
+      if (books && v.data === data) g.setAttribute(key, new THREE.InterleavedBufferAttribute(buffer, v.itemSize, v.offset));
+      else if (key === 'iId') g.setAttribute(key, buffer);
+      else if (!v.isInstancedBufferAttribute) g.setAttribute(key, v);
+    }
+    base.computeBoundingSphere(); bounds.union(base.boundingSphere);
+    const im = new THREE.InstancedMesh(g, o.material, src.count);
+    im.instanceMatrix = matrix; im.frustumCulled = false; im.visible = false; group.add(im);
+    return im;
+  });
+  // bobPos 可能偏移 (0.035, 0.085, 0)，另留模型縮放與畫面邊緣的餘量。
+  // 點選或抽書改了矩陣才更新包圍球。鏡頭移動只測視錐，不逐本重算世界座標。
+  const m = new THREE.Matrix4(), spheres = Array.from({ length: src.count }, () => new THREE.Sphere());
+  const ids = new Int32Array(src.count).fill(-1);
+  let version = -1;
+  return view => {
+    for (const im of batch) im.visible = !!view;
+    for (const o of sources) o.visible = !view;
+    if (!view) return;
+    const dirty = version !== src.instanceMatrix.version;
+    if (dirty) ids.fill(-1);
+    let j = 0, changed = false;
+    for (let i = 0; i < src.count; i++) {
+      const sphere = spheres[i];
+      if (dirty) {
+        src.getMatrixAt(i, m);
+        sphere.copy(bounds).applyMatrix4(m); if (books) sphere.radius += .16;
+      }
+      if (!view.intersectsSphere(sphere)) continue;
+      if (ids[j] !== i) {
+        ids[j] = i;
+        for (let k = 0; k < 16; k++) matrix.array[j * 16 + k] = src.instanceMatrix.array[i * 16 + k];
+        for (let k = 0; k < width; k++) values[j * width + k] = data.array[i * width + k];
+        changed = true;
+      }
+      j++;
+    }
+    if (changed) matrix.needsUpdate = buffer.needsUpdate = true;
+    version = src.instanceMatrix.version;
+    for (const im of batch) im.count = j;
+  };
+}
+
+// 目前展品與共用渲染管線之間的接點。換配置時可直接拿掉整個 exhibits 選項。
+export function exhibits(X, G, books, media) {
+  let films, volumes;
+  function attach(addCaster) {
+    const cover = new THREE.BoxGeometry(.82, 1.15, .24);
+    cover.setAttribute('iPh', books[0].geometry.getAttribute('iPh'));
+    addCaster(books[0], { geometry: cover, positionNode: X.bobPos() });
+    addCaster(media.dvd.meshes[0], { geometry: new THREE.BoxGeometry(.81, 1.15, .096) });
+    addCaster(media.drift);
+    const items = media.items.filter(it => it.g);
+    const actors = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), null, items.length);
+    const m = new THREE.Matrix4(), size = new THREE.Vector3();
+    for (const it of items) it.g.traverse(o => { if (o.isMesh) o.frustumCulled = true; });
+    addCaster(actors, { update() {
+      let j = 0;
+      for (const it of items) if (it.g.visible) {
+        size.fromArray(it.sym.z).multiplyScalar(.86 * it.sz / Math.max(...it.sym.z));
+        actors.setMatrixAt(j++, m.compose(it.g.position, it.g.quaternion, size));
+      }
+      actors.count = j; actors.instanceMatrix.needsUpdate = true;
+    } });
+  }
+  function cull(view, quality) {
+    if (quality < 2 && G.film.visible) (films ||= cullInstances(G.film, [media.dvd.meshes[0]], false))(view);
+    if (!quality && G.nave.visible) (volumes ||= cullInstances(G.nave, books, true))(view);
+  }
+  function restore() { films?.(null); volumes?.(null); }
+  return { attach, cull, restore };
 }

@@ -1,14 +1,39 @@
-import sys; sys.path.insert(0,'/tmp/w3')
-import re,json,base64,os,shutil,sys
-from lmfix import fix; S=sys.argv[1]; O=S+'/assets/'; M=json.load(open('/tmp/site3/assets/meta.json'))
-for n in('arch','camp','scaffold','lantern','stele'):
-    M.pop(n,None); [os.remove(O+f) for f in os.listdir(O) if re.match(n+r'(\.json|_[ADY]\.jpg)$',f)]
-for f in('b6l','b6h2','b6g','bgA','bgD','bgY'):
-    p=f'/tmp/{f}.log'
-    if not os.path.exists(p): continue
-    t=open(p).read()
-    for m in re.finditer(r"## scale (\w+) (\{.*?\})",t):
-        n,d=m[1],eval(m[2]); M.setdefault(n,{}); M[n].update({k:round(v,5) for k,v in d.items()})
-        for k in d: (shutil.copyfile(f'/tmp/bake/{n}_{k}.jpg',O+f'{n}_{k}.jpg') if n=='floor' else fix(f'/tmp/bake/{n}_{k}.jpg',O+f'{n}_{k}.jpg',*((5,1.2) if n=='gate' else (9,2.2))))
-        if n!='floor' and '## done' in t: json.dump({'glb':base64.b64encode(open(f'/tmp/bake/{n}.glb','rb').read()).decode()},open(O+n+'.json','w'))
-json.dump(M,open(O+'meta.json','w')); print({k:M[k] for k in('gate','hall','ledge','floor') if k in M})
+"""收進指定網站。只更新要求的資產，舊烘焙日誌仍可從 /tmp 匯入。"""
+import ast, base64, json, os, re, shutil, sys
+from pathlib import Path
+from lmfix import fix
+
+work=Path(os.environ.get('RP_WORK','/tmp'))
+out=Path(sys.argv[1])/'assets'
+bake=work/'bake'
+meta=out/'meta.json'
+M=json.loads((meta if meta.exists() else work/'site3/assets/meta.json').read_text())
+assets=sys.argv[2:] or ['gate','floor','hall','ledge']
+logs={}
+for f in ('b6l','b6h2','b6g','bgA','bgD','bgY'):
+    p=work/(f+'.log')
+    if not p.exists(): continue
+    for n,values in re.findall(r"## scale (\w+) (\{.*?\})",p.read_text(encoding='utf-8-sig')):
+        logs.setdefault(n,{}).update(ast.literal_eval(values))
+for n in assets:
+    scales={}
+    for tag in ('ADY' if n in ('gate','floor') else 'AD'):
+        src=bake/f'{n}_{tag}.jpg'; k=src.with_suffix('.json')
+        if k.exists():
+            scales[tag]=json.loads(k.read_text())['scale']
+        elif tag in logs.get(n,{}): scales[tag]=logs[n][tag]
+        else: continue
+        if not src.is_file(): raise FileNotFoundError(src)
+    if not scales and len(sys.argv)==2: continue
+    if n in ('gate','floor') and set(scales)!=set('ADY'):
+        raise ValueError(f'{n} 缺少同批 A、D、Y 光照')
+    for tag,v in scales.items():
+        src=bake/f'{n}_{tag}.jpg'; dest=out/src.name
+        if n=='floor' or src.with_suffix('.json').exists(): shutil.copyfile(src,dest)
+        else: fix(str(src),str(dest),*((5,1.2) if n=='gate' else (9,2.2)))
+        M.setdefault(n,{})[tag]=round(v,5)
+    if n!='floor' and scales:
+        data=base64.b64encode((bake/f'{n}.glb').read_bytes()).decode('ascii')
+        (out/f'{n}.json').write_text(json.dumps({'glb':data}),encoding='ascii')
+    print(n,M[n])
+meta.write_text(json.dumps(M),encoding='utf-8')

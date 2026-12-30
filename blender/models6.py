@@ -4,7 +4,7 @@ from mathutils import Vector,Matrix,noise
 import geo
 from geo import box,plate,finish,bm_mesh
 from models2 import F,chev,off,arch,stele
-import models4
+import models4,facade6 as facade
 from models4 import shelf,rose
 from models3 import V,tube,xf,cyl
 _p,_b=plate,box
@@ -17,16 +17,16 @@ pt=lambda z:max(0,11.4*(1-z/16.9))           # 門洞框外緣半寬
 yf=lambda z:z*.30                            # 整體後傾
 YZ=lambda x:((0,1,0),(0,0,1),(1,0,0),(x,0,0))
 def slab(name,x0,x1,prof,m='conc',bev=.07,seg=2): return plate(name,prof,[],YZ((x0+x1)/2),-(x1-x0)/2,(x1-x0)/2,m,bev,seg)   # 側面輪廓沿 x 擠出
-def lit(x,y,z,w,h): box('w',x-w/2,x+w/2,y-.012,y+.05,z-h/2,z+h/2,'lamp',0)
 def bay(s,x0,x1,z0,z1,d,i,rnd):
     """一格牆：底厚頂薄的斜牆＋頂部深縫；縫裡與牆面是指甲大小的窗"""
-    xa,xb=sorted((s*x0,s*x1)); g=.03; y0=yf(z0)+d; b=(z1-z0)*.20; h=z1-z0; bk=13 if z1<17 else 13+yf(z0)*.8; slot=.85+.25*rnd.random()
+    xa,xb=sorted((s*x0,s*x1)); g=.03; y0=yf(z0)+d; b=(z1-z0)*.20; h=z1-z0; bk=12.946 if z1<17 else 13+yf(z0)*.8; slot=.85+.25*rnd.random()
     slab('blk',xa+g,xb-g,[(y0,z0+g),(y0+b*(h-slot)/h,z1-slot),(bk,z1-slot),(bk,z0+g)]); ys=y0+b+1.35
-    slab('rec',xa+g,xb-g,[(ys,z1-slot-.01),(ys,z1+.01),(bk,z1+.01),(bk,z1-slot-.01)],bev=0); cap=y0+b*.8-.55*(rnd.random()<.6)
-    slab('cap',xa+g*2,xb-g*2,[(cap,z1-.34),(cap,z1-g),(bk,z1-g),(bk,z1-.34)],bev=.05)
+    slab('rec',xa+g,xb-g,[(ys,z1-slot-.01),(ys,z1+.01),(bk-.042,z1+.01),(bk-.042,z1-slot-.01)],bev=0); cap=y0+b*.8-.55*(rnd.random()<.6)
+    slab('cap',xa+g*2,xb-g*2,[(cap,z1-.34),(cap,z1-g),(bk+.063,z1-g),(bk+.063,z1-.34)],bev=.05)
+    facade.terrace(xa,xb,ys,z1,cap,z1-slot,i)
     n=int((xb-xa)/.55)
     for q in range(n):
-        if rnd.random()<.42: lit(xa+.35+q*.55,ys,z1-slot+.26,.16,.30)
+        if rnd.random()<.42: facade.window(xa+.35+q*.55,ys,z1-slot+.26,.16,.30)
     wy=lambda z:y0+b*(z-z0)/h
     if xb-xa>4 and rnd.random()<.75:   # 牆面窗帶：直向深溝，裡面零星亮燈
         cx=rnd.uniform(xa+1.4,xb-1.4); c=rnd.choice((3,4,6)); zz0,zz1=z0+h*.18,z1-slot-h*rnd.uniform(.12,.4)
@@ -35,29 +35,30 @@ def bay(s,x0,x1,z0,z1,d,i,rnd):
             slab('mul',x-.29,x-.13,[(wy(zz0)-.42,zz0),(wy(zz1)-.42,zz1),(wy(zz1)+.1,zz1+.25),(wy(zz0)+.1,zz0-.5)],bev=.02,seg=1)
             zz=zz0+.2
             while zz<zz1-.3:
-                if rnd.random()<.30: lit(x,wy(zz)-.02,zz,.10,.26)
+                if rnd.random()<.30: facade.window(x,wy(zz),zz,.10,.26,True)
                 zz+=.52
     if xb-xa>5 and rnd.random()<.5:    # 突出的觀景箱
         w_=rnd.uniform(2.2,3.6); cx=rnd.uniform(xa+w_/2+.4,xb-w_/2-.4); zc=z0+h*rnd.uniform(.35,.6); yy=wy(zc)
         slab('pod',cx-w_/2,cx+w_/2,[(yy-2.6,zc+.5),(yy-2.6,zc+1.9),(yy+.5,zc+2.1),(yy+.5,zc-1.5)],bev=.06)
+        box('coping',cx-w_/2-.05,cx+w_/2+.05,yy-2.71,yy+.06,zc+1.82,zc+1.943,'conc',.018)
+        box('sill',cx-w_/2-.028,cx+w_/2+.028,yy-2.81,yy-2.46,zc+.934,zc+1.034,'steel',.013)
         for q in range(int(w_/.32)-1):
-            if rnd.random()<.6: lit(cx-w_/2+.4+q*.32,yy-2.6,zc+1.25,.14,.34)
-def fin(x,w_,z0,z1,d,over,bk=13):      # 扶壁：從底到頂越來越薄的直板
-    slab('fin',x-w_/2,x+w_/2,[(yf(z0)+d-1.6,z0),(yf(z0)+d-1.2,z0+(z1-z0)*.35),(yf(z1)+d-.2,z1+over),(yf(z1)+d+2.2,z1+over+.5),(bk,z1+over),(bk,z0)],bev=.08)
+            if rnd.random()<.6: facade.window(cx-w_/2+.4+q*.32,yy-2.6,zc+1.25,.14,.34)
+def fin(x,w_,z0,z1,d,over,bk,neighbour):
+    facade.vane(x,w_,z0,z1,d,over,bk,neighbour)
 def buttress(x,w_,y0,ztop,ytop):       # 飛扶壁：一整片斜板，挖出尖拱
     a=[(y0,-.6),(y0,4.6),(y0+1.8,6.2),(ytop,ztop),(ytop+3,ztop),(ytop+3,ztop-4.4),(y0+6.6,5.0),(y0+4.6,2.6),(y0+4.6,-.6)]
     plate('fly',a,[],YZ(x),-w_/2,w_/2,'conc',.10,2)
+    facade.joint(x,w_,y0,ztop,ytop)
     for k in range(3): t=(k+.6)/3.2; yy=y0+4.6+(ytop-y0-4.6)*t; zz=4.4+(ztop-7.4)*t; box('tie',x-w_*.72,x+w_*.72,yy-.35,yy+.35,zz+.9,zz+2.0,'conc',.05)
-def stair(x0,x1,y0,z0,z1,n):           # 一般人的樓梯，在這個尺度裡只是一道細紋
-    for i in range(n): box('st',x0,x1,y0+i*.075,y0+n*.075+.3,z0+(z1-z0)*i/n,z0+(z1-z0)*(i+1)/n,'conc',0)
 def gate():
-    rnd=random.Random(17); random.seed(41); Z1=ZT
+    facade.reset(); rnd=random.Random(17); random.seed(41); Z1=ZT
     for i in range(len(TH)):
         z0,z1=Z1[i],Z1[i+1]; W=hw(z0)
         for s in(-1,1):
             x=max(pt(z0)-1.2,.55) if i<2 else .55
             if i==1: x=max(x,3.2)
-            k=0
+            k=0; neighbour=0
             while x<W-.5:
                 wd=rnd.choice((5.5,7.5,9.5,12)) if i<5 else rnd.choice((4,5.5,7)); x1=min(W,x+wd)
                 if W-x1<3: x1=W
@@ -65,8 +66,8 @@ def gate():
                 if i in(1,2) and x<9.4: d=max(d,1.0)
                 if x>W*.8: d=max(d,0)
                 bay(s,x,x1,z0,z1,d,i,rnd)
-                if k and rnd.random()<.8: fin(s*x,rnd.choice((.9,1.2,1.7)),z0,z1,d-.4,rnd.uniform(.8,3.4) if i>1 else rnd.uniform(.4,1.4),13+yf(z0)*.8)
-                x=x1; k+=1
+                if k and rnd.random()<.8: fin(s*x,rnd.choice((.9,1.2,1.7)),z0,z1,d-.4,rnd.uniform(.8,3.4) if i>1 else rnd.uniform(.4,1.4),13+yf(z0)*.8,neighbour)
+                neighbour=d; x=x1; k+=1
     # 塔尖：兩片錯開的巨板，中間裂縫從簷口貫穿到頂
     slab('ap1',-3.4,-.55,[(yf(38)-3.6,22),(yf(50)-1.5,60),(yf(50)+1.5,72),(yf(50)+7,72),(yf(50)+9,38),(12,22)],bev=.12)
     slab('ap2',.55,4.2,[(yf(38)-1.8,22),(yf(50)+.6,56),(yf(50)+3.0,63.5),(yf(50)+8,63.5),(yf(50)+9,38),(12,22)],bev=.12)
@@ -80,8 +81,9 @@ def gate():
         cx=-9.5+q*1.9
         if abs(cx)>.3: plate('rib',[(-8.3,16.65),(-3.6,15.75),(2.6,14.25),(2.6,13.4),(-3.6,14.7),(-8.3,15.6)],[],YZ(cx),-.17,.17,'conc',.03,1)
     for y,z in((-8.0,16.0),(-5.6,15.5),(-3.0,14.95),(-.6,14.3),(1.6,13.8)): box('rbx',-10.3,10.3,y-.16,y+.16,z-.42,z+.55,'conc',.03,1)
+    facade.cornice()
     for q in range(34):
-        if abs(q-16.5)>1.2 and rnd.random()<.6: lit(-9.9+q*.6,-8.6,21.6,.14,.34)
+        if abs(q-16.5)>1.2 and rnd.random()<.6: facade.window(-9.9+q*.6,-8.623,21.6,.14,.34)
     # 門洞：五道厚重的人字框，一道比一道深
     e=[0,.95,1.9,2.95,4.05,5.6]; y=[8.2,6.0,3.7,1.3,-1.6]
     for k in range(5):
@@ -92,17 +94,26 @@ def gate():
                 t0,t1=q/nseg,(q+1)/nseg; L=lambda p,t:(s*p[0]*(1-t),p[1]*t); u=g/a[1]*(1 if q else 0); vv=g/a[1]*(1 if q<nseg-1 else 0)
                 P=[L(a,t0+u),L(b,t0+u),L(b,t1-vv),L(a,t1-vv)]; P=P if s<0 else P[::-1]; plate('fr',P,[],F,y[k]+random.uniform(-.03,.03),13.0,'conc',.06,2)
         if k==3: plate(f'ln{k}',chev(off(b,.05),off(b,-.012)),[],F,y[k]+1.25,y[k]+1.42,'lamp',0)
-        for s in(-1,1):   # 框緣的壁燈：一盞燈比一層樓高
-            for q in range(1,6): t=q/6.5; lit(s*(off(T0,e[k]+.45)[0]*(1-t)),y[k]-.04,off(T0,e[k]+.45)[1]*t,.07,.20)
+        for s in(-1,1): facade.jamb(s,k,e[k],y[k])
+        # 每道框背後連續的鋼襯板，支承分段門楣，封住背光透縫。
+        facade.backfix(a,b)
+        plate('lining',chev(off(a,-.031),off(b,.024)),[],F,12.932,13.054,'iron',.009)
+    plate('reveal',chev(off(T0,.06),off(T0,.009)),[],F,8.123,13.206,'steel',.009)
     for s in(-1,1):
         buttress(s*15.5,2.2,-17,26,6.0); buttress(s*27,2.6,-20,24,5.4); buttress(s*39,2.6,-17,15.5,3.0)
-        box('bas',min(s*7,s*54),max(s*7,s*54),-5.5,12,-.8,.9,'conc',.10); box('bas2',min(s*11.5,s*56),max(s*11.5,s*56),-9.5,12,-.8,.35,'conc',.10)
-        stair(min(s*12.4,s*13.6),max(s*12.4,s*13.6),-10.6,0,.35,8); stair(min(s*18.6,s*20.2),max(s*18.6,s*20.2),-6.4,.35,.9,12)
-        for q in range(9): x=s*(12.6+q*4.6); box('door',x-.13,x+.13,-5.53,-5.4,.35,.35+.36,'lamp',0) if q%2==0 else None
-        for q in range(20): x=s*(12+q*2.1); box('post',x-.035,x+.035,-9.3,-9.23,.35,.95,'iron',0); lit(x,-9.32,.98,.08,.08)
-        for q in range(3):  # 鋼索：從塔身拉到沙地的錨座
-            x=s*(20+q*7.5); xt=s*(6+q*7); zt=44-q*8; yt=yf(zt)-1.0; A=(x,-27+q*2.5,.6); tube('cab',[tuple(A[c]+((xt,yt,zt)[c]-A[c])*t-(3.2*math.sin(pi*t) if c==2 else 0) for c in range(3)) for t in [k/14 for k in range(15)]],.075,'iron',6); box('anc',x-1.1,x+1.1,A[1]-1.3,A[1]+1.0,-.6,1.0,'conc',.12)
+        box('bas',min(s*7,s*54),max(s*7,s*54),-5.5,12,-.8,.9,'conc',.10); box('bas2',min(s*11.5,s*56),max(s*11.5,s*56),-9.5,11.91,-.71,.35,'conc',.10)
+        facade.stepflight(*sorted((s*12.4,s*13.6)),-9.5,0,.35)
+        # 上段樓梯避開第一道飛扶壁和活動滑座，保留平台上的轉身空間。
+        facade.stepflight(*sorted((s*17.0,s*18.1)),-5.5,.35,.9)
+        facade.gallery(s)
+        for q in (0,2,4,6,8): facade.fit('service',facade.service,(s*(12.6+q*4.6),-5.5,.35))
+        for q in range(20): facade.fit('marker',facade.marker,(s*(12+q*2.1),-9.265,.35))
+        for q in range(3):
+            zt=44-q*8; facade.stay(s*(20+q*7.5),s*(6+q*7),yf(zt)-1.0,zt,-27+q*2.5)
+    facade.sand()
     plate('back',[(-13.5,-.6),(13.5,-.6),(13.5,19),(-13.5,19)],[[(-8.9,-.55),(8.9,-.55),(0,13.6)]],F,6.5,12.8,'conc',0)   # 門框兩側的實牆，補住驗收抓到的破口
+
+    facade.install()
 
 # ---------------- 塔內：層層內縮的混凝土巨塔 ----------------
 CY=74.0; HT=[12,10.5,10,9.5,9,8,6.5,4.5]; HZ=[sum(HT[:i]) for i in range(len(HT)+1)]; RI=lambda z:60-35*z/70     # 塔心、各層高、內緣半寬
