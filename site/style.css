@@ -240,3 +240,11 @@ body.ld #sec,body.ld #title,body.ld #wn,body.ld #sgh{opacity:0!important}
 @keyframes sgin{from{opacity:0}}
 @media (prefers-reduced-motion:reduce){#sgl .r1,#sgl .r2{animation:none}}
 @media (max-aspect-ratio:9/10){#sgp b{font-size:23px}#sgp span{font-size:15px}}
+/* 白紙底的世界：平常的字改成深色，打開作品時才用深底白字 */
+body.warp #skip{text-shadow:0 0 14px #000,0 0 5px #000,0 1px 2px #000}
+body.paper::after{background:linear-gradient(#f4f1ea00,#f4f1eae0)}
+body.paper[data-sg=""] :is(#sec,#wn,#sgh){color:#171717;text-shadow:0 0 3px #f4f1ea,0 0 8px #f4f1ea,0 0 18px #f4f1ea}
+body.paper[data-sg=""] #wn span{color:#171717}
+body.paper[data-sg=""] #sec span:nth-child(2)::before{background:#17171780}
+body.paper[data-sg=""] #sgh :is(kbd,small){color:#4a4238;opacity:1}
+body.paper #sgt,body.paper .sga .lb,body.paper .lb kbd{color:#f0e2cb}
