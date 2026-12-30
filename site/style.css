@@ -179,13 +179,7 @@ body[data-sg="w"] #sgn{opacity:1;left:50%;top:50%;transform:translate(-50%,-50%)
 body[data-sg="w"] #sgn b{font-size:30px;line-height:1.3}
 body[data-sg="w"] #sgn span{display:block;font-size:16px}
 body[data-sg="w"] #sgn small{display:block;margin-top:8px;font-size:15px;color:#ffc88a}
-body[data-sg="d"] #sgn{opacity:1;left:66.5vw;top:14vh;width:28.5vw;max-width:470px}
-body[data-sg="d"] #sgn i{font-style:normal;font-size:15px;color:#ffc88a}
-body[data-sg="d"] #sgn b{font-size:clamp(24px,2.35vw,38px);line-height:1.3;margin:6px 0 4px;text-wrap:balance;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
-body[data-sg="d"] #sgn span{display:block;font-size:16px;color:#e4d6bf}
-body[data-sg="d"] #sgn .st{font-family:"Noto Sans TC",sans-serif;font-size:15.5px;line-height:1.65;margin:2px 0 10px;color:#efe2cc}
-body[data-sg="d"] #sgn p{margin:16px 0 0;font-size:16px;line-height:1.7;color:#efe2cc}
-body[data-sg="d"] #sgn em{display:block;font-style:normal;font-weight:700;color:#fff}
+body[data-sg="d"] #sgn{left:0;top:0;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 #sgi{position:absolute;left:50%;top:4.2vh;transform:translateX(-50%);width:min(330px,56vw);opacity:0;visibility:hidden;transition:opacity .5s .4s}
 body[data-sg="g"] #sgi{opacity:1;visibility:visible;pointer-events:auto}
 #sgq{width:100%;border:0;background:none;outline:0;color:#fff;font:700 24px/1.6 "Noto Serif TC","Songti TC",serif;text-align:center;text-shadow:inherit;caret-color:#c98bff;user-select:text;-webkit-user-select:text}
@@ -221,14 +215,28 @@ body.magic #toast{background:none;font-family:"Noto Serif TC",serif;font-weight:
   #sgx{right:16px;top:12px}
   #sgi{top:16px;left:16px;transform:none;width:70vw}
   #sgq{text-align:left;font-size:20px}
-  body[data-sg="d"] #sgn{left:16px;right:16px;width:auto;top:auto;bottom:36.5vh;max-width:none}
-  body[data-sg="d"] #sgn b{font-size:22px;-webkit-line-clamp:2}
-  body[data-sg="d"] #sgn i{font-size:13px}
-  body[data-sg="d"] #sgn span{font-size:14px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
-  body[data-sg="d"] #sgn p{margin-top:6px;font-size:14px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-  .sga .lb{font-size:12px;padding-top:2px;line-height:1.3}.sga .lb b{font-size:14px}
+            .sga .lb{font-size:12px;padding-top:2px;line-height:1.3}.sga .lb b{font-size:14px}
   #sgt{bottom:15.4vh;font-size:13px;max-width:94vw;overflow:hidden;text-overflow:ellipsis}
 }
 #sgs{position:absolute;left:50%;bottom:5vh;transform:translateX(-50%);font-size:15px;color:#d9c8f2;opacity:0;transition:opacity .5s;pointer-events:none}
 body.rip #sgs{opacity:.85;transition-delay:.8s}
 body.rip #sgi,body.rip #sgc,body.rip #sgn{opacity:0!important}
+
+#sgl{position:absolute;inset:0;pointer-events:none;--d:300px;--y:46vh}
+#sgl svg{position:absolute;left:50%;top:var(--y);width:var(--d);height:var(--d);margin:calc(var(--d)/-2) 0 0 calc(var(--d)/-2);overflow:visible;fill:none;stroke:#cdbcff;stroke-width:.9;will-change:transform,opacity;animation:sgin .6s both}
+#sgl .r1{opacity:.5;animation:sgr 38s linear infinite}
+#sgl .r2{stroke:#efe6ff;stroke-width:1.5;opacity:.85;animation:sgr 7s linear infinite reverse}
+#sgl .r3{transform:rotate(-90deg);animation:none;stroke:#cdbcff40}
+#sgl .ar{stroke:#ffd9a6;stroke-width:2.2;stroke-dasharray:100;stroke-dashoffset:100;stroke-linecap:round}
+#sgl.go svg{transition:opacity .45s;opacity:0}
+#sgp{position:absolute;left:50%;top:calc(var(--y) + var(--d)*.60);transform:translateX(-50%);text-align:center;text-shadow:0 0 18px #000,0 0 6px #000,0 1px 3px #000;font-family:"Noto Serif TC","Songti TC",serif;width:min(560px,90vw)}
+#sgp b{display:block;font-size:30px;line-height:1.35;text-wrap:balance}
+#sgp span{display:block;margin-top:4px;font-size:17px;color:#e2d6ff;font-variant-numeric:tabular-nums}
+#sgp button{margin-top:18px;padding:8px 14px;font-size:15px;color:#cfc6e6;pointer-events:auto;text-shadow:inherit}
+#sgp button:hover{color:#fff}
+#sgl.go #sgp{transition:opacity .3s;opacity:0}
+body.ld #sec,body.ld #title,body.ld #wn,body.ld #sgh{opacity:0!important}
+@keyframes sgr{to{transform:rotate(360deg)}}
+@keyframes sgin{from{opacity:0}}
+@media (prefers-reduced-motion:reduce){#sgl .r1,#sgl .r2{animation:none}}
+@media (max-aspect-ratio:9/10){#sgp b{font-size:23px}#sgp span{font-size:15px}}

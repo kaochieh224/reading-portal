@@ -18,6 +18,8 @@ const gap = (a, b, f) => a && a[1] !== b[1] && !/[，。、：；！？」』）
 function width(g, t, f) { let x = 0, p; for (const r of runs(t)) { x += gap(p, r, f) + g.measureText(r[0]).width; p = r; } return x; }
 function text(g, t, x, y, f) { let p; for (const r of runs(t)) { x += gap(p, r, f); g.fillText(r[0], x, y); x += g.measureText(r[0]).width; p = r; } }
 function tokens(t) { const o = []; for (const s of seg(t)) { const l = o.length - 1; if (l >= 0 && (/^\s+$/.test(s) || NOHEAD.test(s) || GLUE.test(s) || OPEN.test(o[l]))) o[l] += s; else o.push(s); } return o; }
+/* 內文斷行：依詞語，標點不落在行首 */
+export function wrap(g, t, w) { const o = []; let l = ''; for (const s of tokens(t)) { for (const q of width(g, s, 16) > w ? [...s] : [s]) { if (l && g.measureText((l + q).trimEnd()).width > w) { o.push(l.trimEnd()); l = q.trimStart(); } else l += q; } } if (l.trim()) o.push(l.trimEnd()); return o; }
 /* 最少行數、各行長度盡量平均；放不下回傳 null */
 function breakLines(g, tk, w, f, max, split) {
   if (split) tk = tk.flatMap(s => width(g, s.trimEnd(), f) <= w || /^[\u0021-\u024f\s]+$/.test(s) ? [s] : [...s]); const n = tk.length, W = (i, j) => width(g, tk.slice(i, j).join('').trimEnd(), f); if (tk.some(s => width(g, s.trimEnd(), f) > w)) return null;
