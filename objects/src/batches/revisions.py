@@ -12,5 +12,5 @@ ROUNDS = {
     "09": "b168ceb6 995c4de3 e74c67cf 45cae577 edd26142 84448f02 cb8b6fb4 b0a3ea2a 9aa5adc0 8859f97c d306f5eb 30ce4180 021fc6d0 9857e3f0 ae5fad8b ea5055a0 79cb7266 eff55161 f2980701 a27ef7c6".split(),
     "10": "b125de17 d4989c29 537b72b3 d1b41cd7 02f465a7 a6d3e680 62739521 efb875b7 676a0f14 71f9efac db397b0e 1f77c355 2c97fb80 d79e9c7c feb20e89 c83e3706 49fe40ad 3aa77ba6 f1a02fa9 ab7fa529 cf8d9f8c 154353ac 591f6063".split(),
 }
-RELEASED = 6
+RELEASED = 7
 ROUND = {key: code for code, keys in ROUNDS.items() if int(code) <= RELEASED for key in keys}

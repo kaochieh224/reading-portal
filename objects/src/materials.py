@@ -841,3 +841,56 @@ FINISHES.update({
     "Tin.Marmalade":Finish("C75D2F",.43,.96,"slip","sheetiron-n",.31,144,"satinmill-mr"),
 })
 
+
+FINISHES.update({
+    "Monitor.Iris":Finish("F7E8C8",.07,.47,"retinal","slip-n",.089,101,"satinmill-mr"),
+    "Cotton.Plaid":Finish("F9F0E0",.009,.976,"creamcheck","flannel-n",.71,121,"flannel-mr"),
+    "Nappa.Smoke":Finish("4B494B",.013,.91,"slip","hide-n",.48,114,"pullup-mr"),
+    "Nappa.Seam":Finish("383539",.028,.94,"pullup","hide-n",.58,77,"satinmill-mr"),
+})
+EMITTERS["Monitor.Iris"]=[.031,.024,.012]
+
+
+FINISHES.update({
+    "Tin.Orchard":Finish("F7ECCB",.15,.8,"orchard","washi-n",.26,117,"washi-mr"),
+})
+
+
+
+FINISHES.update({
+    "Ink.Fortunes":Finish("FFF4DE",0,.98,"fortunes","washi-n",.47,115,"washi-mr"),
+    "Clock.Viridian":Finish("72FED1",.09,.69,"dial","dial-n",.22,3780,"dial-mr"),
+})
+EMITTERS["Clock.Viridian"]=[.032,.456,.159]
+
+
+
+FINISHES.update({
+    "Timber.Willow":Finish("FFFFF1",.008,.961,"timber","timber-n",.51,176,"timber-mr"),
+    "Resin.Bay":Finish("E0F0FE",.106,.834,"","slip-n",.26,534,"satinmill-mr"),
+    "Foam.Pewter":Finish("A3C0C6",.015,.91,"slip","hide-n",.32,251,"satinmill-mr"),
+})
+
+
+
+FINISHES.update({
+    "Strap.Address":Finish("FFFFF1",.019,.922,"scribble","slip-n",.4,101,"satinmill-mr"),
+    "Resin.Citron":Finish("E0E452",.018,.86,"slip","slip-n",.24,143,"satinmill-mr"),
+    "Rubber.Reed":Finish("9BB338",.017,.94,"slip","slip-n",.23,86,"satinmill-mr"),
+})
+
+
+
+FINISHES.update({
+    "Light.Accept":Finish("92EC50",.04,.49,"slip","slip-n",.09,7,"slip-mr"),
+    "Steel.Lancet":Finish("C6C7C3",.914,.96,"satinmill","slip-n",.078,95,"satinmill-mr"),
+})
+EMITTERS["Light.Accept"]=[.247,.989,.029]
+
+
+
+FINISHES.update({
+    "China.Meadow":Finish("FFFDFA",.045,.53,"blueleaf","slip-n",.095,147,"satinmill-mr"),
+    "China.Pearl":Finish("ECEFF3",.08,.54,"","slip-n",.135,86,"satinmill-mr"),
+})
+

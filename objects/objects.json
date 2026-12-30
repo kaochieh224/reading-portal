@@ -233,42 +233,37 @@
   },
   {
     "id": "ee6a022d",
-    "object": "攜帶式動態偵測器",
-    "why": "陸戰隊員盯著螢幕上的光點，聽見逼近的嗶聲，卻看不見牆後的異形。",
+    "object": "手持動態偵測器",
+    "why": "陸戰隊員握著偵測器，看見藍色螢幕上的光點越來越近，卻看不見牆後的異形。",
     "confidence": "high",
     "size_m": [
-      0.164,
-      0.209612,
-      0.126
+      0.3133749,
+      0.224,
+      0.207509
     ],
     "tris": [
-      10600,
-      1208,
-      152
+      9510,
+      1780,
+      276
     ],
     "materials": [
-      "Rubber.Fretted",
-      "Steel.Blue",
-      "Steel.Cast",
-      "Paint.Moss",
-      "Rubber.Soot",
-      "Optics.Iris",
-      "Metal.BlackOxide",
-      "Paint.Asphalt",
-      "Paint.Oxide",
-      "Steel.Worn",
-      "Resin.Polish",
-      "Hide.Saddle",
-      "Light.Phosphor",
-      "Metal.Satin",
-      "Alloy.OldNickel",
-      "Enamel.Ivory",
+      "Polymer.Stone",
+      "Polymer.Field",
+      "Resin.Graphite",
       "Enamel.Carbon",
-      "Print.Stencil",
-      "Alloy.File",
-      "Dust.Seam",
-      "Paper.Aged",
-      "Alloy.Pitted"
+      "Light.Azure",
+      "Light.Pixel",
+      "Aluminium.Hairline",
+      "Metal.BlackOxide",
+      "Aluminium.Dark",
+      "Rubber.Charcoal",
+      "Enamel.Cinder",
+      "Paint.Garnet",
+      "Paint.Fog",
+      "Hide.Slate",
+      "Enamel.Taillight",
+      "Rubber.Soot",
+      "Nickel.Smoked"
     ],
     "seed": 3999924781,
     "status": "passed"
@@ -342,68 +337,65 @@
   },
   {
     "id": "72dd47d8",
-    "object": "木馬玩具",
-    "why": "木馬底下的日期，讓複製人開始追查一段他以為屬於自己的童年。",
+    "object": "蹄底刻著日期的小木馬",
+    "why": "木馬腳底的日期讓複製人開始追查一段他以為屬於自己的童年。",
     "confidence": "high",
     "size_m": [
-      0.13,
-      0.089976,
-      0.0561552
+      0.111,
+      0.11,
+      0.03
     ],
     "tris": [
-      9618,
-      1498,
-      300
+      5020,
+      576,
+      342
     ],
     "materials": [
-      "Timber.Red",
-      "Timber.Drift",
-      "Alloy.OldNickel",
-      "Metal.BlackOxide",
-      "Timber.Ebony",
-      "Timber.Walnut",
-      "Hide.Black",
-      "Hide.Pullup",
-      "Timber.Scrape",
-      "Wax.Thread"
+      "Timber.Oiled",
+      "Timber.Rail",
+      "Timber.Incision",
+      "Timber.Scrape"
     ],
     "seed": 1927104472,
     "status": "passed"
   },
   {
     "id": "de57d467",
-    "object": "單眼測試儀",
-    "why": "探員一邊提問，一邊透過鏡頭觀察瞳孔的細微反應，藉此分辨人類和複製人。",
+    "object": "觀察瞳孔的測試儀",
+    "why": "探員一邊提問，一邊從螢幕觀察瞳孔的細微反應，藉此分辨人類和複製人。",
     "confidence": "high",
     "size_m": [
-      0.17,
-      0.205275,
-      0.186862
+      0.548,
+      0.445,
+      0.313
     ],
     "tris": [
-      11532,
-      1392,
-      232
+      8686,
+      1674,
+      342
     ],
     "materials": [
-      "Steel.Blue",
+      "Rubber.Charcoal",
+      "Resin.Graphite",
+      "Enamel.Cinder",
+      "Aluminium.Dark",
+      "Steel.Cast",
       "Metal.Satin",
-      "Steel.Worn",
-      "Rubber.Fretted",
-      "Resin.Smoke",
-      "Enamel.Carbon",
-      "Print.Stencil",
-      "Paint.Aubergine",
-      "Optics.Iris",
-      "Alloy.OldNickel",
-      "Optics.Cyan",
-      "Optics.Violet",
-      "Rubber.Soot",
-      "Light.Phosphor",
-      "Paint.Ivory",
-      "Resin.Polish",
-      "Oxide.Crust",
-      "Alloy.File"
+      "Alloy.Blackened",
+      "Glass.Scout",
+      "Monitor.Iris",
+      "Aluminium.Hairline",
+      "Metal.BlackOxide",
+      "Light.Celadon",
+      "Hide.Slate",
+      "Hide.Saddle",
+      "Enamel.Taillight",
+      "Paint.Cream",
+      "Metal.Dust",
+      "Nickel.Smoked",
+      "Glass.Obsidian",
+      "Nickel.Cold",
+      "Glass.Cornea"
     ],
     "seed": 3730297959,
     "status": "passed"
@@ -445,81 +437,59 @@
   },
   {
     "id": "944d93f4",
-    "object": "停在午夜的床頭鐘",
-    "why": "午夜一到，城裡的人全睡著了，醒來時連住處和身世都可能換過。",
+    "object": "地下城的綠光大鐘",
+    "why": "大鐘一到午夜，城裡的人全睡著了，醒來時連住處和身世都可能換過。",
     "confidence": "high",
     "size_m": [
-      0.14036,
-      0.1768629,
-      0.079
+      4.066,
+      4.273,
+      0.973
     ],
     "tris": [
-      10552,
-      1368,
-      256
+      8024,
+      1656,
+      312
     ],
     "materials": [
-      "Paint.Moss",
-      "Paint.Ivory",
-      "Print.Dial",
-      "Steel.Blue",
-      "Alloy.Pitted",
-      "Rubber.Soot",
-      "Hide.Saddle",
-      "Enamel.Carbon",
-      "Alloy.Foxed",
-      "Dust.Seam",
-      "Alloy.Blackened",
-      "Alloy.OldNickel",
+      "Steel.Cast",
       "Metal.Satin",
-      "Metal.BlackOxide",
-      "Oxide.Crust",
-      "Alloy.Bare",
-      "Oxide.Wash",
-      "Steel.Worn",
-      "Paint.Oxide"
+      "Alloy.Pitted",
+      "Clock.Viridian",
+      "Alloy.Blackened",
+      "Aluminium.Dark",
+      "Nickel.Smoked",
+      "Oxide.Crust"
     ],
     "seed": 2488112116,
     "status": "passed"
   },
   {
     "id": "995cb44b",
-    "object": "醫療艙控制台",
+    "object": "白色環形醫療艙床",
     "why": "太空站上的人躺進醫療艙就能治病，地球上的人卻連進站的資格都沒有。",
     "confidence": "high",
     "size_m": [
-      0.315,
-      0.238264,
-      0.1747385
+      3.312,
+      1.885,
+      1.814
     ],
     "tris": [
-      10112,
-      776,
-      112
+      10812,
+      2012,
+      256
     ],
     "materials": [
-      "Steel.Blue",
-      "Paint.Fog",
-      "Steel.Cast",
-      "Alloy.Tin",
-      "Metal.Satin",
-      "Optics.Iris",
-      "Paint.Petrol",
-      "Paint.Oxide",
-      "Metal.BlackOxide",
-      "Rubber.Fretted",
-      "Optics.Cyan",
-      "Light.Phosphor",
-      "Enamel.Carbon",
-      "Print.Stencil",
-      "Dust.Seam",
-      "Resin.Polish",
-      "Alloy.File",
-      "Oxide.Wash",
-      "Steel.Worn",
-      "Alloy.Pitted",
-      "Rubber.Soot",
-      "Alloy.Blackened"
+      "Aluminium.Dark",
+      "Resin.Bay",
+      "Nickel.Cold",
+      "Foam.Pewter",
+      "Resin.Audiology",
+      "Aluminium.Hairline",
+      "Resin.Cream",
+      "Light.Celadon",
+      "Light.Pixel",
+      "Nickel.Smoked",
+      "Light.Fluorescent"
     ],
     "seed": 2572989515,
     "status": "passed"
@@ -832,44 +802,31 @@
   },
   {
     "id": "246b3595",
-    "object": "夢境研究頭帶",
-    "why": "研究人員戴上裝置就能走進別人的夢，醒來後夢裡的景象卻還跟著他們。",
+    "object": "白色分岔的入夢裝置",
+    "why": "研究人員戴上這件小裝置就能走進別人的夢，醒來後夢裡的景象卻還跟著他們。",
     "confidence": "high",
     "size_m": [
-      0.2393104,
-      0.062,
-      0.2375
+      0.0903786,
+      0.1771229,
+      0.0456147
     ],
     "tris": [
-      11268,
-      1356,
-      232
+      7430,
+      1544,
+      270
     ],
     "materials": [
-      "Hide.Black",
-      "Paint.Asphalt",
-      "Steel.Cast",
-      "Alloy.OldNickel",
-      "Resin.Smoke",
-      "Glass.Amber",
-      "Steel.Worn",
-      "Alloy.Tin",
-      "Metal.Satin",
+      "Resin.Bay",
+      "Foam.Pewter",
+      "Aluminium.Hairline",
+      "Glass.Opal",
+      "Nickel.Cold",
+      "Aluminium.Dark",
+      "Resin.Cream",
+      "Light.Celadon",
       "Metal.BlackOxide",
-      "Hide.Tobacco",
-      "Alloy.Patina",
-      "Steel.Blue",
-      "Cloth.Coal",
-      "Rubber.Fretted",
-      "Enamel.Carbon",
-      "Print.Stencil",
-      "Wax.Thread",
-      "Alloy.Pitted",
-      "Resin.Polish",
-      "Oxide.Crust",
-      "Oxide.Wash",
-      "Alloy.Bare",
-      "Optics.Iris"
+      "Light.Fluorescent",
+      "Resin.Audiology"
     ],
     "seed": 611005845,
     "status": "passed"
@@ -1163,36 +1120,30 @@
   },
   {
     "id": "2dba8aa6",
-    "object": "只剩一截的自行車鎖",
-    "why": "父親得騎車上工，單車一丟，一家人的生計也跟著沒了著落。",
+    "object": "失竊的黑色單車",
+    "why": "父親得騎單車四處貼海報，車子一丟，一家人的生計也跟著沒了著落。",
     "confidence": "high",
     "size_m": [
-      0.11648,
-      0.1426053,
-      0.0333793
+      1.8332601,
+      1.067,
+      0.5464182
     ],
     "tris": [
-      9108,
-      924,
-      220
+      6292,
+      2570,
+      312
     ],
     "materials": [
-      "Alloy.Blackened",
-      "Paint.Garnet",
+      "Rubber.Charcoal",
+      "Nickel.Smoked",
       "Steel.Cast",
-      "Alloy.Foxed",
-      "Enamel.Carbon",
-      "Alloy.Pitted",
-      "Steel.Worn",
-      "Metal.Satin",
-      "Print.Stencil",
-      "Metal.BlackOxide",
-      "Alloy.File",
-      "Alloy.Bare",
-      "Oxide.Crust",
-      "Residue.Oil",
-      "Alloy.OldNickel",
-      "Alloy.Tin"
+      "Enamel.Cinder",
+      "Aluminium.Hairline",
+      "Nickel.Cold",
+      "Alloy.Blackened",
+      "Hide.Porter",
+      "Steel.Rust",
+      "Glass.Mirror"
     ],
     "seed": 767199910,
     "status": "passed"
@@ -3804,28 +3755,31 @@
   },
   {
     "id": "a25e670f",
-    "object": "畢業季木槳",
-    "why": "暑假開始前，高年級學生拿著木槳追趕新生，把欺負人當成入學儀式。",
+    "object": "塗滿紅字的木槳",
+    "why": "暑假開始前，高年級學生拿著寫滿塗鴉的木槳追趕新生，把欺負人當成入學儀式。",
     "confidence": "high",
     "size_m": [
-      0.7290231,
-      0.02615,
-      0.131
+      0.7773251,
+      0.1500137,
+      0.0499006
     ],
     "tris": [
-      6184,
-      1516,
-      164
+      5216,
+      700,
+      238
     ],
     "materials": [
       "Timber.Maple",
-      "Hide.Tobacco",
-      "Alloy.Pitted",
-      "Enamel.Carbon",
+      "Timber.Willow",
+      "Hide.Piping",
       "Timber.Incision",
+      "Wax.Thread",
+      "Enamel.Vermilion",
+      "Hide.Lounge",
       "Timber.Scrape",
-      "Dust.Seam",
-      "Steel.Worn"
+      "Timber.Pine",
+      "Enamel.Carbon",
+      "Timber.Birch"
     ],
     "seed": 2724095759,
     "status": "passed"
@@ -4553,32 +4507,32 @@
   },
   {
     "id": "ee077406",
-    "object": "撐眼器",
-    "why": "接受矯正治療的少年被撐開眼皮，坐在銀幕前連閉眼的自由都沒有。",
+    "object": "連著電極線的撐眼器",
+    "why": "接受矯正治療的少年被頭帶和金屬夾固定在銀幕前，連想閉眼都辦不到。",
     "confidence": "high",
     "size_m": [
-      0.086,
-      0.0146884,
-      0.048
+      0.3171352,
+      0.1163859,
+      0.3395705
     ],
     "tris": [
-      9476,
-      1772,
-      208
+      8436,
+      2580,
+      400
     ],
     "materials": [
-      "Cloth.Night",
-      "Cloth.Indigo",
-      "Cloth.Binding",
-      "Steel.Blue",
-      "Alloy.OldNickel",
-      "Alloy.File",
-      "Alloy.Tin",
-      "Metal.Dull",
-      "Rubber.Charcoal",
-      "Alloy.Pitted",
-      "Alloy.Blackened",
-      "Metal.BlackOxide"
+      "Enamel.Cinder",
+      "Hide.Slate",
+      "Resin.Graphite",
+      "Aluminium.Dark",
+      "Nickel.Cold",
+      "Nickel.Smoked",
+      "Enamel.Taillight",
+      "Aluminium.Hairline",
+      "Paint.Garnet",
+      "Rubber.Soot",
+      "Cloth.Khaki",
+      "Rubber.Charcoal"
     ],
     "seed": 3993465862,
     "status": "passed"
@@ -4654,34 +4608,30 @@
   },
   {
     "id": "e013761b",
-    "object": "繫著鐵鍊的車輪",
-    "why": "鎮民把沉重的鐵輪拴在葛蕾絲身上，讓她再也跑不遠。",
+    "object": "鐵輪、長鍊與頸圈",
+    "why": "鎮民用鐵鍊把葛蕾絲的頸圈和沉重的鐵輪拴在一起，讓她再也跑不遠。",
     "confidence": "high",
     "size_m": [
-      0.5309268,
-      0.50999,
-      0.2645
+      1.5669533,
+      0.1485,
+      0.6453364
     ],
     "tris": [
-      8894,
-      2464,
-      304
+      8632,
+      2596,
+      324
     ],
     "materials": [
-      "Steel.Cast",
       "Alloy.Pitted",
-      "Alloy.Tempered",
-      "Steel.Rust",
+      "Steel.Cast",
       "Alloy.Blackened",
+      "Nickel.Smoked",
+      "Aluminium.Dark",
       "Oxide.Crust",
-      "Steel.Worn",
-      "Metal.Stained",
-      "Metal.BlackOxide",
-      "Alloy.Foxed",
-      "Hide.Charred",
-      "Steel.Blue",
       "Metal.Satin",
-      "Alloy.Tin"
+      "Hide.Slate",
+      "Nickel.Cold",
+      "Enamel.Carbon"
     ],
     "seed": 3759371803,
     "status": "passed"
@@ -7091,31 +7041,30 @@
   },
   {
     "id": "b3cd381b",
-    "object": "套在一起的兩件襯衫",
-    "why": "衣櫃裡一件襯衫抱著另一件，衣服上還留著兩人在山上打鬧時的血跡。",
+    "object": "格紋襯衫裡的丹寧襯衫",
+    "why": "一件襯衫裹著另一件，衣服上還留著兩個人在斷背山打鬧時的血跡。",
     "confidence": "high",
     "size_m": [
       0.673997,
-      0.8624037,
+      0.8567266,
       0.2211583
     ],
     "tris": [
-      10814,
-      2918,
+      10340,
+      2828,
       326
     ],
     "materials": [
-      "Cloth.Ranch",
+      "Cloth.Denim",
+      "Cotton.Plaid",
+      "Cloth.Flax",
       "Cloth.Indigo",
-      "Cloth.Night",
-      "Cloth.Warp",
       "Hide.Raw",
       "Alloy.Pitted",
-      "Cloth.Soft",
+      "Cloth.Muslin",
       "Cloth.Canvas",
       "Pigment.Print",
-      "Alloy.Foxed",
-      "Timber.Birch"
+      "Nickel.Smoked"
     ],
     "seed": 3016570907,
     "status": "passed"
@@ -7148,8 +7097,8 @@
   },
   {
     "id": "dbd6700a",
-    "object": "百貨公司櫃檯的皮手套",
-    "why": "卡蘿把手套留在玩具櫃檯，年輕店員寄還手套，兩人才又有了見面的機會。",
+    "object": "遺落在櫃檯的深灰皮手套",
+    "why": "卡蘿把皮手套留在玩具櫃檯，年輕店員寄還手套，兩人才又有了見面的機會。",
     "confidence": "high",
     "size_m": [
       0.1908494,
@@ -7162,43 +7111,41 @@
       320
     ],
     "materials": [
-      "Hide.Oxblood",
-      "Hide.Tobacco",
+      "Nappa.Smoke",
+      "Nappa.Seam",
       "Hide.Saddle",
-      "Hide.Lining",
       "Hide.Charred",
-      "Hide.Pullup",
+      "Hide.Slate",
       "Alloy.OldNickel",
-      "Hide.Nap"
+      "Hide.Smoke"
     ],
     "seed": 3688263690,
     "status": "passed"
   },
   {
     "id": "144e6c01",
-    "object": "翻開的塔羅牌",
-    "why": "等待檢查報告的歌手先去算命，牌一翻開，她更擔心剩下的時間。",
+    "object": "翻開的人物塔羅牌",
+    "why": "女歌手等著檢查報告，先找人算命，牌一翻開，她更擔心自己還能活多久。",
     "confidence": "high",
     "size_m": [
-      0.2115975,
-      0.00426,
-      0.1509347
+      0.204,
+      0.0486693,
+      0.149
     ],
     "tris": [
-      7184,
-      960,
-      120
+      6428,
+      548,
+      140
     ],
     "materials": [
-      "Paper.Tide",
-      "Enamel.Carbon",
-      "Paper.Teal",
-      "Paint.Ochre",
-      "Hide.Raw",
-      "Pigment.Print",
-      "Paper.Kraft",
-      "Paper.Ruby",
-      "Paint.Cream"
+      "Felt.Velvet",
+      "Paper.Return",
+      "Paper.Cut",
+      "Paper.Aged",
+      "Felt.Cuff",
+      "Paper.Fuzz",
+      "Wax.Thread",
+      "Ink.Fortunes"
     ],
     "seed": 340683777,
     "status": "passed"
@@ -7795,34 +7742,41 @@
   },
   {
     "id": "e2ab7212",
-    "object": "藏在牆裡的鐵皮糖果盒",
-    "why": "艾蜜莉拆開浴室鬆動的磁磚，找到了上一個住戶小時候藏起來的寶貝。",
+    "object": "牆裡的花鐵盒",
+    "why": "艾蜜莉在浴室磁磚後面找到一只小鐵盒，裡頭的彈珠和單車小人喚回前住戶的童年。",
     "confidence": "high",
     "size_m": [
-      0.1926856,
-      0.1612195,
-      0.1554602
+      0.228,
+      0.1314096,
+      0.1422665
     ],
     "tris": [
-      6898,
-      1196,
-      260
+      6560,
+      2082,
+      280
     ],
     "materials": [
-      "Alloy.Foxed",
-      "Paint.English",
+      "Steel.Spalled",
+      "Metal.Satin",
+      "Tin.Marmalade",
+      "Tin.Rosette",
+      "Alloy.Pitted",
       "Alloy.Tin",
-      "Oxide.Crust",
-      "Paint.Cream",
-      "Steel.Cast",
-      "Paint.Garnet",
-      "Paper.Tide",
-      "Paint.Ochre",
-      "Crystal.Optical",
+      "Crystal.Pressed",
       "Pigment.Cobalt",
-      "Light.Amber",
-      "Glass.Tinted",
-      "Rubber.Fretted"
+      "Enamel.Turquoise",
+      "Enamel.Vermilion",
+      "Paper.Aged",
+      "Ink.Rosette",
+      "Alloy.Gilt",
+      "Aluminium.Dark",
+      "Nickel.Cold",
+      "Enamel.Taillight",
+      "Nickel.Smoked",
+      "Steel.Cast",
+      "Paint.Dove",
+      "Timber.Ash",
+      "Enamel.Ivory"
     ],
     "seed": 3802886674,
     "status": "passed"
@@ -8029,67 +7983,62 @@
   },
   {
     "id": "644c8c5d",
-    "object": "鳳梨罐頭",
+    "object": "五月一日到期的鳳梨罐頭",
     "why": "失戀的警察每天買一罐五月一日到期的鳳梨，想替這段感情也訂個期限。",
     "confidence": "high",
     "size_m": [
-      0.0884358,
-      0.103,
-      0.0886616
+      0.08844,
+      0.06387,
+      0.08844
     ],
     "tris": [
-      8812,
-      2824,
-      150
+      6532,
+      1852,
+      260
     ],
     "materials": [
-      "Alloy.OldNickel",
-      "Alloy.Tin",
-      "Paper.Tide",
-      "Alloy.Pitted",
+      "Aluminium.Hairline",
       "Paint.English",
-      "Alloy.File",
-      "Alloy.Foxed",
-      "Paint.Ochre",
-      "Paint.Havana",
+      "Tin.Orchard",
+      "Nickel.Smoked",
+      "Steel.Worn",
+      "Alloy.Pitted",
+      "Aluminium.Edge",
+      "Nickel.Cold",
       "Enamel.Carbon",
-      "Oxide.Crust"
+      "Oxide.Crust",
+      "Paper.Fuzz"
     ],
     "seed": 1682738269,
     "status": "passed"
   },
   {
     "id": "5af265ab",
-    "object": "消除記憶的電極帽",
-    "why": "喬爾躺著接受記憶清除，直到共同回憶一段段消失，才發現自己捨不得。",
+    "object": "清除記憶的銀色頭盔",
+    "why": "喬爾躺在金屬頭盔下，等到兩人相處的記憶一段段消失，才發現自己捨不得。",
     "confidence": "high",
     "size_m": [
-      0.333,
-      0.1479759,
-      0.2815327
+      0.487728,
+      0.2801758,
+      0.3163749
     ],
     "tris": [
-      9592,
-      2518,
-      274
+      10300,
+      2008,
+      296
     ],
     "materials": [
-      "Cloth.Night",
-      "Cloth.Duck",
-      "Hide.Black",
-      "Resin.Polish",
-      "Rubber.Soot",
-      "Rubber.Case",
-      "Alloy.Tin",
-      "Cloth.Melon",
-      "Cloth.Strap",
-      "Twine.Crimson",
-      "Rubber.Fretted",
-      "Alloy.Pitted",
-      "Metal.Grey",
-      "Alloy.OldNickel",
-      "Alloy.File",
-      "Cloth.Warp"
+      "Aluminium.Hairline",
+      "Aluminium.Dark",
+      "Nickel.Smoked",
+      "Nickel.Cold",
+      "Resin.Cream",
+      "Resin.Graphite",
+      "Resin.Audiology",
+      "Light.Amber",
+      "Steel.Cast",
+      "Metal.BlackOxide",
+      "Alloy.Pitted"
     ],
     "seed": 1525835179,
     "status": "passed"
@@ -9672,35 +9621,32 @@
   },
   {
     "id": "f1052444",
-    "object": "彈簧折刀",
-    "why": "一名陪審員從口袋掏出另一把相同的刀，讓大家重新考慮那件號稱獨一無二的凶器。",
+    "object": "插在桌上的彈簧折刀",
+    "why": "陪審員把第二把雕花折刀插在桌上，號稱獨一無二的凶器轉眼就有了兩把。",
     "confidence": "high",
     "size_m": [
-      0.231144,
-      0.019045,
-      0.0447064
+      0.16,
+      0.2509499,
+      0.094
     ],
     "tris": [
-      5620,
-      1208,
-      264
+      9320,
+      1592,
+      324
     ],
     "materials": [
-      "Alloy.OldNickel",
-      "Timber.Salt",
-      "Timber.Husk",
-      "Alloy.File",
-      "Alloy.Bare",
-      "Metal.Dull",
-      "Alloy.Pitted",
-      "Alloy.Blackened",
-      "Alloy.Tin",
-      "Steel.Cast",
-      "Alloy.Zinc",
+      "Nickel.Cold",
+      "Nickel.Smoked",
+      "Resin.Graphite",
+      "Resin.Horn",
+      "Aluminium.Edge",
+      "Aluminium.Hairline",
+      "Aluminium.Dark",
       "Metal.BlackOxide",
-      "Timber.Scrape",
-      "Oxide.Crust",
-      "Metal.Stained"
+      "Hide.Slate",
+      "Alloy.Pitted",
+      "Timber.Walnut",
+      "Timber.Scrape"
     ],
     "seed": 4043646020,
     "status": "passed"
@@ -9794,40 +9740,37 @@
   },
   {
     "id": "7f3ade04",
-    "object": "新聞攝影閃光燈",
-    "why": "少年拿起相機拍下里約貧民區的幫派，照片也替他換到進報社工作的機會。",
+    "object": "銀黑色單眼底片相機",
+    "why": "少年拿起相機拍下里約貧民區的幫派，這些照片也替他換到進報社工作的機會。",
     "confidence": "high",
     "size_m": [
-      0.186082,
-      0.34026,
-      0.1491908
+      0.1731853,
+      0.1026226,
+      0.127005
     ],
     "tris": [
-      8652,
-      2184,
-      266
+      9252,
+      1734,
+      302
     ],
     "materials": [
-      "Alloy.OldNickel",
-      "Rubber.Pebble",
-      "Resin.Polish",
-      "Alloy.File",
-      "Glass.Silvered",
-      "Resin.Moulded",
-      "Glass.Opal",
-      "Alloy.Pitted",
-      "Metal.Stained",
+      "Aluminium.Hairline",
+      "Resin.Graphite",
+      "Hide.Slate",
+      "Hide.Saddle",
+      "Enamel.Cinder",
+      "Glass.Obsidian",
+      "Nickel.Cold",
+      "Nickel.Smoked",
       "Alloy.Blackened",
-      "Enamel.Carbon",
-      "Paper.Tide",
-      "Enamel.Vermilion",
-      "Metal.Grey",
-      "Alloy.Tin",
-      "Rubber.Fretted",
-      "Metal.Satin",
+      "Aluminium.Dark",
+      "Aluminium.Edge",
+      "Steel.Cast",
+      "Glass.Cornea",
+      "Paint.Dove",
       "Metal.BlackOxide",
-      "Rubber.Soot",
-      "Rubber.Case"
+      "Paper.Aged",
+      "Enamel.Carbon"
     ],
     "seed": 2134564356,
     "status": "passed"
@@ -10677,31 +10620,31 @@
   },
   {
     "id": "7ed6e168",
-    "object": "寶石八音盒",
-    "why": "失去記憶的少女聽見八音盒熟悉的旋律，童年和祖母相處的日子才有了線索。",
+    "object": "綠松色八音盒",
+    "why": "八音盒裡的小舞者隨著熟悉的旋律轉動，失憶的少女想起了和祖母共度的童年。",
     "confidence": "high",
     "size_m": [
-      0.1962105,
-      0.1522399,
-      0.154083
+      0.1907652,
+      0.2202119,
+      0.2362642
     ],
     "tris": [
-      7504,
-      1560,
-      374
+      7656,
+      2212,
+      362
     ],
     "materials": [
-      "Paint.Garnet",
+      "Gold.Ring",
+      "Enamel.Turquoise",
       "Alloy.Gilt",
-      "Cloth.Plum",
-      "Alloy.Foxed",
-      "Steel.Cast",
+      "Glaze.Whey",
+      "Cloth.Teal",
       "Glass.Silvered",
       "Mineral.Opal",
-      "Metal.BlackOxide",
-      "Alloy.Patina",
       "Alloy.Blackened",
-      "Alloy.File"
+      "Nickel.Smoked",
+      "Paint.Cream",
+      "Enamel.Sand"
     ],
     "seed": 2128011624,
     "status": "passed"
@@ -12105,37 +12048,33 @@
   },
   {
     "id": "854980e4",
-    "object": "電子項圈",
-    "why": "被送上荒島的學生脖子上都扣著項圈，只要踏進指定的禁區就有性命危險。",
+    "object": "帶黑窗的銀色項圈",
+    "why": "被送上荒島的學生全扣著金屬項圈，踏進禁區就有性命危險。",
     "confidence": "high",
     "size_m": [
-      0.1837553,
-      0.0435,
-      0.1896683
+      0.1679569,
+      0.028,
+      0.164005
     ],
     "tris": [
-      8052,
-      1488,
-      308
+      5088,
+      1456,
+      248
     ],
     "materials": [
-      "Alloy.Tempered",
-      "Alloy.File",
-      "Alloy.Bare",
-      "Oxide.Wash",
-      "Rubber.Case",
-      "Alloy.Blackened",
-      "Alloy.Zinc",
-      "Alloy.Pitted",
-      "Metal.BlackOxide",
-      "Alloy.Foxed",
+      "Aluminium.Hairline",
+      "Aluminium.Edge",
+      "Nickel.Cold",
+      "Nickel.Smoked",
       "Rubber.Soot",
-      "Paint.Slate",
+      "Aluminium.Dark",
+      "Metal.BlackOxide",
+      "Resin.Graphite",
+      "Glass.Obsidian",
+      "Hide.Slate",
+      "Enamel.Taillight",
       "Steel.Cast",
-      "Light.NeonRose",
-      "Alloy.Tin",
-      "Alloy.Hot",
-      "Paint.Oxide"
+      "Steel.Worn"
     ],
     "seed": 2236186852,
     "status": "passed"
