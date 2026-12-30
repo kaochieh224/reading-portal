@@ -7,6 +7,9 @@ import * as A from './art.js';
 import * as TW from './tower.js';
 import { makePassage, T as PT } from './passage.js';
 import { initUI } from './ui.js';
+import { WORLDS, devWorld } from './worlds/index.js';
+import * as KIT from './worlds/kit.js';
+import { objects } from './objects.js';
 
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches, COARSE = matchMedia('(pointer: coarse)').matches, QS = new URLSearchParams(location.search);
 const V3 = (x, y, z) => new THREE.Vector3(x, y, z), clamp = (x, a, b) => Math.min(b, Math.max(a, x)), smooth = (a, b, x) => { x = clamp((x - a) / (b - a), 0, 1); return x * x * (3 - 2 * x); };
@@ -14,7 +17,7 @@ const ui = initUI({ RM }), U = X.U; ui.progress(.02, '讀取清單');
 
 /* ---------- 資料 ---------- */
 const j = u => fetch(u).then(r => { if (!r.ok) throw new Error(u + ' ' + r.status); return r.json(); });
-const [rows, meta] = await Promise.all([j('data.json'), j('assets/meta.json')]);
+const [rows, meta, SCN] = await Promise.all([j('data.json'), j('assets/meta.json'), j('worlds/scenes.json').then(o => o.scenes)]);
 const THEMES = rows[0].themes, ITEMS = rows.slice(1), BY = new Map(ITEMS.map(o => [o.id, o]));
 const books = ITEMS.filter(o => o.k === 'b'), films = ITEMS.filter(o => o.k === 'f'), docs = ITEMS.filter(o => o.k === 'd'); ui.setData({ ITEMS, THEMES, WORLDS: rows[0].worlds, books, films, docs, IM: {} });
 
@@ -29,10 +32,11 @@ const G = { gate: new THREE.Group(), nave: new THREE.Group(), film: new THREE.Gr
 const tex = (img, o = {}) => { const t = new THREE.CanvasTexture(img); t.colorSpace = THREE.SRGBColorSpace; t.flipY = false; t.anisotropy = 8; t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; Object.assign(t, o); return t; };
 
 /* ---------- 載入模型、光照與貼圖 ---------- */
+const AP = u => u.startsWith('worlds/') ? u : 'assets/' + u; // 世界自己的檔案放在 worlds/ 底下
 const LM = { gate: 'ADY', shelf: 'AD', rose: 'AD', hall: 'AD', ledge: 'AD' }, IL = new THREE.TextureLoader(), gl = new GLTFLoader(), M = {}; let done = 0; const tick = p => { done++; ui.progress(.05 + .5 * done / 34, '載入場景'); return p; };
 const maxT = renderer.backend.isWebGPUBackend ? 8192 : renderer.getContext().getParameter(3379);
-const img = async (u, o = {}) => { let t = await IL.loadAsync('assets/' + u); if (t.image.width > maxT) { const c = A.canvas(maxT, Math.round(t.image.height * maxT / t.image.width)); c.getContext('2d').drawImage(t.image, 0, 0, c.width, c.height); t = new THREE.CanvasTexture(c); } t.flipY = false; t.anisotropy = 8; t.colorSpace = THREE.NoColorSpace; Object.assign(t, o); return tick(t); }, RP = { wrapS: THREE.RepeatWrapping, wrapT: THREE.RepeatWrapping };
-const model = n => j(`assets/${n}.json`).then(o => gl.parseAsync(Uint8Array.from(atob(o.glb), c => c.charCodeAt(0)).buffer, '')).then(g => { const s = tick(g).scene; s.updateMatrixWorld(true); return s; });
+const img = async (u, o = {}) => { let t = await IL.loadAsync(AP(u)); if (t.image.width > maxT) { const c = A.canvas(maxT, Math.round(t.image.height * maxT / t.image.width)); c.getContext('2d').drawImage(t.image, 0, 0, c.width, c.height); t = new THREE.CanvasTexture(c); } t.flipY = false; t.anisotropy = 8; t.colorSpace = THREE.NoColorSpace; Object.assign(t, o); return tick(t); }, RP = { wrapS: THREE.RepeatWrapping, wrapT: THREE.RepeatWrapping };
+const model = n => j(AP(n) + '.json').then(o => gl.parseAsync(Uint8Array.from(atob(o.glb), c => c.charCodeAt(0)).buffer, '')).then(g => { const s = tick(g).scene; s.updateMatrixWorld(true); return s; });
 const SK = { wrapS: THREE.RepeatWrapping }, [tg, tgn, tl, tll, tst, tstn, dk, dy, flA, flD, flY, nzT] = await Promise.all([img('ground.jpg', { ...RP, colorSpace: THREE.SRGBColorSpace }), img('ground_n.jpg', RP), img('logo.png', { colorSpace: THREE.SRGBColorSpace }), img('logo_line.png'), img('stone.jpg', RP), img('stone_n.jpg', RP), img('sky_dk.jpg', SK), img('sky_dy.jpg', SK), img('floor_A.jpg'), img('floor_D.jpg'), img('floor_Y.jpg'), img('noise.jpg', RP), ...Object.keys(LM).map(async n => { const [g, ...t] = await Promise.all([model(n), ...[...LM[n]].map(k => img(`${n}_${k}.jpg`))]); M[n] = { g }; [...LM[n]].forEach((k, i) => M[n][k] = t[i]); }), model('book').then(g => M.book = g), model('dvd').then(g => M.dvd = g)]);
 ui.progress(.58, '排版封面與畫格');
 const ALLT = [...new Set(ITEMS.map(o => o.t + (o.a || '')).join('') + '接著看讀書電影紀錄片→')].join('');
@@ -174,28 +178,29 @@ const CH = { intro: 0, books: SH_[0].u, films: LAYOUT.st.find(q => q.k === 'film
 const PU = X.PU, HF = { type: THREE.HalfFloatType, depthBuffer: false, generateMipmaps: false }, rtS = new THREE.RenderTarget(4, 4, { type: THREE.HalfFloatType, samples: 0, depthTexture: new THREE.DepthTexture(4, 4, THREE.FloatType) }), rtA = new THREE.RenderTarget(4, 4, HF), rtL = new THREE.RenderTarget(4, 4, HF), rtH = [0, 1].map(() => new THREE.RenderTarget(4, 4, HF)), dep = texN(rtS.depthTexture), hisN = texN(rtH[1].texture), outN = texN(rtH[0].texture);
 const qA = Q > 0 ? X.aoQuad(dep) : null, qL = X.lightQuad(texN(rtS.texture), dep, qA && texN(rtA.texture), Q > 1 ? 20 : Q ? 14 : 8), qT = X.taaQuad(texN(rtL.texture), dep, hisN), bloom = bloomN(X.clean(outN), COARSE ? .16 : .20, .62, 1.05), post = new THREE.PostProcessing(renderer); post.outputColorTransform = false; post.outputNode = X.composite(outN, bloom);
 const HAL = Array.from({ length: 16 }, (_, i) => { const h = (n, b) => { let f = 1, r = 0; while (n) { f /= b; r += f * (n % b); n = Math.floor(n / b); } return r; }; return [h(i + 1, 2) - .5, h(i + 1, 3) - .5]; }), VP = new THREE.Matrix4(); let pw = 0, ph_ = 0, flip = 0, hist = 0;
-function render(sc = cx ? cx.scene : scene, camera = camera0) { // 自己掌控的畫面管線：場景 → 遮蔽 → 體積光 → TAA → 泛光與調色
+function render(sc = cx ? cx.scene : scene, camera = camera0, pq = null) { // 自己掌控的畫面管線：場景 → 遮蔽 → 體積光 → TAA → 泛光與調色
   const w = Math.max(2, Math.floor(W * DPR)), h = Math.max(2, Math.floor(H * DPR)); if (w !== pw || h !== ph_) { pw = w; ph_ = h; [rtS, rtL, ...rtH].forEach(r => r.setSize(w, h)); rtA.setSize(w >> 1, h >> 1); hist = 0; }
   const P = camera.projectionMatrix, J = HAL[fr % 16], v = PU.cam.value; camera.updateMatrixWorld(); VP.multiplyMatrices(P, camera.matrixWorldInverse); if (!hist) PU.prev.value.copy(VP);
   P.elements[8] += J[0] * 2 / w; P.elements[9] += J[1] * 2 / h; camera.projectionMatrixInverse.copy(P).invert(); PU.proj.value.copy(P); PU.pInv.value.copy(camera.projectionMatrixInverse); v.copy(camera.matrixWorld); PU.px.value.set(1 / w, 1 / h); PU.fr.value = fr % 64; PU.hist.value = hist;
-  const go = (rt, q) => { renderer.setRenderTarget(rt); q.render(renderer); }; renderer.setRenderTarget(rtS); renderer.render(sc, camera); if (qA && ql > 0) go(rtA, qA); go(rtL, qL); hisN.value = rtH[flip].texture; flip ^= 1; go(rtH[flip], qT); outN.value = rtH[flip].texture; renderer.setRenderTarget(null); post.render(); PU.prev.value.copy(VP); hist = 1;
+  const go = (rt, q) => { renderer.setRenderTarget(rt); q.render(renderer); }; renderer.setRenderTarget(rtS); renderer.render(sc, camera); if (qA && ql > 0) go(rtA, qA); go(rtL, qL); hisN.value = rtH[flip].texture; flip ^= 1; go(rtH[flip], qT); outN.value = rtH[flip].texture; renderer.setRenderTarget(null); (pq || cx && sc === cx.scene && cx.post || post).render(); PU.prev.value.copy(VP); hist = 1;
 }
 
 
 /* ---------- 狀態 ---------- */
-let cx = null, w8 = null, warp = null, w8P = null; const UPY = V3(0, 1, 0), rec = id => cx?.REC.get(id) || REC.get(id); // cx：目前所在的世界，null 代表入口
+let cx = null, warp = null, tv = null, warpP = null; const WC = new Map(), LRU = []; { const d = devWorld(QS.get('dev')); if (d) WORLDS[d[0]] = d[1]; ui.worlds(Object.keys(WORLDS)); } const UPY = V3(0, 1, 0), rec = id => cx?.REC.get(id) || REC.get(id); // cx：目前所在的世界，null 代表入口
 const st = { u: 0, uT: 0, sel: null, mx: 0, my: 0, sx: 0, sy: 0, kick: 0, off: 0, offT: 0, flash: 0, tw: null, open: RM || location.hash.length > 1 ? 1 : 0 }, cur = { p: V3(), q: V3(), fov: 45, roll: 0, up: V3(0, 1, 0) }, tmp = { p: V3(), q: V3(), up: V3(0, 1, 0) }; pose(0, cur); const path = (u, o) => { if (cx) return cx.pose(u, o); pose(u, o); o.up.copy(UPY); return o; };
 const ease = t => t < .5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2, now = () => performance.now() / 1000;
 const maxS = () => document.documentElement.scrollHeight - innerHeight;
 addEventListener('scroll', () => { if (!st.sel && !ui.locked()) st.uT = clamp(scrollY / maxS(), 0, 1); }, { passive: true });
 function heroPose(r) { // 主角物件的位置、鏡頭與朝向
+  if (r.w && r.q.hero) return r.q.hero(r);
   if (r.w) { const sz = r.q.big ? 1.5 : 1, at = (k, h) => r.p.clone().addScaledVector(r.n, k).addScaledVector(r.up, h); return { p: at((r.type === 'book' ? 1.7 : 1.5) * sz, 0), cam: at(4.35 * sz, .1), look: at(1.2, 0), up: r.up, fov: 46, scale: .92 }; }
   { const y = clamp(r.p.y, r.sy - 2.2, r.sy + 1.0), n = V3(r.n.x, 0, r.n.z).normalize(); const p = r.p.clone().addScaledVector(n, 2.0), cam = r.p.clone().addScaledVector(n, 4.55); p.y = y; cam.y = y + .12; return { p, cam, look: p.clone(), fov: 46, scale: 1 }; }
 }
 const zoneOf = z => z > -10 ? 0 : 1;
 function hideHero(prev) { if (prev?.type === 'book' && !prev.w) setBook(prev.i, bookMats[prev.i]); hero.book.visible = hero.dvd.visible = false; hero.on = null; }
 async function select(id) {
-  if (warp?.st.on || pas) return; const inW = cx?.REC.has(id), r = rec(id); if (!r) return; const from = st.sel ? rec(st.sel) : null, leave = cx && !inW; st.sel = id; const rel = ui.show(r.o, r.sym); ui.lock(true); st.offT = 1; const token = st.tok = {}; history.replaceState(null, '', '#i-' + id);
+  if (tv || pas || st.dep) return; const inW = cx?.REC.has(id), r = rec(id); if (!r) return; const from = st.sel ? rec(st.sel) : null, leave = cx && !inW; st.sel = id; const rel = ui.show(r.o, r.sym); ui.lock(true); st.offT = 1; const token = st.tok = {}; history.replaceState(null, '', '#i-' + id);
   ui.tip(null);
   const hp = heroPose(r), far = leave || (cx ? cur.p.distanceTo(hp.cam) > 30 : false) || !cx && zoneOf(cur.p.z) !== zoneOf(hp.cam.z) || cur.p.distanceTo(hp.cam) > 24;
   const dress = r.type === 'doc' ? null : dressHero(r.o, rel).catch(e => console.warn(e));
@@ -208,31 +213,54 @@ async function select(id) {
 }
 function release() { if (!st.sel) return; const r = rec(st.sel); st.sel = null; st.tok = null; hideHero(r); ui.hide(); ui.lock(false); st.offT = 0; st.u = st.uT = cx && r.w ? cx.uOf(r.o.id) : r.u ?? uNear(cur.p); scrollTo(0, st.u * maxS()); path(st.u, tmp); st.tw = { t0: now(), d: RM ? .01 : 1.3, a: { p: cur.p.clone(), q: cur.q.clone(), fov: cur.fov }, b: { p: tmp.p.clone(), q: tmp.q.clone(), fov: tmp.fov, roll: tmp.roll, up: tmp.up.clone() } }; history.replaceState(null, '', location.pathname + location.search); }
 function go(c) { if (pas) return; if (cx) return travel(0, CH[c]); release(); if (c !== 'intro' && !RM && st.u < U_IN) return enter(CH[c]); const y = CH[c] * maxS(); if (RM || Math.abs(CH[c] - st.u) > .3) { st.tw = { t0: now(), d: RM ? .01 : .6, a: { p: cur.p.clone(), q: cur.q.clone(), fov: cur.fov }, b: { p: cur.p.clone().lerp(cur.q, .35), q: cur.q.clone(), fov: 72 }, flash: 1, then: () => { scrollTo(0, y); st.u = st.uT = CH[c]; pose(st.u, cur); st.tw = { t0: now(), d: .8, a: { p: cur.p.clone(), q: cur.q.clone(), fov: 70 }, b: { p: cur.p.clone(), q: cur.q.clone(), fov: cur.fov, roll: cur.roll }, flash: -1 }; } }; } else scrollTo({ top: y, behavior: 'smooth' }); history.replaceState(null, '', c === 'intro' ? location.pathname + location.search : '#' + c); }
-ui.on({ select, release, go, travel: n => travel(n), skip: () => { if (pas) pas.t = Math.max(pas.t, PT.end - .7); if (warp?.st.on) warp.st.t = Math.max(warp.st.t, warp.LEN - .25); } });
+ui.on({ select, release, go, travel: n => travel(n), skip: () => { if (pas) pas.t = Math.max(pas.t, PT.end - .7); if (st.dep) st.dep.t = st.dep.skip = 2; if (tv) tv.st.t = Math.max(tv.st.t, tv.LEN - .25); } });
 
 /* ---------- 世界與穿越 ---------- */
 const RT0 = async (rt, sc, cam) => { const o = renderer.getRenderTarget(); renderer.setRenderTarget(rt); const p = renderer.compileAsync(sc, cam); renderer.setRenderTarget(o); await p; };
-const load8 = () => w8P ||= (async () => {
-  const [a, b] = await Promise.all([import('./w8.js'), import('./warp.js')]); const w = await a.build({ X, place, model, img, meta, M, books, films, docs, GPU, COARSE, RM });
-  warp = b.makeWarp({ renderer, X, M, place, quality: Q, books: () => bookMeshes.filter((_, i) => i < 2), RM, camera }); warp.arm(); const c8 = new THREE.PerspectiveCamera(60, 1, .1, 2400), o = { p: V3(), q: V3(), up: V3() }; w.pose(0, o); c8.position.copy(o.p); c8.up.copy(o.up); c8.lookAt(o.q); c8.updateMatrixWorld();
-  if (!QS.has('still')) { await RT0(rtS, w.scene, c8); await RT0(rtS, warp.S, warp.cam); await RT0(warp.src, scene, camera); await RT0(warp.dst, w.scene, c8); } w8 = w; return w;
-})().catch(e => { w8P = null; throw e; });
+const loadWarp = () => warpP ||= (async () => { // 蟲洞是共用的穿越引擎，也負責拍下兩端的環境
+  const b = await import('./warp.js'); if (!M.coil) { const [g, A_, D_] = await Promise.all([model('coil'), img('coil_A.jpg'), img('coil_D.jpg')]); M.coil = { g, A: A_, D: D_ }; }
+  const w = b.makeWarp({ renderer, X, M, place, quality: Q, books: () => bookMeshes.filter((_, i) => i < 2), RM, camera }); w.arm(); if (!QS.has('still')) { await RT0(rtS, w.S, w.cam); await RT0(w.src, scene, camera); } return warp = w;
+})().catch(e => { warpP = null; throw e; });
+function context(n, dir) { // 交給世界模組的工具；經由這裡載入的貼圖與模型，卸載世界時會一起釋放
+  const own = [], P = dir === 'assets/' ? '' : dir, key = k => P + k, ctx = {
+    n, dir, own, X, A, U, KIT, renderer, GPU, COARSE, RM, Q, books, films, docs, M, meta, model: k => model(key(k)), json: f => j(P ? dir + f : 'assets/' + f), img: async (f, o) => { const t = await img(key(f), o); own.push(t); return t; }, shared: (f, o) => img(f, o),
+    scenes: SCN.filter(q => q.world === n), items: SCN.filter(q => q.world === n).flatMap(q => q.works.map(id => Object.assign(BY.get(id), { scene: q }))),
+    async load(names) { const mt = await ctx.json('meta.json'); await Promise.all(Object.entries(names).map(async ([k, maps]) => { const [g, ...t] = await Promise.all([ctx.model(k), ...[...maps].map(q => ctx.img(`${k}_${q}.jpg`))]); M[key(k)] = { g }; [...maps].forEach((q, i) => M[key(k)][q] = t[i]); meta[key(k)] = mt[k]; })); },
+    place: (k, group, mats, o) => place(key(k), group, mats, o), objects: o => objects({ X, M, img, pack: n, ...o }) }; return ctx;
+}
+const loadW = n => { if (WC.has(n)) return WC.get(n); const p = (async () => {
+  const [mod] = await Promise.all([WORLDS[n].load(), loadWarp()]), ctx = context(n, WORLDS[n].dir), w = await mod.build(ctx); w.id = n; w.own = ctx.own;
+  if (w.grade) { w.post = new THREE.PostProcessing(renderer); w.post.outputColorTransform = false; w.post.outputNode = w.grade(outN, bloom); }
+  if (w.makeTransit) w.transit = w.makeTransit({ ...ctx, src: warp.src, dst: warp.dst, world: w });
+  const c = new THREE.PerspectiveCamera(60, 1, .1, 2400), o = { p: V3(), q: V3(), up: V3() }; w.pose(0, o); c.position.copy(o.p); c.up.copy(o.up); c.lookAt(o.q); c.updateMatrixWorld();
+  if (!QS.has('still')) { await RT0(rtS, w.scene, c); if (w.transit) await RT0(rtS, w.transit.S, w.transit.cam); await RT0(warp.dst, w.scene, c); } return w;
+})(); WC.set(n, p); p.catch(() => WC.delete(n)); return p; }, load8 = () => loadW(8);
+function trim(w) { // 只保留最近去過的 2 個世界（第 8 世界常駐），其餘釋放記憶體
+  if (!w || w.id === 8) return; const i = LRU.indexOf(w); if (i >= 0) LRU.splice(i, 1); LRU.push(w); while (LRU.length > 2) { const o = LRU.shift(); WC.delete(o.id); o.dispose?.(); o.transit?.dispose?.(); [o.scene, o.transit?.S].forEach(sc => sc?.traverse(m => { if (!m.isMesh && !m.isSprite && !m.isPoints && !m.isLine) return; m.geometry?.dispose?.(); [].concat(m.material).forEach(q => q?.dispose?.()); m.dispose?.(); })); o.own.forEach(t => t.dispose()); const P = WORLDS[o.id].dir; Object.keys(M).forEach(k => k.startsWith(P) && delete M[k]); }
+}
 const keep = f => { const s = [U.day, U.lines, U.logo, U.hell, U.pull, U.streak, U.spark].map(q => [q, q.value]), sp = U.sp.value.clone(), v = [G.gate, G.nave, G.film, G.hall].map(q => [q, q.visible]), cp = U.cam.value.clone(), e = PU.exp.value; f(); s.forEach(([q, x]) => q.value = x); U.sp.value.copy(sp); v.forEach(([q, x]) => q.visible = x); U.cam.value.copy(cp); PU.exp.value = e; };
 function snap(rt, w, p, up) { // 在指定位置拍下 360 度環境
   const c = { position: p, quaternion: camera.quaternion }; if (w) w.tick(U.t.value, c, null, 0); else { U.cam.value.copy(p); setZone(p.z, U.t.value); dome.position.copy(p); } spark.visible = false; warp.capture(rt, w ? w.scene : scene, p, up); spark.visible = true; return w ? w.exp : PU.exp.value;
 }
-async function travel(to, u0 = 0) {
-  if (st.busy || pas || (warp?.st.on)) return; if ((to === 8) === !!cx) { if (cx) { scrollTo({ top: 0, behavior: 'smooth' }); return; } } st.busy = 1; try {
-    if (st.sel) release(); if (!w8) ui.busy('正在打開第 8 世界'); const w = await load8(); ui.busy(null); const dest = to === 8 ? w : null, srcW = cx; st.tw = null; ui.tip(null); hov(null);
-    const land = () => { cx = dest; st.open = 1; st.u = st.uT = u0; scrollTo(0, u0 * maxS()); path(u0, cur); st.sx = st.sy = 0; if (RM) hist = 0; st.off = 0; ui.world(to); history.replaceState(null, '', to ? '#w' + to : location.pathname + location.search); };
+async function travel(to, u0 = 0, dir = 'fwd') { // dir：fwd 向前、down 墜落、up 向上、side 側面、back 倒退
+  if (st.busy || pas || tv || st.dep) return; if (to && !WORLDS[to]) return ui.toast('這個世界還在建造'); if (to === (cx ? cx.id : 0)) { if (cx) scrollTo({ top: 0, behavior: 'smooth' }); return; } st.busy = 1; try {
+    if (st.sel) release(); if (to) { const p = loadW(to); let ok = 0; p.then(() => ok = 1, () => ok = 1); await Promise.resolve(); if (!ok) ui.busy(`正在打開第 ${to} 世界`); await p; } else await loadWarp(); ui.busy(null); const dest = to ? await WC.get(to) : null, srcW = cx; st.tw = null; ui.tip(null); hov(null);
+    const land = () => { cur.up.set(0, 1, 0); cx = dest; trim(dest); st.open = 1; st.u = st.uT = u0; scrollTo(0, u0 * maxS()); path(u0, cur); st.sx = st.sy = 0; if (RM || dest?.transit) hist = 0; st.off = 0; ui.world(to); history.replaceState(null, '', to ? '#w' + to : location.pathname + location.search); };
     if (RM) { ui.fade(true); await new Promise(r => setTimeout(r, 420)); land(); ui.fade(false); return; }
-    const a = { p: V3(), q: V3(), up: V3(0, 1, 0) }; if (dest) dest.pose(u0, a); else { pose(u0, a); a.up.copy(UPY); } let eS, eD; const op = st.open, asp = W / H; keep(() => { eS = snap(warp.src, srcW, camera.position.clone(), cur.up); }); st.open = 1; keep(() => { eD = snap(warp.dst, dest, a.p.clone(), a.up); }); st.open = op;
-    a.fov = a.fov * (asp < 1 ? 1.28 : asp < 1.4 ? 1.1 : 1); warp.start({ camera, arrive: a, expS: eS, expD: eD }); st.warp = { land, eS, eD }; ui.warp(true); ui.lock(true);
-  } catch (e) { console.error(e); ui.busy(null); ui.toast('這個世界暫時打不開'); } finally { st.busy = 0; }
+    const begin = () => {
+      const a = { p: V3(), q: V3(), up: V3(0, 1, 0) }; if (dest) dest.pose(u0, a); else { pose(u0, a); a.up.copy(UPY); } let eS, eD; const op = st.open, asp = W / H; keep(() => { eS = snap(warp.src, srcW, camera.position.clone(), cur.up); }); st.open = 1; keep(() => { eD = snap(warp.dst, dest, a.p.clone(), a.up); }); st.open = op;
+      a.fov = a.fov * (asp < 1 ? 1.28 : asp < 1.4 ? 1.1 : 1); tv = dest?.transit || warp; tv.start({ camera, arrive: a, expS: eS, expD: eD }); st.warp = { land, eS, eD, a: srcW?.post, b: dest?.post }; ui.warp(true); ui.lock(true);
+    };
+    if (dest?.transit) { st.dep = { t: 0, dir, p: camera.position.clone(), q: camera.quaternion.clone(), fov: camera.fov, up: cur.up.clone(), src: srcW, begin }; ui.warp(true); ui.lock(true); } else begin();
+  } catch (e) { console.error(e); tv = null; ui.busy(null); ui.toast('這個世界暫時打不開'); } finally { st.busy = 0; }
 }
-function warpFrame(dt) { // 穿越期間的畫面：同一條後製管線，換成蟲洞場景
-  const w = warp, end = w.tick(dt * w.LEN / 10), k = smooth(.52, .72, w.st.k), e = Math.exp(Math.log(st.warp.eS) * (1 - k) + Math.log(st.warp.eD) * k); w.u.eS.value = st.warp.eS / e * w.st.dim; w.u.eD.value = st.warp.eD / e; PU.exp.value = e; PU.vol.value = 0; PU.vig.value = 1; PU.flash.value = 0; PU.kick.value = w.st.kick; PU.asp.value = W / H; U.cam.value.set(0, 0, 0); U.calm.value = 1;
-  const s0 = scene, ao = PU.ao.value; render(w.S, w.draw(W / H)); PU.ao.value = ao; fr++; if (end) { w.stop(); ui.warp(false); ui.lock(false); st.warp.land(); }
+const DEP = 2, DV = V3(), DQ = new THREE.Quaternion(); function depart(dt) { // 0–2 秒的離開：鏡頭依方向移動，出發的世界可用 leave(k, dir) 讓自己瓦解
+  const d = st.dep; d.t = Math.min(DEP, d.t + dt); const k = d.t / DEP, e = k * k * (3 - 2 * k) * k, ax = { fwd: [0, 0, -2.6], back: [0, 0, 3], down: [0, -1.6, -1], up: [0, 3, -1], side: [2.4, 0, -1] }[d.dir] || [0, 0, -2.6], rot = { down: [-.9, 0, 0], up: [.7, 0, 0], side: [0, -.35, -.6] }[d.dir] || [0, 0, 0];
+  camera.position.copy(d.p).add(DV.set(...ax).multiplyScalar(e).applyQuaternion(d.q)); camera.quaternion.copy(d.q).multiply(DQ.setFromEuler(new THREE.Euler(...rot.map(x => x * e)))); camera.fov = d.fov + 16 * e; camera.updateProjectionMatrix(); camera.updateMatrixWorld(); st.kick = .55 * e; d.src?.leave?.(k, d.dir); if (k < 1) return; const go = d.begin; cur.up.set(0, 1, 0).applyQuaternion(camera.quaternion); st.dep = null; const s = d.src; try { go(); } catch (e) { console.error(e); tv = null; ui.warp(false); ui.lock(false); ui.toast('這個世界暫時打不開'); } s?.leave?.(0, d.dir); if (d.skip && tv) tv.st.t = tv.LEN - .25;
+}
+function warpFrame(dt) { // 穿越期間的畫面：同一條後製管線，換成過場自己的場景
+  const w = tv, end = w.tick(dt * (w.custom ? 1 : w.LEN / 10)), k = w.custom ? w.u.k.value : smooth(.52, .72, w.st.k), e = Math.exp(Math.log(st.warp.eS) * (1 - k) + Math.log(st.warp.eD) * k); w.u.eS.value = st.warp.eS / e * w.st.dim; w.u.eD.value = st.warp.eD / e; PU.exp.value = e; PU.vol.value = 0; PU.vig.value = 1; PU.flash.value = w.st.flash || 0; PU.kick.value = w.st.kick; PU.asp.value = W / H; if (w.custom) U.cam.value.copy(w.cam.position); else U.cam.value.set(0, 0, 0); U.calm.value = 1;
+  const ao = PU.ao.value; render(w.S, w.draw(W / H), (k < .5 ? st.warp.a : st.warp.b) || post); PU.ao.value = ao; fr++; if (end) { w.stop(); tv = null; ui.warp(false); ui.lock(false); st.warp.land(); }
 }
 
 /* ---------- 走進金字塔：10 秒過場 ---------- */
@@ -258,7 +286,7 @@ function hovRow(id) { if (!page || page.hi === id) return; drawR(page.o, page.re
 let dn = null; const cv = ui.canvas; addEventListener('pointermove', e => { st.mx = e.clientX / W - .5; st.my = e.clientY / H - .5; st.px = e.clientX; st.py = e.clientY; st.mv = e.target === cv; if (!st.mv) hov(null); });
 cv.addEventListener('pointerdown', e => dn = [e.clientX, e.clientY, scrollY]);
 cv.addEventListener('click', e => { if (dn && Math.hypot(e.clientX - dn[0], e.clientY - dn[1]) > 8) return; const row = pickRow(e.clientX, e.clientY); if (row) return select(row); const id = st.tw ? null : pick(e.clientX, e.clientY); if (st.sel) { if (id && id !== st.sel && (cx || REC.get(id).type !== 'book')) select(id); else release(); } else if (id) select(id); });
-let hv = null; function hov(id) { if (id === hv) return; if (cx || w8 && w8.uHov.value >= 0) { const r = id && w8.REC.get(id); w8.uHov.value = r ? r.i : -1; hv = id; cv.style.cursor = id ? 'pointer' : ''; ui.tip(r?.o || null, st.px, st.py); return; } const old = hv && REC.get(hv); if (old?.type === 'book' && hv !== st.sel) slide(old, 0); hv = id; const r = id && REC.get(id); uHovB.value = r?.type === 'book' ? r.i : -1; MED.uHov.value = r?.type === 'film' ? r.i : -1; if (r?.type === 'book') slide(r, 1); cv.style.cursor = id ? 'pointer' : ''; ui.tip(r?.o || null, st.px, st.py); }
+let hv = null; function hov(id) { if (id === hv) return; if (cx) { const r = id && cx.REC.get(id); cx.uHov.value = r ? r.i : -1; hv = id; cv.style.cursor = id ? 'pointer' : ''; ui.tip(r?.o || null, st.px, st.py); return; } const old = hv && REC.get(hv); if (old?.type === 'book' && hv !== st.sel) slide(old, 0); hv = id; const r = id && REC.get(id); uHovB.value = r?.type === 'book' ? r.i : -1; MED.uHov.value = r?.type === 'film' ? r.i : -1; if (r?.type === 'book') slide(r, 1); cv.style.cursor = id ? 'pointer' : ''; ui.tip(r?.o || null, st.px, st.py); }
 const SL = new Map(); function slide(r, to) { const s = SL.get(r.i) || { v: 0, r }; s.to = to; SL.set(r.i, s); }
 
 /* ---------- 主迴圈 ---------- */
@@ -283,12 +311,13 @@ function heroTick(t) {
   }
 }
 function frame(dt) {
-  const t = U.t.value; let d = null; if (warp?.st.on) return warpFrame(dt); if (pas && passFrame(dt)) return;
+  const t = U.t.value; let d = null; if (tv) return warpFrame(dt); if (pas && passFrame(dt)) return;
   if (st.tw) { const w = st.tw, k = clamp((now() - w.t0) / w.d, 0, 1), e = w.flash === 1 ? k * k : w.flash === -1 ? 1 - (1 - k) ** 3 : ease(k); cur.p.lerpVectors(w.a.p, w.b.p, e); cur.q.lerpVectors(w.a.q, w.b.q, e); cur.fov = w.a.fov + (w.b.fov - w.a.fov) * e; cur.roll = (w.a.roll || 0) + ((w.b.roll || 0) - (w.a.roll || 0)) * e; w.a.up ||= cur.up.clone(); w.b.up ||= w.flash === 1 ? w.a.up : st.sel && rec(st.sel).up || (cx ? w.a.up : UPY); cur.up.lerpVectors(w.a.up, w.b.up, e).normalize(); st.flash = w.flash === 1 ? smooth(.35, 1, k) : w.flash === -1 ? 1 - smooth(0, .5, k) : 0; if (k >= 1) { st.tw = null; if (w.then) { w.then(); } } }
   else if (!st.sel) { const o = st.u; st.u += (st.uT - st.u) * (RM ? 1 : 1 - Math.exp(-dt * 3.4)); d = (st.u - o) / Math.max(dt, .001); path(st.u, cur); st.flash = pas ? st.fl : 0; if (!pas && !cx && !RM && o < U_IN && st.u >= U_IN && st.live !== 0) enter(st.uT > .2 ? st.uT : U_OUT); }
   st.kick += ((d ? clamp(Math.abs(d) * 5 - .25, 0, .55) : 0) + (st.flash ? .8 : 0) + (!cx && !st.sel && !st.tw && (st.u > .088 && st.u < .145) ? Math.sin((st.u - .088) / .057 * Math.PI) * .55 : 0) - st.kick) * (1 - Math.exp(-dt * 7)); st.sx += (st.mx - st.sx) * (1 - Math.exp(-dt * 3)); st.sy += (st.my - st.sy) * (1 - Math.exp(-dt * 3));
   camera.position.copy(cur.p); const right = V3().subVectors(cur.q, cur.p).cross(cur.up).normalize(); camera.up.copy(cur.up).multiplyScalar(Math.cos(cur.roll)).addScaledVector(right, Math.sin(cur.roll)); const amp = RM ? 0 : st.sel ? .10 : .32; camera.position.addScaledVector(right, st.sx * amp * 2 + (RM ? 0 : Math.sin(t * .37) * .03)); camera.position.addScaledVector(cur.up, -st.sy * amp + (RM ? 0 : Math.sin(t * .5) * .025)); if (!cx) camera.position.y = Math.max(.35, camera.position.y); camera.lookAt(cur.q);
   const asp = W / H; camera.fov = cur.fov * (asp < 1 ? 1.28 : asp < 1.4 ? 1.1 : 1); st.off += (st.offT - st.off) * (1 - Math.exp(-dt * 4)); const po = ui.panelOffset(); if (st.off > .002) camera.setViewOffset(W, H, po[0] * st.off, po[1] * st.off, W, H); else camera.clearViewOffset(); camera.updateProjectionMatrix();
+  if (st.dep) { depart(dt); if (tv) return warpFrame(0); }
   if (st.open < 1 && st.live) st.open = Math.min(1, st.open + dt / (st.uT > .01 ? 2.6 : 6.5)); camera.updateMatrixWorld(); U.cam.value.copy(camera.position); U.calm.value = RM ? 0 : 1; if (cx) { cx.tick(t, camera, st.sel, dt); PU.vol.value = 0; PU.exp.value = cx.exp; PU.vig.value = 1; } else { setZone(camera.position.z, t); MED.tick(t, camera, st.sel, dt, RM); } if (st.mv) { nd.set(st.px / W * 2 - 1, 1 - st.py / H * 2); ray.setFromCamera(nd, camera); U.ptr.value.copy(ray.ray.origin).addScaledVector(ray.ray.direction, 5); } heroTick(now());
   if (SL.size) { for (const [i, s] of SL) { s.v += (s.to - s.v) * (1 - Math.exp(-dt * 10)); if (cx || REC.get(st.sel)?.i !== i || REC.get(st.sel)?.type !== 'book') setBook(i, T(s.r.n.x * .17 * s.v, 0, s.r.n.z * .17 * s.v).multiply(bookMats[i])); if (s.to === 0 && s.v < .003) { if (!(REC.get(st.sel)?.i === i)) setBook(i, bookMats[i]); SL.delete(i); } } }
   if (st.mv && !st.tw && !COARSE && fr % 3 === 0) { hov(st.sel ? null : pick(st.px, st.py) || null); if (st.sel) hovRow(pickRow(st.px, st.py)); if (hv) ui.tip(rec(hv).o, st.px, st.py); }
@@ -307,5 +336,5 @@ addEventListener('resize', resize); document.addEventListener('visibilitychange'
 ui.progress(.9, '編譯著色器'); U.cam.value.set(0, 2, 60); if (G.dust) await renderer.computeAsync(G.dust.init);
 if (!RM && !QS.has('still')) { PAS.tick(3); await RT0(rtS, PAS.S, PAS.cam); }
 ui.progress(1, '完成');
-function route() { if (location.hash.length > 1) st.open = 1; const h = location.hash.slice(1); if (h.startsWith('i-') && BY.has(h.slice(2))) { if (cx) return; const r = REC.get(h.slice(2)); st.u = st.uT = r.u; pose(st.u, cur); select(h.slice(2)); } else if (h === 'w8') { if (!cx) travel(8); } else if (CH[h] != null) { st.u = st.uT = CH[h]; scrollTo(0, CH[h] * maxS()); pose(st.u, cur); } }
-route(); addEventListener('hashchange', route); if (!QS.has('still')) frame(.016); ui.ready(); setTimeout(() => st.live = true, 900); if (!QS.has('still')) setTimeout(() => load8().catch(e => console.warn(e)), 6000); window.__p = { enter, get pas() { return pas; }, load8, travel, get cx() { return cx; }, get w8() { return w8; }, get warp() { return warp; }, cam: camera, st, frame, pose, cur, select, release, REC, U, G, renderer, ordered, LAY, scene, post, bloom, render, rtS, rtA, rtL, rtH, qL, qT, qA, aq, ground, dome, reset: () => hist = 0, Q, bookMats, hero, X, GPU, hold: v => { hidden = v; if (!v) loop(); } }; if (!QS.has('still')) requestAnimationFrame(loop);
+function route() { if (location.hash.length > 1) st.open = 1; const h = location.hash.slice(1); if (h.startsWith('i-') && BY.has(h.slice(2))) { if (cx) return; const r = REC.get(h.slice(2)); st.u = st.uT = r.u; pose(st.u, cur); select(h.slice(2)); } else if (/^w\d+$/.test(h) && WORLDS[h.slice(1)]) { if (cx?.id !== +h.slice(1)) travel(+h.slice(1)); } else if (CH[h] != null) { st.u = st.uT = CH[h]; scrollTo(0, CH[h] * maxS()); pose(st.u, cur); } }
+route(); addEventListener('hashchange', route); if (!QS.has('still')) frame(.016); ui.ready(); setTimeout(() => st.live = true, 900); if (!QS.has('still')) setTimeout(() => load8().catch(e => console.warn(e)), 6000); window.__p = { enter, get pas() { return pas; }, load8, travel, get cx() { return cx; }, loadW, get warp() { return tv || warp; }, get tv() { return tv; }, get w8() { return cx; }, cam: camera, st, frame, pose, cur, select, release, REC, U, G, renderer, ordered, LAY, scene, post, bloom, render, rtS, rtA, rtL, rtH, qL, qT, qA, aq, ground, dome, reset: () => hist = 0, Q, bookMats, hero, X, GPU, hold: v => { hidden = v; if (!v) loop(); } }; if (!QS.has('still')) requestAnimationFrame(loop);

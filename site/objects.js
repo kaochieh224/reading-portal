@@ -21,7 +21,7 @@ const lit = (X, W, uHov, f, inst) => { const m = new THREE.MeshBasicNodeMaterial
 })()); return m; };
 
 export async function objects({ X, W, img, uHov, pack, M }) {
-  const [P, T] = await Promise.all([fetch(`assets/obj${pack}.json`).then(r => r.json()), arrays(img)]);
+  const [P, T] = await Promise.all([fetch(`assets/obj${pack}.json`).then(r => r.ok ? r.json() : {}).catch(() => ({})), arrays(img)]);
   const mat = lit(X, W, uHov, (N0, P) => {
     const c = attribute('oC', 'vec4'), m = attribute('oM', 'vec4').mul(255).toVar(), L = max(floor(m.x.sub(.5)), 0).toInt().toVar(), has = step(.5, m.x), t = texture(T.c, uv()).depth(L).toVar(), n = texture(T.n, uv()).depth(L).toVar();
     const base = c.xyz.mul(c.xyz).toVar(), tc = t.rgb.mul(t.rgb), alb = mix(base, base.mul(tc), has), rough = clamp(mix(m.y.div(255), m.y.div(255).mul(n.b), has), .06, 1), metal = mix(m.z.div(255), m.z.div(255).mul(t.a), has);

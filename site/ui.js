@@ -59,8 +59,8 @@ export function initUI({ RM }) {
   addEventListener('keydown', e => { if (e.key !== 'Escape') return; if (!$('list').hidden) closeList(); else if (sel) H.release ? H.release() : hide(); });
 
   /* 世界選單 */
-  let W0 = [], here = 0; const READY = new Set([0, 8]);
-  const drawW = () => { $('wl').innerHTML = [['入口', '沙漠中的教堂，全部作品都在這裡'], ...W0].map(([n, d], i) => `<button data-w="${i}" ${READY.has(i) ? '' : 'disabled'} class="${i === here ? 'on' : ''}"><i>${i || ''}</i><b>${esc(n)}</b><span>${esc(d)}</span><small>${i === here ? '目前在這裡' : READY.has(i) ? `${i ? D.ITEMS.filter(o => o.w === i).length + ' 件' : ''}` : '建造中'}</small></button>`).join(''); };
+  let W0 = [], here = 0; const READY = new Set([0]);
+  const drawW = () => { $('wl').innerHTML = [['入口', '沙漠中的金字塔，全部作品都在塔內'], ...W0].map(([n, d], i) => `<button data-w="${i}" ${READY.has(i) ? '' : 'disabled'} class="${i === here ? 'on' : ''}"><i>${i || ''}</i><b>${esc(n)}</b><span>${esc(d)}</span><small>${i === here ? '目前在這裡' : READY.has(i) ? `${i ? D.ITEMS.filter(o => o.w === i).length + ' 件' : ''}` : '建造中'}</small></button>`).join(''); };
   const openW = v => { if (v) { drawW(); $('worlds').hidden = false; $('wl').querySelector('button:not([disabled]):not(.on)')?.focus(); } else $('worlds').hidden = true; };
   $('wbtn').onclick = () => openW($('worlds').hidden); $('wx').onclick = () => openW(false); $('wl').onclick = e => { const b = e.target.closest('button'); if (!b || b.disabled) return; openW(false); if (+b.dataset.w !== here) H.travel?.(+b.dataset.w); }; $('skip').onclick = () => H.skip?.();
   addEventListener('keydown', e => { if (e.key !== 'Escape') return; if (!$('worlds').hidden) openW(false); else if (document.body.classList.contains('warp')) H.skip?.(); });
@@ -69,6 +69,7 @@ export function initUI({ RM }) {
   return window.__ui = {
     canvas: $('gl'), show, hide, lock, locked: () => lockN || !$('list').hidden, on: h => H = h,
     progress(p, t) { $('lb').firstChild.style.width = p * 100 + '%'; if (t) $('lt').textContent = t; }, ready() { document.body.classList.remove('loading'); },
+    worlds(a) { a.forEach(n => READY.add(+n)); },
     world(i) { here = i; hudK = wK = ''; document.body.classList.toggle('w8', !!i); document.body.classList.toggle('intro', !i); $('sec').classList.remove('on'); $('sec').innerHTML = ''; $('wn').innerHTML = i ? `<b>${esc(W0[i - 1][0])}</b><span>${esc(W0[i - 1][1])}</span>` : ''; $('ch').querySelectorAll('button').forEach(b => b.classList.toggle('on', !i && b.dataset.c === 'intro')); },
     hudW(lv, s) { const k = (lv || '') + !!s; if (k === wK) return; wK = k; document.body.classList.toggle('arr', !lv && !s); if (lv) $('sec').innerHTML = `<span>${esc(W0[here - 1][0])}</span><span>${lv}</span>`; $('sec').classList.toggle('on', !!lv); },
     warp(v) { document.body.classList.toggle('warp', v); }, busy(t) { $('busy').textContent = t || ''; $('busy').classList.toggle('on', !!t); }, fade(v) { document.body.classList.toggle('fade', v); }, toast,
