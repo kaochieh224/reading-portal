@@ -8,6 +8,8 @@ import * as A from './art.js';
 import * as TW from './tower.js';
 import { makePassage, T as PT } from './passage.js';
 import { initUI } from './ui.js';
+import { initSummon } from './summon.js';
+import { makeSignals } from './signals.js';
 import { WORLDS, devWorld } from './worlds/index.js';
 import * as KIT from './worlds/kit.js';
 import { objects } from './objects.js';
@@ -24,7 +26,7 @@ const books = ITEMS.filter(o => o.k === 'b'), films = ITEMS.filter(o => o.k === 
 
 /* ---------- 渲染器：WebGPU，不支援時退回 WebGL2 ---------- */
 let W = innerWidth, H = innerHeight, DPR = Math.min(devicePixelRatio || 1, COARSE ? 1.25 : 1.5);
-const renderer = new THREE.WebGPURenderer({ canvas: ui.canvas, antialias: false, powerPreference: 'high-performance', forceWebGL: QS.has('webgl') }); await renderer.init();
+const renderer = new THREE.WebGPURenderer({ canvas: ui.canvas, antialias: false, powerPreference: 'high-performance', forceWebGL: QS.has('webgl'), trackTimestamp: QS.has('perf') }); await renderer.init();
 const GPU = !!renderer.backend.isWebGPUBackend; document.documentElement.dataset.gpu = GPU ? 'webgpu' : 'webgl2';
 const Q = QS.has('q') ? +QS.get('q') : !GPU || COARSE ? 0 : 2; // 畫質：0 省電、1 標準、2 高
 renderer.setPixelRatio(DPR); renderer.setSize(W, H, false); renderer.toneMapping = THREE.NoToneMapping;
@@ -34,7 +36,7 @@ const tex = (img, o = {}) => { const t = new THREE.CanvasTexture(img); t.colorSp
 
 /* ---------- 載入模型、光照與貼圖 ---------- */
 const AP = u => u.startsWith('worlds/') ? u : 'assets/' + u; // 世界自己的檔案放在 worlds/ 底下
-const LM = { gate: 'ADY', shelf: 'AD', rose: 'AD', hall: 'AD', ledge: 'AD' }, IL = new THREE.TextureLoader(), gl = new GLTFLoader(), M = {}; let done = 0; const tick = p => { done++; ui.progress(.05 + .5 * done / 34, '載入場景'); return p; };
+const LM = { gate: 'ADY', rose: 'AD', hall: 'AD' }, IL = new THREE.TextureLoader(), gl = new GLTFLoader(), M = {}; let done = 0; const tick = p => { done++; ui.progress(.05 + .5 * done / 28, '載入場景'); return p; };
 const maxT = renderer.backend.isWebGPUBackend ? 8192 : renderer.getContext().getParameter(3379);
 const img = async (u, o = {}) => { let t = await IL.loadAsync(AP(u)); if (t.image.width > maxT) { const c = A.canvas(maxT, Math.round(t.image.height * maxT / t.image.width)); c.getContext('2d').drawImage(t.image, 0, 0, c.width, c.height); t = new THREE.CanvasTexture(c); } t.flipY = false; t.anisotropy = 8; t.colorSpace = THREE.NoColorSpace; Object.assign(t, o); return tick(t); }, RP = { wrapS: THREE.RepeatWrapping, wrapT: THREE.RepeatWrapping };
 const model = n => j(AP(n) + '.json').then(o => gl.parseAsync(Uint8Array.from(atob(o.glb), c => c.charCodeAt(0)).buffer, '')).then(g => { const s = tick(g).scene; s.updateMatrixWorld(true); return s; });
@@ -67,7 +69,6 @@ const spark = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), X.sparkMat(U.spark =
 /* ---------- 書閣：14 座漂浮書架 ---------- */
 const ALC = ['設計', '設計', '設計', '藝術與美學', '藝術與美學', '藝術與美學', '人文社科', '人文社科', '人文社科', '文學小說', '文學小說', '文學小說', '創作與職涯', '自我成長與人生'];
 const LAYOUT = TW.layout(ALC.length, films.length, docs.length), SH_ = LAYOUT.st.filter(q => q.k === 'shelf').map((q, i) => { const m = T(q.pos.x, q.pos.y, q.pos.z).multiply(RY(q.yaw)).multiply(RO(.02 * Math.sin(i * 3.1), 0, .035 * Math.sin(i * 1.9))); return { n: ALC[i], side: q.sd, y: q.pos.y, u: q.u, m, nrm: V3(0, 0, 1).transformDirection(m), ph: i * 1.37 }; });
-place('shelf', G.nave, SH_.map(s => s.m), { ph: SH_.map(s => s.ph), warm: 1, gA: .40, gain: 1.7, rose: .8, rim: .35 });
 { // 山牆上的類別名
   const c = A.canvas(1024, 14 * 128), g = c.getContext('2d'); g.fillStyle = '#fff'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = '700 74px "Noto Sans TC",sans-serif'; ALC.forEach((n, i) => g.fillText(n, 512, i * 128 + 66)); const t = tex(c);
   ALC.forEach((n, i) => { const p = new THREE.PlaneGeometry(2.56, .32), uv = p.attributes.uv; for (let q = 0; q < 4; q++) uv.setY(q, (i + 1 - uv.getY(q)) / 14); p.setAttribute('iPh', new THREE.BufferAttribute(new Float32Array(4).fill(SH_[i].ph), 1)); p.applyMatrix4(SH_[i].m.clone().multiply(T(0, 2.65, .012))); const m = new THREE.MeshBasicNodeMaterial({ map: t, transparent: true, depthWrite: false, fog: false }); m.color.set('#c9a063'); m.positionNode = X.bobPos(); const o = new THREE.Mesh(p, m); o.renderOrder = 2; G.nave.add(o); });
@@ -125,8 +126,8 @@ ui.progress(.74, '佈置塔內');
 /* ---------- 電影與紀錄片：每部一個獨立元件，錯落在塔內的展台上 ---------- */
 const genre = {}; films.forEach(f => genre[f.c] = (genre[f.c] || 0) + 1);
 const ordered = films.slice().sort((a, b) => genre[b.c] - genre[a.c] || (a.c < b.c ? -1 : a.c > b.c ? 1 : 0)), NF = ordered.length;
-const MED = await TW.media({ X, place, img, M, films: ordered, docs, lay: LAYOUT, group: G.film, COARSE });
-MED.items.forEach(q => REC.set(q.o.id, { type: 'film', i: q.i, p: q.p, n: q.n, up: q.up, o: q.o, q, sym: q.sym, w: 1, u: q.u }));
+const SIG = await makeSignals({ renderer, X, A, U, group: G.film, hall: M.hall.g, ITEMS, SCN, WORLDS, names: rows[0].worlds, views: { 8: [1, 2, 3, 4].map(i => `assets/view/tv/8-${i}.jpg`) }, COARSE, RM, split: A.splitFilm }), MED = SIG; // 塔內：電視、電線與浮空的門（signals.js）
+REC.clear(); SIG.REC.forEach((r, id) => REC.set(id, r));
 
 /* ---------- 沙塵粒子（compute shader） ---------- */
 if (!RM) { G.dust = X.dust(!GPU || !Q ? 9000 : COARSE ? 16000 : Q === 1 ? 24000 : 60000); scene.add(G.dust.s); }
@@ -169,7 +170,7 @@ async function dressHero(o, rel) {
 }
 
 /* ---------- 鏡頭路徑：u → 位置、注視點、視角、側傾 ---------- */
-const KEY = TW.keys(LAYOUT);
+const KEY = SIG.keys();
 function pose(u, o) {
   let i = 0; while (i < KEY.length - 2 && u > KEY[i + 1][0]) i++; const a = KEY[i], b = KEY[i + 1], p = KEY[Math.max(0, i - 1)], n = KEY[Math.min(KEY.length - 1, i + 2)], h = b[0] - a[0], t = clamp((u - a[0]) / h, 0, 1), t2 = t * t, t3 = t2 * t, r = [];
   for (let k = 1; k < 9; k++) { const ma = p === a ? (b[k] - a[k]) : (b[k] - p[k]) / (b[0] - p[0]) * h, mb = n === b ? (b[k] - a[k]) : (n[k] - a[k]) / (n[0] - a[0]) * h; r[k] = (2 * t3 - 3 * t2 + 1) * a[k] + (t3 - 2 * t2 + t) * ma + (-2 * t3 + 3 * t2) * b[k] + (t3 - t2) * mb; }
@@ -198,18 +199,20 @@ const ease = t => t < .5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2, now = () => p
 const maxS = () => document.documentElement.scrollHeight - innerHeight;
 addEventListener('scroll', () => { if (!st.sel && !ui.locked()) st.uT = clamp(scrollY / maxS(), 0, 1); }, { passive: true });
 function heroPose(r) { // 主角物件的位置、鏡頭與朝向
-  if (r.w && r.q.hero) return r.q.hero(r);
+  if (r.w && r.q.hero) return r.q.hero(r, (innerWidth > innerHeight * .9 ? .62 : 1) * W / H);
+  if (r.w && r.q.sz) { const z = r.q.sz, at = (k, h) => r.p.clone().addScaledVector(r.n, k).addScaledVector(r.up, h); return { cam: at(z * 2.1 + .5, z * .72 + .1), look: at(-z * .2, z * .56), up: r.up, fov: 46 }; } // 主角就是象徵物件本身
   if (r.w) { const sz = r.q.big ? 1.5 : 1, at = (k, h) => r.p.clone().addScaledVector(r.n, k).addScaledVector(r.up, h); return { p: at((r.type === 'book' ? 1.7 : 1.5) * sz, 0), cam: at(4.35 * sz, .1), look: at(1.2, 0), up: r.up, fov: 46, scale: .92 }; }
   { const y = clamp(r.p.y, r.sy - 2.2, r.sy + 1.0), n = V3(r.n.x, 0, r.n.z).normalize(); const p = r.p.clone().addScaledVector(n, 2.0), cam = r.p.clone().addScaledVector(n, 4.55); p.y = y; cam.y = y + .12; return { p, cam, look: p.clone(), fov: 46, scale: 1 }; }
 }
+const SUM = initSummon({ renderer, ui, RM, COARSE, open: n => !n || !!WORLDS[n], views: { 0: 'assets/view/0.jpg', 8: 'assets/view/8.jpg' } }); ui.attach(SUM);
 const zoneOf = z => z > -10 ? 0 : 1;
 function hideHero(prev) { if (prev?.type === 'book' && !prev.w) setBook(prev.i, bookMats[prev.i]); hero.book.visible = hero.dvd.visible = false; hero.on = null; }
 async function select(id) {
   if (tv || pas || st.dep) return; const inW = cx?.REC.has(id), r = rec(id); if (!r) return; const from = st.sel ? rec(st.sel) : null, leave = cx && !inW; st.sel = id; const rel = ui.show(r.o, r.sym); ui.lock(true); st.offT = 1; const token = st.tok = {}; history.replaceState(null, '', '#i-' + id);
   ui.tip(null);
   const hp = heroPose(r), far = leave || (cx ? cur.p.distanceTo(hp.cam) > 30 : false) || !cx && zoneOf(cur.p.z) !== zoneOf(hp.cam.z) || cur.p.distanceTo(hp.cam) > 24;
-  const dress = r.type === 'doc' ? null : dressHero(r.o, rel).catch(e => console.warn(e));
-  const start = () => { hideHero(from); (inW ? cx.scene : scene).add(hero.book, hero.dvd); if (hp.p) { const g = r.type === 'book' ? hero.book : hero.dvd; hero.on = { g, r, hp, t0: now() + (far ? .15 : .55), type: r.type }; Promise.resolve(dress).then(() => { if (st.tok === token) { g.visible = true; hero.on.t0 = Math.max(hero.on.t0, now()); if (r.type === 'book' && !r.w) setBook(r.i, new THREE.Matrix4().makeScale(0, 0, 0)); } }); } };
+  const dress = !hp.p ? null : dressHero(r.o, rel).catch(e => console.warn(e));
+  const start = () => { hideHero(from); if (!inW) SIG.tune(id); (inW ? cx.scene : scene).add(hero.book, hero.dvd); if (hp.p) { const g = r.type === 'book' ? hero.book : hero.dvd; hero.on = { g, r, hp, t0: now() + (far ? .15 : .55), type: r.type }; Promise.resolve(dress).then(() => { if (st.tok === token) { g.visible = true; hero.on.t0 = Math.max(hero.on.t0, now()); if (r.type === 'book' && !r.w) setBook(r.i, new THREE.Matrix4().makeScale(0, 0, 0)); } }); } };
   if (far) { // 穿過書頁的強光，鏡頭從另一頭出來
     const dir = cur.q.clone().sub(cur.p).normalize(), focusP = from && hero.on ? hero.on.hp.look.clone() : cur.p.clone().addScaledVector(dir, 2.2);
     st.tw = { t0: now(), d: RM ? .01 : .62, a: { p: cur.p.clone(), q: cur.q.clone(), fov: cur.fov }, b: { p: cur.p.clone().lerp(focusP, .86), q: focusP, fov: 60 }, flash: 1, then: () => { if (leave) { cx = null; hist = 0; document.body.classList.remove('w8'); } start(); const back = hp.cam.clone().sub(hp.look).normalize(); cur.p.copy(hp.cam).addScaledVector(back, r.type === 'doc' ? 3 : 1.2); if (!inW) cur.p.y = Math.max(.8, cur.p.y); cur.up.copy(r.up || UPY); st.tw = { t0: now(), d: RM ? .01 : 1.5, a: { p: cur.p.clone(), q: hp.look.clone(), fov: 74 }, b: { p: hp.cam, q: hp.look, fov: hp.fov }, flash: -1 }; } };
@@ -218,7 +221,7 @@ async function select(id) {
 }
 function release() { if (!st.sel) return; const r = rec(st.sel); st.sel = null; st.tok = null; hideHero(r); ui.hide(); ui.lock(false); st.offT = 0; st.u = st.uT = cx && r.w ? cx.uOf(r.o.id) : r.u ?? uNear(cur.p); scrollTo(0, st.u * maxS()); path(st.u, tmp); st.tw = { t0: now(), d: RM ? .01 : 1.3, a: { p: cur.p.clone(), q: cur.q.clone(), fov: cur.fov }, b: { p: tmp.p.clone(), q: tmp.q.clone(), fov: tmp.fov, roll: tmp.roll, up: tmp.up.clone() } }; history.replaceState(null, '', location.pathname + location.search); }
 function go(c) { if (pas) return; if (cx) return travel(0, CH[c]); release(); if (c !== 'intro' && !RM && st.u < U_IN) return enter(CH[c]); const y = CH[c] * maxS(); if (RM || Math.abs(CH[c] - st.u) > .3) { st.tw = { t0: now(), d: RM ? .01 : .6, a: { p: cur.p.clone(), q: cur.q.clone(), fov: cur.fov }, b: { p: cur.p.clone().lerp(cur.q, .35), q: cur.q.clone(), fov: 72 }, flash: 1, then: () => { scrollTo(0, y); st.u = st.uT = CH[c]; pose(st.u, cur); st.tw = { t0: now(), d: .8, a: { p: cur.p.clone(), q: cur.q.clone(), fov: 70 }, b: { p: cur.p.clone(), q: cur.q.clone(), fov: cur.fov, roll: cur.roll }, flash: -1 }; } }; } else scrollTo({ top: y, behavior: 'smooth' }); history.replaceState(null, '', c === 'intro' ? location.pathname + location.search : '#' + c); }
-ui.on({ select, release, go, travel: n => travel(n), skip: () => { if (pas) pas.t = Math.max(pas.t, PT.end - .7); if (st.dep) st.dep.t = st.dep.skip = 2; if (tv) tv.st.t = Math.max(tv.st.t, tv.LEN - .25); } });
+ui.on({ select: id => { st.open = 1; return select(id); }, release, go, can: id => !!cx?.REC.has(id) && !tv && !st.dep && !st.busy && !st.tw, travel: n => travel(n), skip: () => { if (pas) pas.t = Math.max(pas.t, PT.end - .7); if (st.dep) st.dep.t = st.dep.skip = 2; if (tv) tv.st.t = Math.max(tv.st.t, tv.LEN - .25); } });
 
 /* ---------- 世界與穿越 ---------- */
 const RT0 = async (rt, sc, cam) => { const o = renderer.getRenderTarget(); renderer.setRenderTarget(rt); const p = renderer.compileAsync(sc, cam); renderer.setRenderTarget(o); await p; };
@@ -269,17 +272,18 @@ function warpFrame(dt) { // 穿越期間的畫面：同一條後製管線，換�
 }
 
 /* ---------- 走進金字塔：10 秒過場 ---------- */
-const PAS = makePassage({ X, GPU, COARSE }), U_IN = .064, U_OUT = .150; G.gate.add(PAS.water); let pas = null;
+const PAS = makePassage({ X, GPU, COARSE }), U_OUT = .150, uAt = z => { const o = { p: V3(), q: V3() }; let a = .06, b = .122; for (let i = 0; i < 24; i++) { const m = (a + b) / 2; pose(m, o); o.p.z > z ? a = m : b = m; } return b; }, DOOR = PAS.water.position.z, U_IN = uAt(DOOR + 2.1), U_TH = uAt(DOOR + .12), U_BK = uAt(DOOR - 1.4); G.gate.add(PAS.water); let pas = null;
 const pyramid = PY.setup(renderer, {
-  gate: G.gate, passage: PAS, still: QS.has('still'), reduced: RM,
-  exhibits: TW.exhibits(X, G, bookMeshes, MED)
+  gate: G.gate, passage: PAS, still: QS.has('still'), reduced: RM
 });
-function enter(to = U_OUT) { if (pas || RM) return; if (st.sel) release(); st.tw = null; hov(null); pas = { t: 0, to: Math.max(to, U_OUT), u0: Math.min(st.u, U_IN) }; ui.tip(null); ui.lock(true); ui.warp(true); }
+SIG.casters.forEach(m => pyramid.addCaster(m));
+function enter(to = U_OUT) { if (pas || RM) return; if (st.sel) release(); st.tw = null; hov(null); { const u0 = Math.min(st.u, U_IN), o = { p: V3(), q: V3() }; pose(u0, o); pas = { t: -clamp((o.p.z - DOOR - 2.1) / 21, 0, 4.6), to: Math.max(to, U_OUT), u0 }; pas.w = -pas.t; } ui.tip(null); ui.lock(true); ui.warp(true); }
 function passFrame(dt) { // 回傳 true 代表這一格由過場場景自己畫
-  pas.t += dt; const t = pas.t; PAS.water.visible = t < PT.in; PAS.mk.value = smooth(.15, 1.35, t);
+  pas.t += dt; const t = pas.t; PAS.touch.value = Math.max(0, t);
+  if (t < 0) { const k = 1 + t / pas.w; st.u = st.uT = pas.u0 + (U_IN - pas.u0) * (k * k * (3 - 2 * k)); st.fl = 0; return false; }
   if (t >= PT.end) { st.u = st.uT = Math.min(pas.to, U_OUT); if (pas.to > U_OUT + .01) st.uT = pas.to; scrollTo(0, st.uT * maxS()); pas = null; st.fl = 0; ui.lock(false); ui.warp(false); return false; }
-  if (t < PT.in) { const k = t / PT.in; st.u = st.uT = pas.u0 + (.0925 - pas.u0) * (k * k * .55 + k * .45); st.fl = smooth(PT.in - .22, PT.in, t) * .8; return false; }
-  if (t >= PT.out) { const k = clamp((t - PT.out) / (PT.end - PT.out), 0, 1); st.u = st.uT = .106 + (U_OUT - .106) * (1 - (1 - k) ** 2.4); st.fl = .6 * (1 - smooth(0, .55, t - PT.out)); if (!pas.o) { pas.o = 1; hist = 0; } return false; }
+  if (t < PT.in) { const k = t / PT.in; st.u = st.uT = U_IN + (U_TH - U_IN) * k ** 1.9; st.fl = smooth(PT.in - .22, PT.in, t) * .8; return false; }
+  if (t >= PT.out) { const k = clamp((t - PT.out) / (PT.end - PT.out), 0, 1); st.u = st.uT = U_BK + (U_OUT - U_BK) * (1 - (1 - k) ** 2.4); PAS.touch.value = -1; st.fl = .6 * (1 - smooth(0, .55, t - PT.out)); if (!pas.o) { pas.o = 1; hist = 0; } return false; }
   if (!pas.m) { pas.m = 1; hist = 0; } const s = PAS.tick(t); PAS.cam.aspect = W / H; PAS.cam.fov *= W / H < 1 ? 1.25 : 1; PAS.cam.updateProjectionMatrix(); PU.exp.value = 2.0; PU.vol.value = 0; PU.vig.value = 1; PU.flash.value = Math.max(.8 * (1 - smooth(0, .45, t - PT.in)), .6 * smooth(PT.out - .35, PT.out, t)); PU.kick.value = s.kick; PU.asp.value = W / H; U.cam.value.copy(PAS.cam.position); U.day.value = 0; U.lines.value = 1; U.sp.value.w = 0; render(PAS.S, PAS.cam); fr++; return true;
 }
 
@@ -288,13 +292,13 @@ const ray = new THREE.Raycaster(), nd = new THREE.Vector2();
 function pick(x, y) {
   nd.set(x / W * 2 - 1, 1 - y / H * 2); ray.setFromCamera(nd, camera); if (cx) return cx.pick(ray.ray); let best = null; const take = (h, id) => { if (h && (!best || h.distance < best.d)) best = { d: h.distance, id }; };
 if (G.nave.visible) { ray.far = 19; const h = ray.intersectObject(coverMesh, false)[0]; if (h) LAY[h.instanceId].b && take(h, LAY[h.instanceId].b.id); }
-  if (G.film.visible) { const h = MED.pick(ray.ray); if (h) take({ distance: h.t }, h.id); } return best?.id;
+  return best?.id;
 }
 function pickRow(x, y) { if (hero.on?.type !== 'book' || !hero.book.visible || !page || now() - hero.on.t0 < 3) return null; nd.set(x / W * 2 - 1, 1 - y / H * 2); ray.setFromCamera(nd, camera); ray.far = 20; const h = ray.intersectObject(HB.rp, false)[0]; return h ? page.rows.find(r => h.uv.y >= r.y0 && h.uv.y <= r.y1)?.id || null : null; }
 function hovRow(id) { if (!page || page.hi === id) return; drawR(page.o, page.rel, id); cv.style.cursor = id ? 'pointer' : ''; }
 let dn = null; const cv = ui.canvas; addEventListener('pointermove', e => { st.mx = e.clientX / W - .5; st.my = e.clientY / H - .5; st.px = e.clientX; st.py = e.clientY; st.mv = e.target === cv; if (!st.mv) hov(null); });
 cv.addEventListener('pointerdown', e => dn = [e.clientX, e.clientY, scrollY]);
-cv.addEventListener('click', e => { if (dn && Math.hypot(e.clientX - dn[0], e.clientY - dn[1]) > 8) return; const row = pickRow(e.clientX, e.clientY); if (row) return select(row); const id = st.tw ? null : pick(e.clientX, e.clientY); if (st.sel) { if (id && id !== st.sel && (cx || REC.get(id).type !== 'book')) select(id); else release(); } else if (id) select(id); });
+cv.addEventListener('click', e => { if (dn && Math.hypot(e.clientX - dn[0], e.clientY - dn[1]) > 8) return; const row = pickRow(e.clientX, e.clientY); if (row) return select(row); const id = st.tw ? null : pick(e.clientX, e.clientY); if (!cx && !st.sel && !st.tw && G.film.visible) { const h = SIG.pick(ray.ray); if (h) { SIG.hover(null); return WORLDS[h.w] ? travel(h.w, h.s && WC.has(h.w) ? 0 : 0, SIG.dir(h.w)) : SUM.works(h.w); } return; } if (st.sel) { if (id && id !== st.sel && (cx || REC.get(id).type !== 'book')) select(id); else release(); } else if (id) select(id); });
 let hv = null; function hov(id) { if (id === hv) return; if (cx) { const r = id && cx.REC.get(id); cx.uHov.value = r ? r.i : -1; hv = id; cv.style.cursor = id ? 'pointer' : ''; ui.tip(r?.o || null, st.px, st.py); return; } const old = hv && REC.get(hv); if (old?.type === 'book' && hv !== st.sel) slide(old, 0); hv = id; const r = id && REC.get(id); uHovB.value = r?.type === 'book' ? r.i : -1; MED.uHov.value = r?.type === 'film' ? r.i : -1; if (r?.type === 'book') slide(r, 1); cv.style.cursor = id ? 'pointer' : ''; ui.tip(r?.o || null, st.px, st.py); }
 const SL = new Map(); function slide(r, to) { const s = SL.get(r.i) || { v: 0, r }; s.to = to; SL.set(r.i, s); }
 
@@ -302,11 +306,11 @@ const SL = new Map(); function slide(r, to) { const s = SL.get(r.i) || { v: 0, r
 const clock = new THREE.Clock(), up = V3(0, 1, 0); let slow = 0, fr = 0, hidden = false; const lerp = (a, b, k) => a + (b - a) * k;
 function setZone(z, t) {
   const o = st.open, rise = smooth(.10, .84, o), ins = smooth(-8, -22, z);
-  G.gate.visible = z > -40; G.gate.position.y = (rise - 1) * 84; G.hall.visible = rise > .999 && z < 60; G.nave.visible = G.film.visible = G.hall.visible && z < 30;
+  G.gate.visible = z > -40; PAS.water.visible = !RM && o > .98; PAS.mk.value = z < DOOR ? 1 : smooth(40, 8, z); G.gate.position.y = (rise - 1) * 84; G.hall.visible = rise > .999 && z < 60; G.nave.visible = false; G.film.visible = G.hall.visible && z < 30;
   U.day.value = 1 - smooth(.10, .85, o); U.wet.value = lerp(1, .30, U.day.value); U.hell.value = smooth(.3, .95, o) * smooth(-22, -4, z); U.lines.value = smooth(.45, 1, o); U.logo.value = smooth(.7, 1, o) * (.94 + .06 * Math.sin(t * .6)); U.pull.value = smooth(.2, .7, o) * smooth(34, 12, z) * smooth(-12, -2, z); X.fogK.value = lerp(lerp(.0062, .0040, o), .0030, ins);
   // 星芒：一開始在地平線，金字塔升起後收進門洞深處
   const s = [0, lerp(1.5, 4.2, rise), lerp(4, -52, rise), lerp(60, 26, rise), lerp(1, .5, rise) * (1 - ins), 1]; spark.position.set(s[0], s[1], s[2]); spark.scale.setScalar(s[3]); U.spark.value = s[4] * (1 + .8 * Math.exp(-((o - .14) ** 2) * 160)); U.streak.value = s[5]; spark.quaternion.copy(camera.quaternion);
-  PU.vol.value = G.hall.visible ? .0052 * U.logo.value * smooth(10, -14, z) * (1 - .55 * smooth(38, 60, camera.position.y)) : 0; U.sp.value.set(s[0], s[1], s[2], z > -9 ? 7 * smooth(.4, 1, o) : 0); PU.exp.value = lerp(2.7 * (1 + .30 * ins), 1.45, U.day.value); PU.vig.value = 1 - .5 * U.day.value; dome.position.copy(camera.position);
+  PU.vol.value = G.hall.visible ? .0052 * U.logo.value * smooth(10, -14, z) * (1 - .55 * smooth(38, 60, camera.position.y)) : 0; U.sp.value.set(s[0], s[1], s[2], z > -9 ? 7 * smooth(.4, 1, o) : 0); { const k = PAS.water.visible && z > DOOR ? PAS.mk.value : 0; U.spc.value.setRGB(1 - .62 * k, .55 + .07 * k, .26 + .74 * k); if (k) { U.sp.value.set(s[0], lerp(s[1], 2.6, k), lerp(s[2], DOOR + 1.1, k), lerp(7, 8, k) * (1 + .12 * Math.sin(t * 2.1) + .05 * Math.sin(t * 5.3))); } }  PU.exp.value = lerp(2.7 * (1 + .30 * ins), 1.45, U.day.value); PU.vig.value = 1 - .5 * U.day.value; dome.position.copy(camera.position);
 }
 function heroTick(t) {
   const h = hero.on; if (!h || !h.g.visible) return; const e = t - h.t0, a = RM ? 1 : ease(clamp(e / 1.25, 0, 1)), op = RM ? 1 : ease(clamp((e - 2.3) / 1.5, 0, 1)), g = h.g, { hp, r } = h; HKEY.value.copy(hp.cam).addScaledVector(hp.up || UPY, 1.5).add(V3(.3, 0, .4));
@@ -320,7 +324,7 @@ function heroTick(t) {
   }
 }
 function frame(dt) {
-  const t = U.t.value; let d = null; if (tv) return warpFrame(dt); if (pas && passFrame(dt)) return;
+  if (tv || pas) SUM.draw(dt, true); const t = U.t.value; let d = null; if (tv) return warpFrame(dt); if (pas && passFrame(dt)) return;
   if (st.tw) { const w = st.tw, k = clamp((now() - w.t0) / w.d, 0, 1), e = w.flash === 1 ? k * k : w.flash === -1 ? 1 - (1 - k) ** 3 : ease(k); cur.p.lerpVectors(w.a.p, w.b.p, e); cur.q.lerpVectors(w.a.q, w.b.q, e); cur.fov = w.a.fov + (w.b.fov - w.a.fov) * e; cur.roll = (w.a.roll || 0) + ((w.b.roll || 0) - (w.a.roll || 0)) * e; w.a.up ||= cur.up.clone(); w.b.up ||= w.flash === 1 ? w.a.up : st.sel && rec(st.sel).up || (cx ? w.a.up : UPY); cur.up.lerpVectors(w.a.up, w.b.up, e).normalize(); st.flash = w.flash === 1 ? smooth(.35, 1, k) : w.flash === -1 ? 1 - smooth(0, .5, k) : 0; if (k >= 1) { st.tw = null; if (w.then) { w.then(); } } }
   else if (!st.sel) { const o = st.u; st.u += (st.uT - st.u) * (RM ? 1 : 1 - Math.exp(-dt * 3.4)); d = (st.u - o) / Math.max(dt, .001); path(st.u, cur); st.flash = pas ? st.fl : 0; if (!pas && !cx && !RM && o < U_IN && st.u >= U_IN && st.live !== 0) enter(st.uT > .2 ? st.uT : U_OUT); }
   st.kick += ((d ? clamp(Math.abs(d) * 5 - .25, 0, .55) : 0) + (st.flash ? .8 : 0) + (!cx && !st.sel && !st.tw && (st.u > .088 && st.u < .145) ? Math.sin((st.u - .088) / .057 * Math.PI) * .55 : 0) - st.kick) * (1 - Math.exp(-dt * 7)); st.sx += (st.mx - st.sx) * (1 - Math.exp(-dt * 3)); st.sy += (st.my - st.sy) * (1 - Math.exp(-dt * 3));
@@ -329,9 +333,9 @@ function frame(dt) {
   if (st.dep) { depart(dt); if (tv) return warpFrame(0); }
   if (st.open < 1 && st.live) st.open = Math.min(1, st.open + dt / (st.uT > .01 ? 2.6 : 6.5)); camera.updateMatrixWorld(); U.cam.value.copy(camera.position); U.calm.value = RM ? 0 : 1; if (cx) { cx.tick(t, camera, st.sel, dt); PU.vol.value = 0; PU.exp.value = cx.exp; PU.vig.value = 1; } else { setZone(camera.position.z, t); MED.tick(t, camera, st.sel, dt, RM); pyramid.slide(t, dt, st.sel, ql); } if (st.mv) { nd.set(st.px / W * 2 - 1, 1 - st.py / H * 2); ray.setFromCamera(nd, camera); U.ptr.value.copy(ray.ray.origin).addScaledVector(ray.ray.direction, 5); } heroTick(now());
   if (SL.size) { for (const [i, s] of SL) { s.v += (s.to - s.v) * (1 - Math.exp(-dt * 10)); if (cx || REC.get(st.sel)?.i !== i || REC.get(st.sel)?.type !== 'book') setBook(i, T(s.r.n.x * .17 * s.v, 0, s.r.n.z * .17 * s.v).multiply(bookMats[i])); if (s.to === 0 && s.v < .003) { if (!(REC.get(st.sel)?.i === i)) setBook(i, bookMats[i]); SL.delete(i); } } }
-  if (st.mv && !st.tw && !COARSE && fr % 3 === 0) { hov(st.sel ? null : pick(st.px, st.py) || null); if (st.sel) hovRow(pickRow(st.px, st.py)); if (hv) ui.tip(rec(hv).o, st.px, st.py); }
-  const z = camera.position.z; let sec = null; if (cx) ui.hudW(st.sel ? null : cx.lvAt(st.u), st.sel); else if (!st.sel && st.u > .15) { let b = LAYOUT.st[0]; for (const q of LAYOUT.st) if (Math.abs(q.u - st.u) < Math.abs(b.u - st.u)) b = q; sec = b.k === 'shelf' ? [ALC[b.i]] : b.k === 'film' ? ['電影', ordered[Math.min(NF - 1, b.i * 14 + 7)].c] : ['設計與藝術紀錄片', docs.length + ' 部']; } if (!cx) ui.hud(st.sel ? CH[{ b: 'books', f: 'films', d: 'docs' }[REC.get(st.sel).o.k]] + .001 : st.u, sec, st.sel, CH);
-  U.dt.value = Math.min(dt, .04); PU.flash.value = st.flash; PU.kick.value = RM ? 0 : st.kick; PU.asp.value = asp; if (!cx && fr % (!ql ? 4 : COARSE ? 3 : 2) === 0) { if (!ql) X.auroraRT.setSize(320, 320); renderer.setRenderTarget(X.auroraRT); aq.render(renderer); renderer.setRenderTarget(null); } if (G.dust && !cx) renderer.compute(G.dust.step); render(); fr++;
+  if (st.mv && !st.tw && !COARSE && fr % 3 === 0) { hov(st.sel ? null : pick(st.px, st.py) || null); if (st.sel) hovRow(pickRow(st.px, st.py)); if (hv) ui.tip(rec(hv).o, st.px, st.py); if (!cx) { const h = !st.sel && G.film.visible && !SUM.mode ? SIG.pick(ray.ray) : null; SIG.hover(h); cv.style.cursor = h ? 'pointer' : ''; ui.tip(h ? h.tip : null, st.px, st.py); } }
+  const z = camera.position.z; let sec = null; if (cx) ui.hudW(st.sel ? null : cx.lvAt(st.u), st.sel); else if (!st.sel && st.u > .15) { const w = SIG.near(st.u); sec = w ? [rows[0].worlds[w - 1][0], WORLDS[w] ? '門開著' : '還沒打通'] : null; } if (!cx) ui.hud(st.sel ? CH[{ b: 'books', f: 'films', d: 'docs' }[REC.get(st.sel).o.k]] + .001 : st.u, sec, st.sel, CH);
+  U.dt.value = Math.min(dt, .04); PU.flash.value = st.flash; PU.kick.value = RM ? 0 : st.kick; PU.asp.value = asp; if (!cx && fr % (!ql ? 4 : COARSE ? 3 : 2) === 0) { if (!ql) X.auroraRT.setSize(320, 320); renderer.setRenderTarget(X.auroraRT); aq.render(renderer); renderer.setRenderTarget(null); } if (G.dust && !cx) renderer.compute(G.dust.step); render(); fr++; SUM.draw(dt, !!(pas || tv || st.dep));
 }
 let ql = Q; function downgrade() { // 跑不動時先降解析度，再關倒影與環境遮蔽
   if (DPR > .95) { DPR = Math.max(.9, DPR * .8); resize(); }
@@ -343,8 +347,8 @@ let ql = Q; function downgrade() { // 跑不動時先降解析度，再關倒影
   } else if (DPR > .7) { DPR = .68; resize(); }
 }
 const pf = QS.has('perf') && document.body.appendChild(Object.assign(document.createElement('pre'), { style: 'position:fixed;left:8px;bottom:8px;z-index:99;margin:0;padding:6px 8px;background:#000b;color:#fff;font:12px/1.5 monospace' })); let pt = performance.now(), pn = 0;
-function perf() { pn++; const n = performance.now(); if (n - pt < 500) return; const i = renderer.info.render; pf.textContent = `${GPU ? 'WebGPU' : 'WebGL2'} 畫質 ${ql}  ${rtS.width}×${rtS.height}\n${(pn * 1000 / (n - pt)).toFixed(0)} FPS  ${((n - pt) / pn).toFixed(1)} ms\n${i.drawCalls} 次繪製  ${(i.triangles / 1e3).toFixed(0)}k 三角形`; pt = n; pn = 0; }
-function loop() { if (hidden) return; const dt = Math.min(clock.getDelta(), .06); if (!RM || true) U.t.value += RM ? 0 : dt; frame(dt); if (fr > 40 && fr < 900) { slow += dt > .030 ? 1 : 0; if (fr % 60 === 0) { if (slow > 34) downgrade(); slow = 0; } } if (pf) perf(); requestAnimationFrame(loop); }
+let cpuMs = 0, gpuMs = 0, gq = 0; function perf(c) { pn++; cpuMs += (c - cpuMs) * .08; if (!gq) { gq = 1; const f0 = fr; renderer.resolveTimestampsAsync('render').then(v => { if (v > 0) gpuMs += (v / Math.max(1, fr - (perf.f || f0)) - gpuMs) * .2; perf.f = fr; gq = 0; }, () => {}); } const n = performance.now(); if (n - pt < 500) return; const i = renderer.info.render; pf.textContent = `${GPU ? 'WebGPU' : 'WebGL2'} 畫質 ${ql}  ${rtS.width}×${rtS.height}\n${(pn * 1000 / (n - pt)).toFixed(0)} FPS  CPU ${cpuMs.toFixed(1)} ms  GPU ${gpuMs ? gpuMs.toFixed(1) + ' ms' : '無法量測'}\n${i.drawCalls} 次繪製  ${(i.triangles / 1e3).toFixed(0)}k 三角形`; pt = n; pn = 0; }
+function loop() { if (hidden) return; const dt = Math.min(clock.getDelta(), .06); if (!RM || true) U.t.value += RM ? 0 : dt; const c0 = performance.now(); frame(dt); const c1 = performance.now() - c0; if (fr > 40 && fr < 900) { slow += dt > .030 ? 1 : 0; if (fr % 60 === 0) { if (slow > 34) downgrade(); slow = 0; } } if (pf) perf(c1); requestAnimationFrame(loop); }
 function resize() { W = innerWidth; H = innerHeight; renderer.setPixelRatio(DPR); renderer.setSize(W, H, false); camera.aspect = W / H; }
 addEventListener('resize', resize); document.addEventListener('visibilitychange', () => { const h = document.hidden; if (hidden && !h) { hidden = h; clock.getDelta(); requestAnimationFrame(loop); } hidden = h; }); resize();
 
@@ -352,4 +356,4 @@ ui.progress(.9, '編譯著色器'); U.cam.value.set(0, 2, 60); if (G.dust) await
 if (!RM && !QS.has('still')) { PAS.tick(3); await RT0(rtS, PAS.S, PAS.cam); }
 ui.progress(1, '完成');
 function route() { if (location.hash.length > 1) st.open = 1; const h = location.hash.slice(1); if (h.startsWith('i-') && BY.has(h.slice(2))) { if (cx) return; const r = REC.get(h.slice(2)); st.u = st.uT = r.u; pose(st.u, cur); select(h.slice(2)); } else if (/^w\d+$/.test(h) && WORLDS[h.slice(1)]) { if (cx?.id !== +h.slice(1)) travel(+h.slice(1)); } else if (CH[h] != null) { st.u = st.uT = CH[h]; scrollTo(0, CH[h] * maxS()); pose(st.u, cur); } }
-route(); addEventListener('hashchange', route); if (!QS.has('still')) frame(.016); ui.ready(); setTimeout(() => st.live = true, 900); if (!QS.has('still')) setTimeout(() => load8().catch(e => console.warn(e)), 6000); window.__p = { enter, get pas() { return pas; }, load8, travel, get cx() { return cx; }, loadW, get warp() { return tv || warp; }, get tv() { return tv; }, get w8() { return cx; }, cam: camera, st, frame, pose, cur, select, release, REC, U, G, renderer, ordered, LAY, scene, post, bloom, render, rtS, rtA, rtL, rtH, qL, qT, qA, aq, ground, dome, reset: () => hist = 0, Q, bookMats, hero, X, GPU, hold: v => { hidden = v; if (!v) loop(); } }; if (!QS.has('still')) requestAnimationFrame(loop);
+route(); addEventListener('hashchange', route); if (!QS.has('still')) frame(.016); ui.ready(); setTimeout(() => st.live = true, 900); if (!QS.has('still')) setTimeout(() => loadWarp().catch(e => console.warn(e)), 1500), setTimeout(() => load8().catch(e => console.warn(e)), 6000); window.__p = { enter, get pas() { return pas; }, load8, travel, get cx() { return cx; }, loadW, get warp() { return tv || warp; }, get tv() { return tv; }, get w8() { return cx; }, cam: camera, st, frame, pose, cur, select, release, REC, U, G, renderer, ordered, LAY, scene, post, bloom, render, rtS, rtA, rtL, rtH, qL, qT, qA, aq, ground, dome, SUM, SIG, reset: () => hist = 0, Q, bookMats, hero, X, GPU, hold: v => { hidden = v; if (!v) loop(); } }; if (!QS.has('still')) requestAnimationFrame(loop);

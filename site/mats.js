@@ -3,7 +3,7 @@ import * as THREE from 'three/webgpu';
 import * as PY from './pyramid.js';
 import { Fn, If, Loop, Discard, output, uniform, texture, attribute, varying, uv, vec2, vec3, vec4, mat3, float, int, uint, mix, smoothstep, clamp, max, min, abs, sin, cos, acos, pow, exp, sqrt, fract, floor, mod, dot, cross, normalize, length, reflect, select, step, sign, atan, hash, positionGeometry, normalGeometry, positionLocal, positionWorld, normalWorld, cameraPosition, instancedArray, instanceIndex, mx_noise_float, mx_noise_vec3, mx_fractal_noise_float, floatBitsToUint, screenUV, screenCoordinate, reflector, getViewPosition, agxToneMapping, fwidth } from 'three/tsl';
 
-export const U = { t: uniform(0), day: uniform(1), hell: uniform(0), lines: uniform(1), logo: uniform(1), streak: uniform(1), cam: uniform(new THREE.Vector3()), dt: uniform(.016), pull: uniform(0), ptr: uniform(new THREE.Vector3(0, -50, 0)), calm: uniform(1), sp: uniform(new THREE.Vector4(0, 3, -26, 0)), wet: uniform(1) };
+export const U = { t: uniform(0), day: uniform(1), hell: uniform(0), lines: uniform(1), logo: uniform(1), streak: uniform(1), cam: uniform(new THREE.Vector3()), dt: uniform(.016), pull: uniform(0), ptr: uniform(new THREE.Vector3(0, -50, 0)), calm: uniform(1), sp: uniform(new THREE.Vector4(0, 3, -26, 0)), spc: uniform(new THREE.Color(1, .55, .26)), wet: uniform(1) };
 export const LOGO = { c: [0, 70, -74], R: 22 }, BEAM = [.2122, -.9646, .1543];
 const T = {}, K = {}; export const TEX = T, setTex = o => Object.assign(T, o), setScale = o => Object.assign(K, o);
 const sat = x => clamp(x, 0, 1), LUM = vec3(.2126, .7152, .0722), basic = (color, o = {}) => { const m = new THREE.MeshBasicNodeMaterial({ fog: false, toneMapped: false, ...o }); m.colorNode = color; return m; };
@@ -55,7 +55,7 @@ export function shade({ alb, rough, metal, N, V, E, A, lamp, occ, spec, W }) { /
     spec = PY.localSpec(positionWorld, R, rough, W.env(R, rough), U.day.oneMinus());
   }
   c.addAssign((spec || (W ? W.env(R, rough) : env(R, rough))).mul(F0.mul(ab.x).add(ab.y)).mul(occ)); c.addAssign(lamp.mul(A).mul(F0.mul(ab.x).add(ab.y)).mul(metal.mul(1.3).add(.35))); // 燈帶的鏡面以局部輻照度近似
-  const sv = U.sp.xyz.sub(positionWorld).toVar(), sd = length(sv), sl = sv.div(sd), si = vec3(1, .55, .26).mul(U.sp.w.div(sd.mul(sd).mul(.05).add(6))); c.addAssign(si.mul(alb.mul(metal.oneMinus()).mul(max(dot(N, sl), 0)).add(F0.mul(ggx(N, V, sl, rough.max(.18)))))); return c;
+  const sv = U.sp.xyz.sub(positionWorld).toVar(), sd = length(sv), sl = sv.div(sd), si = vec3(U.spc).mul(U.sp.w.div(sd.mul(sd).mul(.05).add(6))); c.addAssign(si.mul(alb.mul(metal.oneMinus()).mul(max(dot(N, sl), 0)).add(F0.mul(ggx(N, V, sl, rough.max(.18)))))); return c;
 }
 
 // 塔內活動剛體。參數可用 TSL 節點，顏色為線性 RGB，法線為世界座標。

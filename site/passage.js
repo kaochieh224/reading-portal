@@ -1,6 +1,6 @@
 // 走進金字塔的 10 秒過場：門洞結出一層水面 → 混凝土巨廊在眼前自己組裝、光被拉成長條 → 巨廊炸開靜止 → 衝出，抵達塔內
 import * as THREE from 'three/webgpu';
-import { Fn, uniform, uv, vec2, vec3, float, mix, smoothstep, clamp, max, abs, sin, cos, atan, pow, exp, fract, floor, dot, normalize, length, reflect, positionWorld, positionLocal, cameraPosition } from 'three/tsl';
+import { Fn, sqrt, uniform, uv, vec2, vec3, float, mix, smoothstep, clamp, max, abs, sin, cos, atan, pow, exp, fract, floor, dot, normalize, length, reflect, positionWorld, positionLocal, cameraPosition } from 'three/tsl';
 
 const V3 = (x, y, z) => new THREE.Vector3(x, y, z), cl = (x, a, b) => Math.min(b, Math.max(a, x)), sm = (a, b, x) => { x = cl((x - a) / (b - a), 0, 1); return x * x * (3 - 2 * x); };
 export const T = { in: 2.2, out: 7.4, end: 10 };
@@ -20,11 +20,17 @@ export function makePassage({ X, GPU, COARSE }) {
   const legs = inst(slab(1.5, 13.4, 2.7), N * 2), base = inst(slab(12.5, 1.1, 2.9), N), chips = inst(slab(1.1, .8, .9), COARSE ? 60 : 160), ang = Math.atan2(6.6, 9.9);
   const lampG = new THREE.PlaneGeometry(.10, 10.5), lamps = new THREE.InstancedMesh(lampG, Object.assign(new THREE.MeshBasicNodeMaterial({ fog: false, toneMapped: false, side: THREE.DoubleSide }), { colorNode: W.fog(vec3(1, .72, .45).mul(4.5)) }), N * 2); lamps.frustumCulled = false; S.add(lamps);
   const rnd = i => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }, m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), p = V3(), sc = V3(1, 1, 1), qz = new THREE.Quaternion(), off = V3(), Zx = V3(0, 0, 1);
-  /* 門洞裡的水面：放在入口場景裡，過場時才出現 */
-  const mk = uniform(0), tri = new THREE.Shape([[-5.5, 0], [5.5, 0], [0, 8.2]].map(a => new THREE.Vector2(...a))), wg = new THREE.ShapeGeometry(tri), wm = new THREE.MeshBasicNodeMaterial({ transparent: true, side: THREE.DoubleSide, fog: false, toneMapped: false, depthWrite: false });
-  const wave = Fn(() => { const P = positionLocal, c = P.xy.sub(vec2(0, 2.9)), r = length(c), t = X.U.t; return vec2(sin(r.mul(5).sub(t.mul(7))).mul(exp(r.mul(-.35))), 0).x.mul(.5).add(X.nz3(P.xy.mul(.42).add(t.mul(.10)), 0).x.mul(1.3)).add(X.nz3(P.yx.mul(1.3).sub(t.mul(.17)), 0).y.mul(.45)); });
-  wm.colorNode = Fn(() => { const P = positionLocal, h = wave().toVar(), n = X.nz3(P.xy.mul(.55).add(X.U.t.mul(.10)), 0), V = normalize(positionWorld.sub(cameraPosition)), N2 = normalize(vec3(n.x.mul(.5).add(h.mul(.10)), n.y.mul(.5), 1)), R = reflect(V, N2), c = X.env(R, float(.12)).mul(1.1), cs = pow(clamp(float(1).sub(abs(h.mul(.9))), 0, 1), 7), r = length(P.xy.sub(vec2(0, 2.9))); return c.add(mix(vec3(.10, .30, .62), vec3(.75, .90, 1), cs).mul(cs.mul(1.1).add(.10))).add(vec3(1, .75, .5).mul(exp(r.mul(-.9)).mul(.6))); })();
-  wm.opacityNode = Fn(() => { const r = length(positionLocal.xy.sub(vec2(0, 2.9))); return smoothstep(mk.mul(9), mk.mul(9).sub(1.6), r.add(wave().mul(.3))).mul(.94); })(); const water = new THREE.Mesh(wg, wm); water.position.set(0, 0, 4.2); water.renderOrder = 6; water.visible = false;
+  /* 最內層門框裡的水面：形狀與門框內緣一致，邊緣埋進混凝土約 6 公分。人走近才結滿，碰到才傳送 */
+  const mk = uniform(0), touch = uniform(-1), TP = vec2(0, 2.8), // touch：碰到水面後過了幾秒，-1 是還沒碰到
+     tri = new THREE.Shape([[-5.97, -.6], [5.97, -.6], [0, 8.29]].map(a => new THREE.Vector2(...a))), wg = new THREE.ShapeGeometry(tri), wm = new THREE.MeshBasicNodeMaterial({ transparent: true, side: THREE.DoubleSide, fog: false, toneMapped: false, depthWrite: false });
+  const push = q => { const r = length(q.sub(TP)), f = touch.mul(3.4).sub(r); return sin(f.mul(4.2)).mul(exp(f.mul(-.55))).mul(smoothstep(0, .35, f)).mul(1.5); };
+  const wave = Fn(() => { const P = positionLocal, c = P.xy.sub(vec2(0, 2.9)), r = length(c), t = X.U.t; return vec2(sin(r.mul(5).sub(t.mul(7))).mul(exp(r.mul(-.35))), 0).x.mul(.5).add(X.nz3(P.xy.mul(.42).add(t.mul(.10)), 0).x.mul(1.3)).add(X.nz3(P.yx.mul(1.3).sub(t.mul(.17)), 0).y.mul(.45)).add(push(P.xy)); });
+  const edge = P => { const s = sqrt(5.5 * 5.5 + 8.2 * 8.2), d = float(8.2 * 5.5).sub(abs(P.x).mul(8.2)).sub(P.y.mul(5.5)).div(s); return max(d, 0); }; // 離兩側斜框的距離
+  wm.colorNode = Fn(() => { const P = positionLocal, t = X.U.t, h = wave().toVar(), n = X.nz3(P.xy.mul(.55).add(t.mul(.10)), 0), V = normalize(positionWorld.sub(cameraPosition)), N2 = normalize(vec3(n.x.mul(.45).add(h.mul(.14)), n.y.mul(.45), 1)), R = reflect(V, N2), c = X.env(R, float(.10)).mul(.55), E = edge(P.xy).toVar(), w = X.nz3(P.xy.mul(.9).add(n.xy.mul(.35)).sub(vec2(0, t.mul(.16))), 0).toVar(), w2 = X.nz3(P.yx.mul(1.7).add(n.yx.mul(.3)).add(t.mul(.11)), 0).toVar();
+    const web = pow(clamp(float(1).sub(abs(w.x.add(w2.y.mul(.6)))), 0, 1), 16).mul(smoothstep(-.25, .5, w.z)).toVar(), r = length(P.xy.sub(TP)), rim = exp(E.mul(-2.6)).add(exp(max(P.y.add(.55), 0).mul(-3)).mul(.6)), deep = mix(vec3(.030, .055, .15), vec3(.10, .20, .42), clamp(h.mul(.28).add(.5), 0, 1));
+    return c.mul(vec3(.62, .78, 1)).add(deep).add(vec3(.55, .78, 1).mul(web.mul(1.5))).add(vec3(.60, .80, 1).mul(rim.mul(w.y.mul(.5).add(.9)).mul(1.1))).add(vec3(1, .75, .5).mul(exp(r.mul(-1.25)).mul(.8))).add(vec3(.75, .88, 1).mul(max(push(P.xy), 0).mul(.9))); })();
+  wm.opacityNode = Fn(() => { const r = length(positionLocal.xy.sub(TP)); return smoothstep(mk.mul(9), mk.mul(9).sub(1.6), r.add(wave().mul(.3))).mul(.985); })();
+  const water = new THREE.Mesh(wg, wm); water.position.set(0, 0, -12.45); water.renderOrder = 6; water.visible = false;
   function tick(t) { // t：0–10 秒
     const k = t - T.in, F = sm(4.35, 4.75, t + 0) * (1 - sm(5.75, 6.15, t)), run = x => 9 * x + 6.2 * x * x; let tr = 0; // 靜止段前後連續
     { const a = Math.min(t, 4.55) - T.in, b = cl(t - 4.55, 0, 1.4), c = Math.max(0, t - 5.95); tr = run(Math.max(0, a)) + b * 1.3 + c * 24 + c * c * 34; } u.tr.value = tr; const burst = sm(4.35, 5.0, t) * (1 - sm(5.9, 6.75, t)); u.b.value = burst; u.gl.value = 1 - .45 * F;
@@ -34,5 +40,5 @@ export function makePassage({ X, GPU, COARSE }) {
     const roll = Math.sin(sm(2.6, 7.0, t) * Math.PI) * .42 + sm(4.3, 6.2, t) * Math.PI * 2 * 0; cam.position.set(Math.sin(t * 1.3) * .35, 3.0 + Math.sin(t * 1.7) * .15, 0); cam.up.set(Math.sin(roll), Math.cos(roll), 0); cam.lookAt(Math.sin(t * .9) * 1.2, 3.9 + Math.sin(t * .7) * .5, -30); cam.fov = 66 + 16 * sm(2.2, 4.2, t) - 26 * F + 20 * sm(6.1, 7.3, t);
     return { kick: (.18 + .30 * sm(3, 4.3, t)) * (1 - F) + .75 * sm(6.1, 7.2, t), freeze: F };
   }
-  return { S, cam, tick, water, mk, u, casters: [legs, base, chips] };
+  return { S, cam, tick, water, mk, touch, u, casters: [legs, base, chips] };
 }
