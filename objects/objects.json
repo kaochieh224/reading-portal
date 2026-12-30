@@ -12950,197 +12950,658 @@
     "object": "描圖紙捲架",
     "why": "這套影集走進不同設計師的工作室，草圖讓人看見一個想法定案前試過哪些做法。",
     "confidence": "low",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.555,
+      0.164,
+      0.4225
+    ],
+    "tris": [
+      10092,
+      1332,
+      376
+    ],
+    "materials": [
+      "Timber.Oak",
+      "Timber.Ash",
+      "Timber.Ply",
+      "Paper.Aged",
+      "Paper.Kraft",
+      "Alloy.Pitted",
+      "Paint.Forest",
+      "Alloy.Blackened",
+      "Alloy.Hot",
+      "Alloy.File",
+      "Metal.BlackOxide",
+      "Paper.Tide",
+      "Steel.Cast",
+      "Paper.Return",
+      "Paper.Fuzz",
+      "Alloy.Foxed",
+      "Steel.Worn",
+      "Pigment.Cobalt",
+      "Pigment.Print",
+      "Alloy.Bare"
+    ],
     "seed": 45642259,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "e11d46ac",
     "object": "旋轉衣架",
     "why": "流行的衣服從伸展台轉到街頭，過幾年又從衣架上被人挑了回來。",
     "confidence": "low",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.7599209,
+      1.565,
+      0.8191809
+    ],
+    "tris": [
+      10182,
+      2868,
+      396
+    ],
+    "materials": [
+      "Alloy.Blackened",
+      "Alloy.Pipe",
+      "Alloy.OldNickel",
+      "Timber.Ash",
+      "Timber.Handle",
+      "Cloth.Plum",
+      "Cloth.Wine",
+      "Cloth.Strap",
+      "Hide.Oxblood",
+      "Alloy.Trumpet",
+      "Cloth.Ranch",
+      "Cloth.Khaki",
+      "Timber.Nut",
+      "Alloy.Tempered",
+      "Steel.Rust"
+    ],
     "seed": 3776792236,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "64a653e2",
     "object": "雙吋平頭畫刷",
     "why": "鮑伯．羅斯在電視上用大刷子教人畫風景，身後連他的名字和畫法都成了生意。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.2496498,
+      0.023255,
+      0.058
+    ],
+    "tris": [
+      10026,
+      1280,
+      156
+    ],
+    "materials": [
+      "Timber.Maple",
+      "Alloy.Tin",
+      "Alloy.Pitted",
+      "Alloy.Foxed",
+      "Fibre.Hog",
+      "Enamel.Vermilion",
+      "Timber.Incision",
+      "Alloy.Blackened",
+      "Alloy.Bare",
+      "Pigment.Green",
+      "Paint.Sage",
+      "Paint.Moss",
+      "Oxide.Wash",
+      "Pigment.Print",
+      "Timber.Scrape"
+    ],
     "seed": 1688622050,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "86f772ed",
     "object": "洛杉磯街頭滑板",
     "why": "滑板的輪子和磨花的板面，讓人想到洛杉磯街頭穿著打扮和滑板文化的關係。",
     "confidence": "low",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.8218445,
+      0.1489386,
+      0.214
+    ],
+    "tris": [
+      8292,
+      2212,
+      348
+    ],
+    "materials": [
+      "Timber.Oiled",
+      "Rubber.Pebble",
+      "Timber.Scrape",
+      "Paint.Oxide",
+      "Timber.Ply",
+      "Rubber.Backing",
+      "Alloy.Tempered",
+      "Alloy.Pitted",
+      "Alloy.File",
+      "Resin.Urethane",
+      "Alloy.Zinc",
+      "Steel.Rust",
+      "Steel.Worn",
+      "Alloy.Blackened",
+      "Metal.BlackOxide",
+      "Rubber.Case",
+      "Alloy.OldNickel"
+    ],
     "seed": 2264363757,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "d6445699",
     "object": "桌上型計算機",
     "why": "把計算機的數字和運算鍵分區排好，是拉姆斯團隊幫人少按錯鍵的一個辦法。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.119,
+      0.0419741,
+      0.187
+    ],
+    "tris": [
+      8548,
+      1008,
+      344
+    ],
+    "materials": [
+      "Rubber.Case",
+      "Resin.Moulded",
+      "Alloy.Blackened",
+      "Alloy.Pitted",
+      "Paint.Sage",
+      "Pigment.Print",
+      "Crystal.Pressed",
+      "Alloy.Hot",
+      "Paint.Oxide",
+      "Steel.Cast",
+      "Paper.Fuzz",
+      "Alloy.Foxed",
+      "Paint.Slate",
+      "Resin.Smoke",
+      "Resin.Polish",
+      "Rubber.Soot",
+      "Rubber.Backing",
+      "Metal.BlackOxide",
+      "Paper.Tide"
+    ],
     "seed": 3594802841,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "dc67bfb2",
     "object": "都市街廓模型",
     "why": "從空中看得見一座城市的路網，走進街區才知道哪條路適合人步行。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.441,
+      0.143,
+      0.366
+    ],
+    "tris": [
+      8706,
+      1432,
+      280
+    ],
+    "materials": [
+      "Timber.Ply",
+      "Paint.Slate",
+      "Steel.Cast",
+      "Timber.Birch",
+      "Timber.Ash",
+      "Paper.Fuzz",
+      "Stone.Gypsum",
+      "Paper.Cut",
+      "Alloy.Foxed",
+      "Timber.Salt",
+      "Cloth.Olive",
+      "Stone.Lime",
+      "Glass.Silvered",
+      "Paper.Tide",
+      "Timber.Handle",
+      "Glaze.Pine",
+      "Paper.Ivory",
+      "Timber.Ebony",
+      "Timber.Incision",
+      "Alloy.OldNickel",
+      "Enamel.Carbon"
+    ],
     "seed": 3697786802,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "13c98275",
     "object": "蔬菜削皮器",
     "why": "片中那把削皮器加粗了握把，手指活動不便的人也比較握得住。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.2298232,
+      0.0375,
+      0.0886331
+    ],
+    "tris": [
+      8658,
+      2316,
+      364
+    ],
+    "materials": [
+      "Rubber.Case",
+      "Resin.Polish",
+      "Alloy.File",
+      "Alloy.Tin",
+      "Rubber.Fretted",
+      "Alloy.Blackened",
+      "Alloy.Hot",
+      "Skin.Russet",
+      "Organic.Pale",
+      "Alloy.Foxed",
+      "Paint.Claret"
+    ],
     "seed": 331973237,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "ea84d316",
     "object": "金屬活字排版盤",
     "why": "同一套字母排上路牌、商店和地鐵站，影片追著這些字看一種字體怎麼遍布城市。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.321,
+      0.0446326,
+      0.1957904
+    ],
+    "tris": [
+      8648,
+      1680,
+      144
+    ],
+    "materials": [
+      "Timber.Oak",
+      "Timber.Ash",
+      "Hide.Raw",
+      "Hide.Saddle",
+      "Timber.Nut",
+      "Timber.Oiled",
+      "Timber.Handle",
+      "Alloy.Foxed",
+      "Alloy.Tin",
+      "Metal.BlackOxide",
+      "Alloy.Pitted",
+      "Alloy.Hot",
+      "Alloy.File",
+      "Alloy.Tempered",
+      "Paper.Tide",
+      "Alloy.Zinc",
+      "Timber.Scrape",
+      "Pigment.Print",
+      "Alloy.Blackened"
+    ],
     "seed": 3934573334,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "a7858bf3",
     "object": "包浩斯工坊檯燈",
     "why": "包浩斯工坊把燈罩做成半球，再用一根細柱撐起來，讓光均勻落在桌面。",
     "confidence": "low",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.3392865,
+      0.38,
+      0.2619872
+    ],
+    "tris": [
+      11914,
+      2922,
+      374
+    ],
+    "materials": [
+      "Alloy.Blackened",
+      "Alloy.OldNickel",
+      "Glass.Silvered",
+      "Alloy.Tin",
+      "Resin.Smoke",
+      "Glass.Opal",
+      "Rubber.Backing",
+      "Metal.Stained",
+      "Oxide.Wash",
+      "Alloy.Pipe",
+      "Alloy.Hot",
+      "Resin.Polish",
+      "Cloth.Strap",
+      "Glass.Milk",
+      "Steel.Worn",
+      "Alloy.Patina",
+      "Rubber.Charcoal",
+      "Alloy.File"
+    ],
     "seed": 2810547187,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "54763bf2",
     "object": "拍立得相機",
     "why": "沃荷替人拍下快照，挑出一張臉，再把它變成色彩各異的肖像。",
     "confidence": "low",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.1678042,
+      0.1713,
+      0.2204422
+    ],
+    "tris": [
+      10062,
+      1476,
+      244
+    ],
+    "materials": [
+      "Rubber.Case",
+      "Resin.Smoke",
+      "Alloy.Blackened",
+      "Alloy.OldNickel",
+      "Paint.SageMilk",
+      "Hide.Black",
+      "Hide.Saddle",
+      "Alloy.Pitted",
+      "Alloy.Tin",
+      "Rubber.Fretted",
+      "Optics.Violet",
+      "Optics.Blue",
+      "Dust.Seam",
+      "Resin.Polish",
+      "Glass.Mirror",
+      "Paint.Claret",
+      "Paper.Ivory",
+      "Glass.Smoke",
+      "Alloy.Zinc",
+      "Optics.Iris",
+      "Alloy.File",
+      "Hide.Porter",
+      "Alloy.Hot",
+      "Rubber.Soot",
+      "Crystal.Pressed",
+      "Metal.BlackOxide",
+      "Alloy.Tempered",
+      "Rubber.Backing",
+      "Oxide.Wash"
+    ],
     "seed": 1417034738,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "4b3746cb",
     "object": "木工手刨",
     "why": "手刨每次推過木面只削下一層薄屑，正好看得出工匠怎麼拿捏力道和角度。",
     "confidence": "low",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.295,
+      0.127213,
+      0.0954636
+    ],
+    "tris": [
+      7384,
+      1496,
+      276
+    ],
+    "materials": [
+      "Metal.Satin",
+      "Steel.Worn",
+      "Steel.Blue",
+      "Alloy.Blackened",
+      "Alloy.Tempered",
+      "Timber.Violin",
+      "Timber.Nut",
+      "Timber.Ash",
+      "Timber.Handle",
+      "Alloy.OldNickel",
+      "Alloy.File",
+      "Alloy.Gilt",
+      "Steel.Rust",
+      "Alloy.Patina",
+      "Timber.Spruce",
+      "Timber.Husk",
+      "Metal.BlackOxide",
+      "Alloy.Tin",
+      "Alloy.Hot"
+    ],
     "seed": 1261913803,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "09edc24f",
     "object": "懸臂式鋼管桌",
     "why": "包浩斯的懸臂式家具把支撐集中在一側，桌下就留出伸腿的空間。",
     "confidence": "low",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      1.294,
+      0.7536259,
+      0.6375
+    ],
+    "tris": [
+      10786,
+      2296,
+      372
+    ],
+    "materials": [
+      "Timber.Nut",
+      "Timber.Ash",
+      "Timber.Ply",
+      "Metal.Satin",
+      "Rubber.Case",
+      "Rubber.Backing",
+      "Alloy.Hot",
+      "Alloy.Tin",
+      "Metal.BlackOxide",
+      "Paint.Midnight",
+      "Timber.Oiled",
+      "Alloy.Pipe",
+      "Alloy.OldNickel",
+      "Steel.Blue",
+      "Oxide.Wash",
+      "Timber.Scrape",
+      "Timber.Plank",
+      "Timber.Incision",
+      "Alloy.File",
+      "Resin.Smoke"
+    ],
     "seed": 166576719,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "3fc4982a",
     "object": "瓦楞紙原型椅",
     "why": "先把紙板折成能坐的樣子，請人試過再改，正是片中談的設計思考。",
     "confidence": "low",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.447,
+      0.8092685,
+      0.5098764
+    ],
+    "tris": [
+      7564,
+      2428,
+      144
+    ],
+    "materials": [
+      "Paper.Kraft",
+      "Timber.Husk",
+      "Timber.Ash",
+      "Paper.Cut",
+      "Paper.Aged",
+      "Paper.Tide",
+      "Timber.Scrape",
+      "Pigment.Print",
+      "Pigment.Dry"
+    ],
     "seed": 1069848618,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "24f0e796",
     "object": "露天礦場階梯地層",
     "why": "採礦機具把山挖成一圈圈階梯，人類活動就這樣留在地表上。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.5959316,
+      0.1501116,
+      0.5025795
+    ],
+    "tris": [
+      8968,
+      1964,
+      296
+    ],
+    "materials": [
+      "Stone.Shale",
+      "Stone.Ash",
+      "Earth.Alluvium",
+      "Stone.Tuff",
+      "Earth.Humus",
+      "Stone.Chalk",
+      "Stone.Waterline",
+      "Glass.Tinted",
+      "Paint.Ochre",
+      "Paint.Oxide",
+      "Glass.Smoke",
+      "Alloy.Tempered",
+      "Rubber.Soot"
+    ],
     "seed": 619767702,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "0d54331c",
     "object": "橘布浮橋模組",
     "why": "克里斯多把浮筒連成一條覆著布的路，讓遊客走到義大利伊塞奧湖上。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      1.5440005,
+      0.4231911,
+      1.0522085
+    ],
+    "tris": [
+      10124,
+      2700,
+      300
+    ],
+    "materials": [
+      "Resin.Float",
+      "Resin.Urethane",
+      "Alloy.Pitted",
+      "Resin.Smoke",
+      "Alloy.Zinc",
+      "Rubber.Case",
+      "Alloy.Hot",
+      "Resin.Polish",
+      "Alloy.Foxed",
+      "Cloth.Saffron",
+      "Cloth.Straw",
+      "Cloth.Jute"
+    ],
     "seed": 223621916,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "5a3bfbbc",
     "object": "建築工坊比例模型",
     "why": "掀開模型的屋頂就能看見桌椅怎麼擺，包浩斯的設計實驗也從房屋一路做到家具。",
     "confidence": "low",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.464,
+      0.154,
+      0.319
+    ],
+    "tris": [
+      6228,
+      768,
+      216
+    ],
+    "materials": [
+      "Timber.Ash",
+      "Timber.Ply",
+      "Stone.Lime",
+      "Paper.Fuzz",
+      "Stone.Gypsum",
+      "Timber.Incision",
+      "Paint.Oxide",
+      "Steel.Cast",
+      "Glass.Tinted",
+      "Timber.Maple",
+      "Timber.Oiled",
+      "Timber.Nut",
+      "Timber.Oak",
+      "Paper.Tide",
+      "Alloy.Zinc",
+      "Paper.Cut",
+      "Pigment.Print",
+      "Pigment.Dry"
+    ],
     "seed": 1513880508,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "e52e8673",
     "object": "裝幀裁紙剪",
     "why": "裝幀師菊地信義用手挑紙、試摺，讀者翻開第一頁前摸到的厚薄都是他斟酌過的事。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.2561169,
+      0.0202116,
+      0.1005829
+    ],
+    "tris": [
+      8224,
+      1844,
+      392
+    ],
+    "materials": [
+      "Enamel.Carbon",
+      "Metal.Stained",
+      "Resin.Smoke",
+      "Alloy.File",
+      "Alloy.Tempered",
+      "Alloy.OldNickel",
+      "Alloy.Foxed",
+      "Steel.Blue",
+      "Paper.Return",
+      "Paper.Tide",
+      "Paper.Aged",
+      "Paper.Fuzz",
+      "Alloy.Hot",
+      "Alloy.Pitted",
+      "Pigment.Print"
+    ],
     "seed": 3845031539,
-    "status": "concept"
+    "status": "passed"
   },
   {
     "id": "c4665e79",
     "object": "鏤空噴漆模板",
     "why": "班克西用模板把圖像留在牆上，追查他身分的人只能循著各地留下的作品找線索。",
     "confidence": "high",
-    "size_m": [],
-    "tris": [],
-    "materials": [],
+    "size_m": [
+      0.2732003,
+      0.0335,
+      0.3703899
+    ],
+    "tris": [
+      9062,
+      2308,
+      276
+    ],
+    "materials": [
+      "Paper.Kraft",
+      "Paper.Tide",
+      "Pigment.Print",
+      "Paint.Garnet",
+      "Paint.Coal",
+      "Pigment.Dry",
+      "Paper.Aged",
+      "Alloy.Blackened",
+      "Paint.Claret"
+    ],
     "seed": 3295043193,
-    "status": "concept"
+    "status": "passed"
   }
 ]

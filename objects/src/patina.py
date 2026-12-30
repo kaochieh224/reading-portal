@@ -671,6 +671,19 @@ def salame():
         .49+.12*skin+.087*grain-.19*rendered+.06*pepper,intensity=.65)
 
 
+def bristle():
+    """Bristle bundles broken by individual filaments, split tips and dry oil."""
+    x,y,N=layers()
+    bundle=N((4,37))*.52+.31*N((3,78))
+    fine=N((4,440))+.56*N((6,221))
+    comb=np.cos(TAU*(143*x+.26*np.sin(TAU*y+39*x)))
+    marks=.66*bundle+.17*fine+.12*comb
+    yellow=light((192,155,110),.93+marks*.42+.11*N((6,16)))
+    root=ramp(.94,1.41,N((3,19))+.34*marks)
+    base=mix(yellow,(80,57,38),root*.38)
+    pbr("bristle",base,.61*bundle+.19*fine+.11*comb,.68+.064*marks-.16*root,intensity=1.04)
+
+
 if __name__=="__main__":
     stock()
     skins()
@@ -693,3 +706,4 @@ if __name__=="__main__":
     wallpaper()
     stripart()
     salame()
+    bristle()

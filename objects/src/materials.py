@@ -412,3 +412,14 @@ FINISHES["Cloth.Muslin"]=surface("twill",139,.74,"FFFDF7",0,.94)
 
 FINISHES["Alloy.Wedding"]=Finish("BD9044",.94,.59,"","steel-n",.13,37,"steel-mr")
 
+
+FINISHES["Fibre.Hog"]=surface("bristle",58,.72)
+
+FINISHES["Resin.Urethane"]=surface("peel",64,.24,"C4AD7E",0,.67)
+
+
+# Saffron fabric on the lake and the sun-scuffed hollow blocks below.
+FINISHES.update({
+    "Cloth.Saffron":surface("twill",268,.97,"CA6420",0,.86),
+    "Resin.Float":surface("peel",416,.17,"C7C5B3",0,.73),
+})
