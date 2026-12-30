@@ -34,7 +34,7 @@
     "8e5016a8"
   ],
   "sha256": {
-    "qa/batch-02.jpg": "08392f73c1dc2d6380e0e8aa6d5714014128abcac9bb0fc2779aefabb9b4ed0d",
+    "qa/batch-02.jpg": "6a5f0d2d802930d0d8400a5a50a0c9d975a48802342caca20484edac041fbaee",
     "textures/aggregate-mr.png": "25e3e12c44547ac6652d0e1b4b69e0eb0cd7ef57e4a7f429d26b3da04d66e0af",
     "textures/aggregate-n.png": "02b2047d5a5e437fb7aae6d9685ec433fbca09ff8a79f342e40619db665fa0f7",
     "textures/aggregate.png": "d6add008b726a877e89b9750cd2f3d3112b4638821d3df24e43f676db9d06794",
@@ -46,6 +46,7 @@
     "textures/hide-mr.png": "df4af261f64d0cda3b0af5bdbd890c9c276af95232f749d4e92f79f65664b77d",
     "textures/hide-n.png": "76a7ce8af36f1b6d11f90da7a548741fc0132c87007c659e28b405a93ac96c75",
     "textures/hide.png": "2535c5c244292c62dc080455ee6ee8d047534b0fc7d63860930e7a9641e6989d",
+    "textures/insideglow.png": "2dfd6bb3438444c6fe7272d4eff40539baa24cadfe5ae527d1c2b8214e7d2a37",
     "textures/kozo.png": "8b09afcd4e6dfb319a9190436cddc9ae9ba0a11b919a3f450abb0a5999a48742",
     "textures/lacquer-mr.png": "a6b86fd453f2d8beb7bc7db33d41ea906e8205ec7d868f5808085bc4ac485760",
     "textures/lacquer-n.png": "30af99c5238c628dea26b2bfb0bc8488735c8714dfed3fa25e4314df663a913a",
@@ -119,8 +120,8 @@
     "4493404e/why.txt": "c985daaa820a4e0b6be6d661a528e008b6da1df63a0e2390fed2aab2ebe4ed8f",
     "f0cdd795/f0cdd795.glb": "423833a8b60747223095cf44152e8440c07d5a856b2619fdeb5b8aad8fead441",
     "f0cdd795/why.txt": "7f328f2db2ec8f2341f680214e877f79ebe261b9b31f7e3bfb81a9f1883bb1b0",
-    "84448f02/84448f02.glb": "745aa00094ee968815c84ddb0f29ad55b4fa811a58fdcab2c1e60cd4fc8e5081",
-    "84448f02/why.txt": "d44c271009d792b16bac46ca610fd8546ba03a6e9cc60f246c2c8f71281c37f4",
+    "84448f02/84448f02.glb": "beeeae2ec5f52917615673c807e698b9d6b026cfa6c90bcd07ed52af21ac6b0b",
+    "84448f02/why.txt": "c794e3366263354535ff6d48db9081b8b363808edfc65cd82423031d1a701b4b",
     "bf4f84f6/bf4f84f6.glb": "f33c0547aa9538949c4a30f58fac423c500257a06923a1fc514d40ed607713e9",
     "bf4f84f6/why.txt": "f128139fbdc190061bc90a018a98a04ef728879926ad6006dc1c0f00bfd26601",
     "7a6bb545/7a6bb545.glb": "5da3c3713fb55a2f1792f089c031ffe18a3a1f53d40ed094bf9a348424e39516",
