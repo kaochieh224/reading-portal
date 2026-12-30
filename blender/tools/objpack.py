@@ -33,7 +33,7 @@ for f in sorted(os.listdir(src)):
     if not f.endswith('.glb'): continue
     i=f[:-4]; g,B=load(src+'/'+f); pack[i]={**lod(g,B,1),'o':L[i]['object'],'y':L[i]['why'],'z':L[i]['size_m']}; json.dump(lod(g,B,0),open(f'{out}/obj/{i}.json','w'),separators=(',',':')); tot+=os.path.getsize(f'{out}/obj/{i}.json')
 if not OLD:  # 高精度版依 /tmp/ids<世界>（場景順序）每四件一包
-    ids=[i for i in open('/tmp/ids'+W).read().split() if i in pack]; pack['_']={'tx':len(TX)-1,'near':ids}
+    ids=[i for i in open('/tmp/ids'+W).read().split() if i in pack]; pack['_']={'tx':TX[1:],'near':ids}
     for k in range(0,len(ids),4): json.dump({i:json.load(open(f'{out}/obj/{i}.json')) for i in ids[k:k+4]},open(f'{out}/obj/{W}_{k//4}.json','w'),separators=(',',':'))
     for i in ids: os.remove(f'{out}/obj/{i}.json')
 if not OLD: open('/tmp/tx'+W+'.txt','w').write('\n'.join(TX[1:]))
