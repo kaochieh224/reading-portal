@@ -3,6 +3,7 @@ export const WORLDS = {
   1: { dir: 'worlds/w01/', load: () => import('./w01/world.js') },
   2: { dir: 'worlds/w02/', load: () => import('./w02/world.js') },
   3: { dir: 'worlds/w03/', load: () => import('./w03/world.js') },
+  4: { dir: 'worlds/w04/', load: () => import('./w04/world.js') },
   8: { dir: 'assets/', load: () => import('../w8.js') },
 };
 // ?dev=1 開啟 worlds/w01；?dev=1:_example 用 worlds/_example 充當第 1 世界
