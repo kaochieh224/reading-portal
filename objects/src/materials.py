@@ -714,3 +714,99 @@ FINISHES.update({
 })
 
 FINISHES["Print.Sugar"]=Finish("FFFAF3",.019,.96,"sugarwork","washi-n",.34,212,"washi-mr")
+
+FINISHES.update({
+    "Rain.Bottle":Finish("255446",.08,.67,"slip","twill-n",.65,249,"satinmill-mr"),
+    "Rain.Hem":Finish("162F2A",.09,.79,"handling","twill-n",.54,131,"satinmill-mr"),
+    "Thorn.Clot":Finish("642921",.06,.79,"slip","bark-n",.76,66,"bark-mr"),
+})
+
+FINISHES.update({
+    "Siding.Lagoon":Finish("77B8AE",.02,.97,"slip","timber-n",.32,1694,"timber-mr"),
+    "Siding.Mango":Finish("E6AA55",.024,.94,"slip","timber-n",.62,1260,"timber-mr"),
+    "Shingle.Rain":Finish("51434C",.12,.82,"aggregate","slip-n",.56,1748,"aggregate-mr"),
+})
+for suffix,color in {"Blue":"5288C2","Coral":"DF5043","Lemon":"E4B948","Lime":"82BC79",
+                     "Berry":"CE4578","Ice":"5EB6BC","Lilac":"9770B2"}.items():
+    FINISHES["Helium."+suffix]=Finish(color,.071,.49,"slip","slip-n",.096,1809,"satinmill-mr")
+
+FINISHES.update({
+    "Brick.Kiln":Finish("E9E4E0",.024,.95,"kiln","aggregate-n",.61,901,"aggregate-mr"),
+    "Scale.Foil":Finish("FFF3D9",.51,.57,"fins","slip-n",.74,347,"satinmill-mr"),
+    "Cloth.Village":Finish("F9F4E4",0,.97,"village","twill-n",.78,101,"twill-mr"),
+    "Light.Room":Finish("FFDC84",.03,.85),
+    "Hair.Flax":Finish("D4A564",.19,.69,"timber","mohair-n",.59,376,"satinmill-mr"),
+})
+EMITTERS["Light.Room"]=[1,.552,.16]
+
+FINISHES.update({
+    "Timber.Gate":Finish("68523F",.02,.89,"timber","timber-n",.93,2373,"timber-mr"),
+    "Timber.Soak":Finish("4E3F34",.06,.86,"timber","timber-n",.72,1980,"satinmill-mr"),
+    "Tile.Rain":Finish("464A50",.19,.67,"aggregate","slip-n",.49,891,"satinmill-mr"),
+    "Water.Spout":Sheer("A7CBD8",.48,.23,"slip","slip-n",.63,401,"satinmill-mr",.47),
+})
+BLENDED.add("Water.Spout")
+
+FINISHES.update({
+    "Light.Arc":Finish("A9EAFF",.03,.34),
+    "Cane.Straw":Finish("D4A568",.022,.988,"slip","timber-n",.76,235,"timber-mr"),
+    "Cloth.Vest":Finish("393136",.01,.99,"twill","twill-n",.92,168,"twill-mr"),
+    "Canvas.Foxed":Finish("C9B894",.01,.96,"washi-stained","twill-n",.94,216,"washi-mr"),
+})
+EMITTERS["Light.Arc"]=[.063,.59,1]
+OPTICAL["Light.Arc"]={"KHR_materials_emissive_strength":{"emissiveStrength":2.61}}
+
+FINISHES.update({
+    "Canvas.Tan":Finish("A49774",.02,.95,"slip","twill-n",.77,117,"twill-mr"),
+    "Resin.Olive":Finish("888365",.07,.86,"handling","slip-n",.37,138,"satinmill-mr"),
+    "Light.Amplifier":Finish("57BD7C",.19,.35,"slip","slip-n",.071,81,"satinmill-mr"),
+    "Paint.Trail":Finish("5CAB4B",.18,.8,"handling","lacquer-n",.29,452,"lacquer-mr"),
+    "Paint.Fairing":Finish("DB342B",.28,.73,"slip","lacquer-n",.39,816,"lacquer-mr"),
+})
+EMITTERS["Light.Amplifier"]=[.042,.38,.124]
+
+FINISHES.update({
+    "Hide.Folio":Finish("AE5442",.013,.87,"pullup","hide-n",.56,49,"pullup-mr"),
+    "Light.Parchment":Finish("EFDDBD",.037,.77,"slip","slip-n",.1,91,"satinmill-mr"),
+    "Flora.Ghost":Finish("FFFFFA",.004,1,"slip","orchid-n",.32,46,"orchid-mr"),
+    "Flora.AirRoot":Finish("87966C",.015,.95,"slip","bark-n",.77,49,"bark-mr"),
+})
+EMITTERS["Light.Parchment"]=[.32,.213,.117]
+
+FINISHES.update({
+    "Tile.Petrol":Finish("387A77",.23,.7,"slip","lacquer-n",.73,1556,"satinmill-mr"),
+    "Paint.Opera":Finish("BC4B38",.15,.91,"slip","timber-n",.47,1095,"timber-mr"),
+    "Timber.Rail":Finish("AE7947",.097,.94,"slip","timber-n",.76,2196,"timber-mr"),
+    "Light.Melon":Finish("F93727",.02,.94,"washi","washi-n",.56,693,"washi-mr"),
+    "Fabric.Lime":Finish("ADF233",.017,.94,"slip","twill-n",.89,107,"twill-mr"),
+    "Fabric.Fern":Finish("6DAF21",.024,.87,"slip","twill-n",.72,168,"twill-mr"),
+})
+EMITTERS["Light.Melon"]=[1,.092,.024]
+
+FINISHES.update({
+    "Plaster.Orbit":Finish("F5E7CE",.052,.99,"slip","aggregate-n",.46,226,"aggregate-mr"),
+    "Plaster.Rim":Finish("C6AE8D",.041,.93,"slip","aggregate-n",.89,177,"aggregate-mr"),
+    "Glaze.Whey":Finish("E0D2AF",.09,.46,"slip","slip-n",.33,145,"satinmill-mr"),
+})
+
+FINISHES.update({
+    "Wool.Bordeaux":Finish("942F46",.017,.96,"slip","twill-n",.68,118,"twill-mr"),
+    "Wool.Garnet":Finish("7A263C",.008,.98,"slip","twill-n",.74,101,"twill-mr"),
+    "Silk.Tie":Finish("28354D",.12,.72,"slip","twill-n",.28,75,"satinmill-mr"),
+    "Alloy.Cinder":Finish("403E36",.41,.93,"handling","slip-n",.5,1187,"handling-mr"),
+    "Airframe.Olive":Finish("515443",.25,.91,"slip","lacquer-n",.47,1237,"lacquer-mr"),
+    "Earth.Rubble":Finish("8A7357",.016,.94,"aggregate","aggregate-n",.99,1716,"aggregate-mr"),
+    "Gold.Ring":Finish("DBAB59",.77,.87,"satinmill","slip-n",.31,76,"satinmill-mr"),
+})
+
+FINISHES.update({
+    "Veneer.Nut":Finish("966342",.009,.83,"timber","timber-n",.51,386,"timber-mr"),
+    "Hide.Lounge":Finish("363333",.007,.87,"slip","hide-n",.85,161,"satinmill-mr"),
+    "Hide.Piping":Finish("51433C",.007,.72,"pullup","hide-n",.59,91,"satinmill-mr"),
+    "Fur.Fox":Finish("DC6D32",0,.97,"mohair","mohair-n",1.3,89,"mohair-mr"),
+    "Fur.Sienna":Finish("AE5124",0,.99,"mohair","mohair-n",1.1,74,"mohair-mr"),
+    "Fur.Milk":Finish("FFE7BF",.016,.99,"mohair","mohair-n",1.37,117,"mohair-mr"),
+    "Silk.Lilac":Sheer("C1A7D2",.041,.96,"slip","twill-n",.5,115,"twill-mr",.71),
+    "Silk.Selvedge":Finish("9570AA",.023,.95,"slip","twill-n",.57,84,"twill-mr"),
+})
+BLENDED.add("Silk.Lilac")

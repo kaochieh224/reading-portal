@@ -37,7 +37,7 @@
     "9b58cba6"
   ],
   "sha256": {
-    "qa/batch-05.jpg": "6f1593770665d2bfd2542f3d97f7bbcd2e610f25a0da158e3c9ad01fdccf3163",
+    "qa/batch-05.jpg": "911b4476b8535793b8939e97a03227aad124e524400be71de5fa53511a27f32e",
     "textures/aggregate-mr.png": "25e3e12c44547ac6652d0e1b4b69e0eb0cd7ef57e4a7f429d26b3da04d66e0af",
     "textures/aggregate-n.png": "02b2047d5a5e437fb7aae6d9685ec433fbca09ff8a79f342e40619db665fa0f7",
     "textures/aggregate.png": "d6add008b726a877e89b9750cd2f3d3112b4638821d3df24e43f676db9d06794",
@@ -99,6 +99,7 @@
     "textures/stencil-mr.png": "1f5fef1f9156b8e7dae32ccf8c963561ecfec0fb92460f6cc35c1b646494d854",
     "textures/stencil-n.png": "41e8194a0508c9d39f8535b34e40e7af77634d4a04fcd5c7d5a6be6b545dfb38",
     "textures/stencil.png": "48f21686936f2959ea5ed93b13bcff292536d5380ff023c8c04eba2f89e0886b",
+    "textures/sugarwork.png": "35085fb5d9e58b7bacee4bff6107f57790ea2f9ef433b9032fb6af25badc3fed",
     "textures/timber-mr.png": "e55c31076c5b82f60691aecf740ab8222d7c85d47b60827f15ef5a2dff6ff573",
     "textures/timber-n.png": "43bd255f385b56a030f0065d966cad0c52c2afd82ee77030d8189c18a7908cb8",
     "textures/timber.png": "b8c451ed842e580a4e40a958ebbf34fd86377d5faf01e45d8adaac2f85ca17cf",
@@ -144,8 +145,8 @@
     "9ce49aee/why.txt": "1a7f1d0e6c1a5c8bb2c39fd25ef0eeb3f9e8dc09b3b0f7a4c46b2ba8c8678a60",
     "6cf50bf0/6cf50bf0.glb": "6c7e8e8bf1eb7f0586c31a3080db7ad211533a441ddcb0558937b303e0d978ab",
     "6cf50bf0/why.txt": "cfe74167bca026c9c59a3ca98b93b911329b9ad85f99437b850aa0162128dd1a",
-    "ac21d09c/ac21d09c.glb": "d2db6e4b1854c113dbb45e317b92948a1a3e93d8b1b33f55bb7da93241b6f6eb",
-    "ac21d09c/why.txt": "8635e38fb1a28dafe45229ce2c443a80c22cff7f4c3a22a42dfe96809d0577dd",
+    "ac21d09c/ac21d09c.glb": "6896bb9374ade392ce916068078c21acdab4ce8201b3b8b87720a237b922a053",
+    "ac21d09c/why.txt": "50049c964e79da0670a1cf6f0f3c047b5d39ef58a23605c8e9173d10337813a6",
     "537b72b3/537b72b3.glb": "49e0a39e9ace92746781dbd306770fabf94d62eaa082cbeea699dc420c608e9b",
     "537b72b3/why.txt": "77ad93c5781fb05ca762502933eb57c30b30a0ced01d6b4fa13573a3e992fec9",
     "26c2d265/26c2d265.glb": "e04c80a255f202aef729aa81cbcf11d2d6adfdb12429a16db98999a44860f002",

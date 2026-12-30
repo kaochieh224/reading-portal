@@ -27,3 +27,70 @@ def sugar():
         p.line([(x,y),(x+p.rng.random()*2,y+1)],'#dda899',.64)
     p.save('sugarwork',1.48,54)
 
+
+def bricks():
+    p=Press('#968878',256,2,2418)
+    for row in range(12):
+        for j in range(-1,4):
+            x=(j+.5*(row%2))*64
+            y=256*row/12
+            red=p.rng.choice(('#8e4d39','#823f30','#9d5c46','#865042','#724136','#9b6049','#774638'))
+            p.box((x+1,y+1,x+62.8,y+20.3),red,'#5e392f',.86,1.21)
+            p.line([(x+3,y+2.38),(x+57,y+2.38)],'#b97859',.66)
+            for _ in range(35):
+                a=x+p.rng.random()*55+2
+                b=y+2+p.rng.random()*17
+                p.line([(a,b),(a+p.rng.random()*4,b+p.rng.random())],
+                       p.rng.choice(('#522b24','#ae7557','#653a31','#91563b')),.7)
+    p.save('kiln',2.6,60)
+
+
+def fins():
+    p=Press('#6e1b21',256,2,524)
+    for j in range(-2,10):
+        for i in range(-2,9):
+            x=32*i+16*(j%2)
+            y=256-25.6*j
+            c=p.rng.choice(('#dc4322','#da4c28','#e66d2f','#e35f30','#c53720','#ce3727'))
+            p.disk(x,y,16.2,17.8,c,'#742226',1.4)
+            p.curve([(x-12,y+5),(x-7,y+17),(x+8,y+17),(x+13,y+6)],'#f6b167',1.44)
+            p.disk(x-6,y+9,3.2,1.94,'#ffe8aa')
+    p.save('fins',1.62,74)
+
+
+def brush():
+    p=Press('#cfbf9e',256,3,418)
+    for i in range(611):
+        u=p.rng.random()*256
+        v=p.rng.random()*256
+        p.line([(u,v),(u+3,v+4)],'#b29974',.61)
+    black='#252426'
+    for x in (72,178):
+        for y in (31,83,135):
+            a=p.rng.random()*tau
+            for j in range(36):
+                k=p.rng.gauss(0,3)
+                path=[]
+                for i in range(50-j//6):
+                    v=a+tau*i/50
+                    path.append((x+(36+k+2*sin(v*4))*sin(v),y+(19+k*.48+sin(v*3))*cos(v)))
+                p.line(path,p.rng.choice((black,black,'#353739')),.88)
+    for j in range(31):
+        p.line([(126+p.rng.uniform(-4,4),166),(84+p.rng.gauss(0,4),204),(177,200+p.rng.gauss(0,2)),
+                (122+p.rng.gauss(0,2),166)],black,.92)
+    for path in [[(77,223),(103,223),(128,219)],[(112,211),(90,245)],[(132,227),(152,222),(166,224)],
+                 [(127,232),(121,239),(129,244),(165,243)]]:
+        for j in range(22):
+            p.line([(a+p.rng.gauss(0,2),b+p.rng.gauss(0,1)) for a,b in path],black,1.3)
+    p.save('village',2,54)
+
+
+def panels():
+    bricks()
+    fins()
+    brush()
+
+
+if __name__=="__main__":
+    sugar()
+    panels()

@@ -38,7 +38,7 @@
     "4ed3ec33"
   ],
   "sha256": {
-    "qa/batch-10.jpg": "21e2ebe4754ae19e85bcaee1b04c6b4356054a43f0ac970c51df6305a39d589c",
+    "qa/batch-10.jpg": "964384cc779bb4ce7524054416c091cfdc6b09689ae4b9abff1126db379d85ef",
     "textures/aggregate-mr.png": "25e3e12c44547ac6652d0e1b4b69e0eb0cd7ef57e4a7f429d26b3da04d66e0af",
     "textures/aggregate-n.png": "02b2047d5a5e437fb7aae6d9685ec433fbca09ff8a79f342e40619db665fa0f7",
     "textures/aggregate.png": "d6add008b726a877e89b9750cd2f3d3112b4638821d3df24e43f676db9d06794",
@@ -54,6 +54,7 @@
     "textures/hide-mr.png": "df4af261f64d0cda3b0af5bdbd890c9c276af95232f749d4e92f79f65664b77d",
     "textures/hide-n.png": "76a7ce8af36f1b6d11f90da7a548741fc0132c87007c659e28b405a93ac96c75",
     "textures/hide.png": "2535c5c244292c62dc080455ee6ee8d047534b0fc7d63860930e7a9641e6989d",
+    "textures/kiln.png": "4efc4b9949b8af3fd67d481fce1e7d921fc78881ca399934f3d10274e05a1233",
     "textures/kozo.png": "8b09afcd4e6dfb319a9190436cddc9ae9ba0a11b919a3f450abb0a5999a48742",
     "textures/lacquer-mr.png": "a6b86fd453f2d8beb7bc7db33d41ea906e8205ec7d868f5808085bc4ac485760",
     "textures/lacquer-n.png": "30af99c5238c628dea26b2bfb0bc8488735c8714dfed3fa25e4314df663a913a",
@@ -85,6 +86,7 @@
     "textures/rubber.png": "bde93059c4e84c64b1657c7eee857e41368c566abbf5f8a7bf73b177f8888219",
     "textures/satinmill-mr.png": "d1f7df0109a85bd4ddea20d4c18e1d2dc57f171287adf63214ff2cbe9c54e64e",
     "textures/satinmill.png": "80d152c31a69bcaf9fcaf9db76572fb6227e46b9fb3d792b32258d4b9017424e",
+    "textures/sheetiron-mr.png": "801a39ec103eb27452018dab899793a4d9e7e38e4af57ab1bdd9ff1f990c89db",
     "textures/sheetiron-n.png": "7d8c04d94a5313406ed8ec7cf3ae5cc8fe19de879f6ec8b3a71033629ad80962",
     "textures/sheetiron.png": "2102c5679e849bbec2eb8cffa7b65e3dddd533f7c7decd18aa06b185104f448a",
     "textures/slip-mr.png": "0e0a53d2c695ac447f936acc9559db339c5cfafca74cd2f9836c3333cd56c7d2",
@@ -155,7 +157,7 @@
     "70f78da6/why.txt": "c90a6ed41c53e38bdd2a6c5aa2e831bf335ae693944bb1c77870a0b3e20276b9",
     "727995c0/727995c0.glb": "ab649acb160f3eca91aba1c7ad35a440c40c07b1a95c5852f07008f1fdc1a52d",
     "727995c0/why.txt": "9e032d8759c6cfe8be3d0800bc26f9f52f601869fcd10bff59f986e7f6cbbac0",
-    "4ed3ec33/4ed3ec33.glb": "a9e5a81763d9e6728abe4ee38afab6a201bf2081a8dd2069d80107925b131b43",
-    "4ed3ec33/why.txt": "82a06cf92a144d0268d958b8505540fa7d5790a660cbb1163a650f2ab49c3a20"
+    "4ed3ec33/4ed3ec33.glb": "fc11eb1a07f1b6467fe71bb14c30812d79b70392934eff596e921b642cf114f1",
+    "4ed3ec33/why.txt": "c6ebb6274e5ea5c6be88f94315db492fa55ddf112359aa0b04051ac340cbee6c"
   }
 }
