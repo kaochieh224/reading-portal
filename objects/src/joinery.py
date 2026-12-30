@@ -183,3 +183,58 @@ def pierced(p, mat, fn, rows, cols, holes, thick, edge=None, underside=(.83,.81,
     tris=[tuple(ids[k] for k in t) for a,b,c,d in faces for t in ((a,b,c),(a,c,d))]
     return p.put(sheet("pierced",mat,points,tris,thick,edge=edge,underside=underside))
 
+
+def star_caps(part):
+    """Split planar ends around a point inside a star-shaped outline."""
+    caps=part.faces[-2:]
+    del part.faces[-2:]
+    for face in caps:
+        points=[part.vertices[j] for j in face.ids]
+        mid=part.vertex(tuple(sum(seq)/len(seq) for seq in zip(*points)))
+        for a,b in zip(face.ids,face.ids[1:]+face.ids[:1]):
+            part.face((mid,a,b),face.mat,tint=face.tint)
+    return part
+
+
+def cutout(p, outline, mat, z, depth, bevel=.02, steps=(5,2,1), axis=Z, c=O, binding=None):
+    """Routed wooden or metal silhouette, including deep notches and curved shoulders."""
+    k=p.count(steps)
+    ring=loft_spline([outline[-1]]+list(outline)+list(outline[:2]),k)[k:-k-1]
+    local=frame(c,axis)
+    lengths=[(1-bevel,-.5),(1,-.38),(1,.38),(1-bevel,.5)] if p.near else [(1,-.5),(1,.5)]
+    part=p.loft(mat,[[local(x*s,y*s,z+h*depth) for x,y in ring] for s,h in lengths],
+                bands={0:binding or mat,2:binding or mat},crease=54,weighted=True)
+    caps=part.faces[-2:]
+    del part.faces[-2:]
+    def turn(a,b,c):
+        return (b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0])
+    idx=list(range(len(ring)))
+    if sum(turn((0,0),ring[i-1],q) for i,q in enumerate(ring))<0:idx.reverse()
+    # Ear clipping in the flat pattern. Use the same triangulation on both ends.
+    while len(idx)>2:
+        for j,b in enumerate(idx):
+            a,c=idx[j-1],idx[(j+1)%len(idx)]
+            if turn(ring[a],ring[b],ring[c])<=1e-7:continue
+            if any(min(turn(ring[u],ring[v],ring[i]) for u,v in ((a,b),(b,c),(c,a)))>=-1e-6
+                   for i in idx if i not in (a,b,c)):continue
+            for cap in caps:
+                part.face(tuple(min(cap.ids)+i for i in (a,b,c)))
+            idx.pop(j)
+            break
+        else:raise ValueError("outline is not simple")
+    return part
+
+
+def round_bends(path,r,steps=4):
+    """Round corners without extending past any segment of a bent tube."""
+    if steps<2:return path
+    line=[path[0]]
+    for a,b,c in zip(path,path[1:],path[2:]):
+        d=min(r,.463*length(sub(b,a)),.463*length(sub(c,b)))
+        before=add(b,mul(unit(sub(a,b)),d))
+        after=add(b,mul(unit(sub(c,b)),d))
+        for j in range(steps):
+            t=j/(steps-1)
+            line.append(mix(mix(before,b,t),mix(b,after,t),t))
+    return line+[path[-1]]
+

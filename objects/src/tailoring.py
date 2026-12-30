@@ -2,7 +2,7 @@
 from botany import *
 
 
-def ribbon(p,controls,width,thick,mat,side=Z,twist=0,edge=None,k=(16,7,3),cols=(5,3,2),bow=.041):
+def ribbon(p,controls,width,thick,mat,side=Z,twist=0,edge=None,k=(16,7,3),cols=(5,3,2),bow=.041,lay=False):
     """A strip cut across the roll. Parallel-transport its weft along the warp."""
     n=p.count(k)
     m=p.count(cols)
@@ -15,6 +15,11 @@ def ribbon(p,controls,width,thick,mat,side=Z,twist=0,edge=None,k=(16,7,3),cols=(
         tangent=unit(sub(spine[min(i+1,len(spine)-1)],spine[max(0,i-1)]))
         side=unit(sub(side,mul(tangent,dot(tangent,side))))
         axis=rotate(side,tangent,t*twist)
+        if lay and t>.34:
+            flat=unit(cross(tangent,Y))
+            fade=max(0,min(1,(t-.34)/.41))
+            axis=unit(mix(axis,flat,fade))
+            c=(c[0],c[1]*(1-fade)+fade*(2.1+.16*cos(t*7)),c[2])
         normal=unit(cross(tangent,axis))
         w=width if isinstance(width,(float,int)) else (1-t)*width[0]+t*width[1]
         for j in range(m):
@@ -22,7 +27,13 @@ def ribbon(p,controls,width,thick,mat,side=Z,twist=0,edge=None,k=(16,7,3),cols=(
             lift=4*u*u*w*bow*(1+.45*cos(11*t+u))
             verts.append(point(c,axis,u*w,normal,lift))
     tris=[f for a,b,c,d in grid(len(spine),m) for f in ((a,b,c),(a,c,d))]
-    return p.put(sheet("woven",mat,verts,tris,thick,edge=edge,crease=64,underside=(.87,.82,.81)))
+    part=p.put(sheet("woven",mat,verts,tris,thick,edge=edge,crease=64,underside=(.87,.82,.81)))
+    if lay:
+        for i in range(len(spine)):
+            ids=[i*m+j+s*len(verts) for j in range(m) for s in (0,1)]
+            move=max(0,.13-min(part.vertices[j][1] for j in ids))
+            for j in ids:part.vertices[j]=add(part.vertices[j],(0,move,0))
+    return part
 
 
 def grommet(p,c,r,axis=Z,metal="Alloy.OldNickel",lining=INK):
@@ -38,4 +49,27 @@ def binding(p,path,mat="Wax.Thread",rad=.52,stitches=25):
         for j in range(stitches):
             a,b=(path((j+t)/stitches) for t in (.09,.82))
             p.rod(mat,a,b,rad,n=5,bevel=0)
+
+
+def imprint(p,c,word,h,mat=INK,axis=Y,angle=180,thick=.11,pitch=.89):
+    """A stroke stamp. Stagger the height of adjoining strokes to avoid coplanar seams."""
+    first=len(p.parts)
+    mark(p,c,word,h,mat,axis,angle,thick,pitch)
+    for i,stroke in enumerate(p.parts[first:]):
+        off=h*thick*.086*sin(i*2.29)
+        stroke.transform(lambda x,y,z:add((x,y,z),mul(axis,off)))
+
+
+@contextmanager
+def top_print(p,target,y0=0):
+    """Wrap the upcoming shallow relief onto the top of a warped or gathered surface."""
+    offset=len(p.parts)
+    target.transform(lambda x,y,z:(x,-z,y))
+    try:
+        with surface_print(p,target,y0):
+            yield
+            for item in p.parts[offset:]:item.transform(lambda x,y,z:(x,-z,y))
+        for item in p.parts[offset:]:item.transform(lambda x,y,z:(x,z,-y))
+    finally:
+        target.transform(lambda x,y,z:(x,z,-y))
 

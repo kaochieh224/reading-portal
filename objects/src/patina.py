@@ -348,6 +348,23 @@ def crystals():
         .55-.33*gain+.12*line+.071*grit,intensity=1.38)
 
 
+def bark():
+    x,y,N=layers()
+    fines=N(512)
+    curl=N((14,6))*.027+N((43,12))*.0032
+    bark=N((3,43))+.69*N((7,21))+.27*N((19,63))
+    warp=np.mod(np.round(512*(x+curl*.43)),512).astype(int)
+    cells=bark[np.arange(512)[:,None],warp]
+    furrow=ramp(.52,1.76,cells+.18*N((80,122))+.09*fines)
+    knots=ramp(.33,1.52,N(5)+.53*N((6,15)))
+    moss=ramp(.7,1.67,N((3,5))+.41*N(15)+.23*fines+.23*furrow)
+    crack=ramp(.85,1.84,N((37,112))+.34*fines+.23*furrow)
+    fibre=light((117,98,82),.95+.124*fines+.17*N(12)+.16*knots-.51*furrow-.31*crack)
+    fibre=mix(fibre,(74,77,44),moss*.7)
+    pbr("bark",fibre,.29*fines-.96*furrow-.55*crack+.16*moss+.32*knots,
+        .83+.09*cells-.21*moss+.04*fines,intensity=1.13)
+
+
 if __name__=="__main__":
     stock()
     skins()
@@ -360,3 +377,4 @@ if __name__=="__main__":
     felt()
     rice()
     crystals()
+    bark()

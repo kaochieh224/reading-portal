@@ -308,3 +308,10 @@ FINISHES.update({
     "Timber.Maple":surface("timber",431,.7,"C89E78"),
     "Rubber.Case":surface("grain",122,.71,"716B64"),
 })
+FINISHES["Cloth.Grille"]=surface("mesh",124,.74,"B6A791",.17,.87)
+
+FINISHES.update({
+    "Bark.Oak":surface("bark",758,.94,"BBB5A8"),
+    "Bark.Sapling":surface("bark",458,.73,"C4BBA6"),
+    "Bark.Twig":surface("bark",117,.64,"CEBCA0")
+})
