@@ -1104,3 +1104,36 @@ FINISHES.update({
     "Timber.Desk":Finish("FFF9EF",.025,.92,"rahmen","timber-n",.174,368,"timber-mr"),
     "Timber.Mortise":Finish("DBBDA7",.025,.92,"rahmen","timber-n",.157,326,"timber-mr"),
 })
+
+# Weathered masonry, water and wet scale skin for the circular pond.
+FINISHES.update({
+    "Stone.Cistern":Finish("424941",.01,.92,"aggregate","aggregate-n",1.05,227,"aggregate-mr"),
+    "Stone.Cap":Finish("E4E2E6",0,.98,"aggregate","aggregate-n",.94,321,"aggregate-mr"),
+    "Stone.Moss":Finish("72786E",.03,.67,"silt","silt-n",.8,107,"silt-mr"),
+    "Water.Cistern":Sheer("61706B",.49,.185,"","swell-n",.48,1528,"swell-mr",.475),
+    "Water.Deep":Sheer("364444",.16,.33,"","swell-n",.049,1580,"swell-mr",.73),
+    "Reptile.Olive":surface("scutes",74,.91,"D6DCBF",.017,.65),
+    "Reptile.Keel":surface("scutes",55,.88,"B5BDA6",.039,.75),
+    "Reptile.Shade":Finish("201F1B",0,.48),
+    "Reptile.Jaw":Finish("C0C3AC",0,.53,"slip","scutes-n",.82,44,"scutes-mr"),
+    "Reptile.Tooth":Finish("DAD3B8",0,.46),
+    "Reptile.Iris":Finish("C7B570",.18,.18,"slip","slip-n",.037,21,""),
+})
+BLENDED.update({"Water.Cistern","Water.Deep"})
+
+FINISHES["Reptile.Scute"]=Finish("545849",.028,.34)
+
+
+FINISHES.update({
+    "Hide.Tufted": Finish("74402F",.024,.85,"slip","hide-n",.59,111,"hide-mr"),
+    "Bronze.Dial": Finish("BC9453",.87,.78,"lacquer","steel-n",.37,348,"steel-mr"),
+    "Bronze.Patina": Finish("CED2B6",.84,.78,"oxide","steel-n",.61,247,"steel-mr"),
+    "Bronze.Lip": Finish("B48A4B",.88,.36),
+    "Bronze.Rib": Finish("87613B",.74,.52),
+    "Glass.Swept": Sheer("82998F",.36,.114,"","",1.,0,"",.36),
+    "Glass.Bullion": Sheer("BFA36C",.32,.12,"","",1.,0,"",.38),
+    "Glass.Selvedge": Finish("A8BDB2",.51,.129),
+    "Print.Escapement": Finish("FFFEF1",.02,.71,"escapement"),
+})
+BLENDED.update(("Glass.Swept","Glass.Bullion"))
+

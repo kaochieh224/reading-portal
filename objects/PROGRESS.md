@@ -1,6 +1,6 @@
 # 象徵物件製作紀錄
 
-[清單](objects.json) 的 406 件都已通過驗收，包含 386 部電影、19 部紀錄片和保留的玫瑰。其餘書籍暫停製作。下表列出 403 件，另 3 件見[樣品原始紀錄](#樣品原始紀錄)。各批的列序見[批次清單](src/batches/__init__.py)。51 件依片名、分類或主題發想，清單已標示 `confidence: low`。
+[清單](objects.json) 的 406 件都已通過驗收，包含 386 部電影、19 部紀錄片和保留的玫瑰。其餘書籍暫停製作。下表保留初次製作 403 件的修正紀錄，圖檔已更新。後續改動見[依劇照修訂](#依劇照修訂)，另 3 件見[樣品原始紀錄](#樣品原始紀錄)。各批的列序見[批次清單](src/batches/__init__.py)。50 件依片名、分類或主題發想，清單已標示 `confidence: low`。
 
 | 批次 | 驗收圖 | 件數 | 實際檢查與修正 |
 | --- | --- | ---: | --- |
@@ -24,7 +24,7 @@
 
 ## 依劇照修訂
 
-[逐件改動與參考圖限制](REWORK.md)列出本次修訂的物件。每輪先核對原圖，再逐件看新版的正面、右側、背面、底部、四分之三、另一側俯視、近照及中性光對照。下表記錄看過正式拼圖的修訂列並重跑 `check.py --batch` 的批次。
+[逐件改動與參考圖限制](REWORK.md)列出本次修訂的物件。每輪先核對原圖，再逐件看新版的正面、右側、背面、底部、四分之三、另一側俯視、近照及中性光對照。各輪都逐列看過正式拼圖，再對下表列出的批次執行 `check.py --batch`。
 
 | 輪次 | 件數 | 重跑批次 | 全庫模型與共用貼圖合計（位元組） |
 | --- | ---: | --- | ---: |
@@ -38,7 +38,16 @@
 | 08 | 20 | 01、02、03、06、07、08、09、10、11、13 | 239,822,167 |
 | 09 | 20 | 01、02、03、04、05、06、08、11、12、14、15 | 240,478,748 |
 | 10 | 23 | 01、03、04、05、06、07、11、12、14、15 | 242,469,547 |
+| 11 | 2 | 07、09 | 242,729,151 |
 <!-- rework -->
+
+## 第 10 輪後的全庫複查
+
+第 03 至 10 輪共修訂 165 件電影物件，另 241 件維持原樣。第 01 至 15 批逐批通過檢查。`python -B objects/check.py --complete` 通過，Blender 4.5 重載 406 件、1,218 層網格，重建的 GLB 逐檔一致。`gltf-validator` 回報 0 錯誤、0 警告。
+
+- 201 張貼圖重算後逐檔一致。水面法線圖為 512 × 512，粗糙度圖為 256 × 256，檢查時分開核對。
+- 16 張正式拼圖重排後與交付檔一致。第 03 至 10 輪的 1,320 格與原始算圖相符。七色披風、紅紙傘、電車月台和掀蓋課桌另看過同鏡位的四分之三視角與近照。
+- Three.js r188 的 `GLTFLoader` 在本機載入 406 件，核對三層網格、貼圖與 620 種材質。未在網站場景測試光照、透明排序或精度切換。
 
 ## 初次交付時的全庫複查
 
@@ -55,7 +64,9 @@
 2. 用 `python -B objects/src/studio.py --batch 01 --render` 依[原鏡位](src/batches/framing.json)算圖。只重做部分列時加上 `--ids 2 5`，數字從 1 起算。
 3. 用裝有 Pillow 的 Python 執行 `python -B objects/src/boards.py 01`。已通過的批次會在 `objects/.work/boards/01/preview.jpg` 產生預覽，保留正式驗收圖。
 
-共用貼圖可直接使用。若要重算，請在 `objects/src/` 依序執行 `textures.py`、`finishes.py`、`lettering.py`、`patina.py`、`restoration.py`、`pile.py`、`lenses.py` 和 `stitches.py`，各用獨立的 Python 程序，套件版本見下方樣品紀錄。印花和插圖在同一目錄執行 `python -B -m batches.art02`、`python -B -m batches.art03`、`python -B -m batches.art04`、`python -B -m batches.art05`、`python -B -m batches.art06`、`python -B -m batches.art07`、`python -B -m batches.art08`、`python -B -m batches.art09`、`python -B -m batches.art10`。
+共用貼圖可直接使用。若要重算，請在 `objects/src/` 依序執行 `textures.py`、`finishes.py`、`lettering.py`、`patina.py`、`restoration.py`、`pile.py`、`lenses.py` 和 `stitches.py`，各用獨立的 Python 程序，套件版本見下方樣品紀錄。印花和插圖在同一目錄執行 `python -B -m batches.art02`、`python -B -m batches.art03`、`python -B -m batches.art04`、`python -B -m batches.art05`、`python -B -m batches.art06`、`python -B -m batches.art07`、`python -B -m batches.art08`、`python -B -m batches.art09`、`python -B -m batches.art10`。鱷魚皮與儀表面在 `batches/art11.py`，匯入後依序呼叫 `scales()` 和 `register()`。
+
+重建 GLB 時請沿用 Blender 4.5 隨附的 Python 3.11.11。另用 Python 3.12.14 測試第 03 至 10 輪，有 11 件的頂點和貼圖座標在接近零處有浮點差異，位置差小於 4 × 10⁻¹⁷ 公尺。
 
 ## 樣品原始紀錄
 

@@ -5966,32 +5966,34 @@
   },
   {
     "id": "a192ae30",
-    "object": "圓盤時光機",
-    "why": "發明家坐上紅絨椅，扳動手邊的撥桿，眼前的晝夜就飛快交替。",
+    "object": "透鏡葉片環繞的時光機",
+    "why": "發明家失去未婚妻後造出時光機，想回到她遇害的那一晚救她。",
     "confidence": "high",
     "size_m": [
-      1.5367527,
-      1.7,
-      1.9417267
+      1.6808535,
+      1.6790405,
+      2.2386683
     ],
     "tris": [
-      9062,
-      2142,
-      302
+      10544,
+      2438,
+      354
     ],
     "materials": [
-      "Timber.Walnut",
-      "Felt.Velvet",
-      "Alloy.Gilt",
-      "Gold.Ring",
       "Steel.Cast",
-      "Nickel.Smoked",
-      "Alloy.Blackened",
-      "Metal.Satin",
-      "Timber.Ash",
-      "Cloth.Wine",
+      "Bronze.Patina",
+      "Bronze.Dial",
+      "Bronze.Lip",
+      "Glass.Swept",
+      "Glass.Selvedge",
+      "Bronze.Rib",
+      "Glass.Bullion",
+      "Hide.Saddle",
+      "Hide.Tufted",
+      "Hide.Tobacco",
       "Light.Parchment",
-      "Crystal.Pressed"
+      "Print.Escapement",
+      "Timber.Walnut"
     ],
     "seed": 2710744624,
     "status": "passed"
@@ -7373,29 +7375,35 @@
   },
   {
     "id": "11392a42",
-    "object": "劍道護面",
-    "why": "面罩遮住練劍人的臉，讓人想起《禁色》裡藏在武士規矩下的愛慕。",
-    "confidence": "low",
+    "object": "圓石水池裡的小鱷魚",
+    "why": "奧蘿拉養的小鱷魚溜進鄰居班圖拉家，她追過去找，兩人的戀情也從那天開始。",
+    "confidence": "high",
     "size_m": [
-      0.3715381,
-      0.36251,
-      0.2660875
+      1.1333977,
+      0.1824656,
+      0.5709721
     ],
     "tris": [
-      9760,
-      2492,
-      224
+      10624,
+      2818,
+      360
     ],
     "materials": [
-      "Cloth.Night",
-      "Cloth.Indigo",
-      "Hide.Oxblood",
-      "Hide.Black",
-      "Paint.Garnet",
-      "Alloy.OldNickel",
-      "Alloy.Pitted",
-      "Cloth.Warp",
-      "Cloth.Binding"
+      "Stone.Cistern",
+      "Water.Deep",
+      "Water.Cistern",
+      "Stone.Moss",
+      "Stone.Cap",
+      "Reptile.Olive",
+      "Reptile.Jaw",
+      "Reptile.Scute",
+      "Reptile.Keel",
+      "Enamel.Carbon",
+      "Glass.Obsidian",
+      "Reptile.Iris",
+      "Glass.Milk",
+      "Reptile.Shade",
+      "Reptile.Tooth"
     ],
     "seed": 288959042,
     "status": "passed"
