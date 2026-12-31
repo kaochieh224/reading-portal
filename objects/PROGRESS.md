@@ -37,6 +37,7 @@
 | 07 | 20 | 01、02、05、06、09、10、12、13、15 | 239,783,223 |
 | 08 | 20 | 01、02、03、06、07、08、09、10、11、13 | 239,822,167 |
 | 09 | 20 | 01、02、03、04、05、06、08、11、12、14、15 | 240,478,748 |
+| 10 | 23 | 01、03、04、05、06、07、11、12、14、15 | 242,469,547 |
 <!-- rework -->
 
 ## 初次交付時的全庫複查
@@ -54,7 +55,7 @@
 2. 用 `python -B objects/src/studio.py --batch 01 --render` 依[原鏡位](src/batches/framing.json)算圖。只重做部分列時加上 `--ids 2 5`，數字從 1 起算。
 3. 用裝有 Pillow 的 Python 執行 `python -B objects/src/boards.py 01`。已通過的批次會在 `objects/.work/boards/01/preview.jpg` 產生預覽，保留正式驗收圖。
 
-共用貼圖可直接使用。若要重算，請在 `objects/src/` 依序執行 `textures.py`、`finishes.py`、`lettering.py`、`patina.py`、`restoration.py`、`pile.py`、`lenses.py` 和 `stitches.py`，各用獨立的 Python 程序，套件版本見下方樣品紀錄。印花和插圖在同一目錄執行 `python -B -m batches.art02`、`python -B -m batches.art03`、`python -B -m batches.art04`、`python -B -m batches.art05`、`python -B -m batches.art06`、`python -B -m batches.art07`、`python -B -m batches.art08`、`python -B -m batches.art09`。
+共用貼圖可直接使用。若要重算，請在 `objects/src/` 依序執行 `textures.py`、`finishes.py`、`lettering.py`、`patina.py`、`restoration.py`、`pile.py`、`lenses.py` 和 `stitches.py`，各用獨立的 Python 程序，套件版本見下方樣品紀錄。印花和插圖在同一目錄執行 `python -B -m batches.art02`、`python -B -m batches.art03`、`python -B -m batches.art04`、`python -B -m batches.art05`、`python -B -m batches.art06`、`python -B -m batches.art07`、`python -B -m batches.art08`、`python -B -m batches.art09`、`python -B -m batches.art10`。
 
 ## 樣品原始紀錄
 

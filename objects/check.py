@@ -90,9 +90,11 @@ def inspect_asset(asset, record):
 def check_textures(used):
     for path in used:
         head = path.read_bytes()[:24]
+        # A normal map may need more resolution than its roughness map.
         key = path.stem.removesuffix("-n").removesuffix("-mr")
+        expected = MAP_SIZE.get(path.stem, MAP_SIZE.get(key, MAP_SIZE["default"]))
         require(path.suffix == ".png" and head.startswith(b"\x89PNG\r\n\x1a\n") and
-                struct.unpack(">II", head[16:]) == MAP_SIZE.get(key, MAP_SIZE["default"]),
+                struct.unpack(">II", head[16:]) == expected,
                 "Invalid texture "+path.name)
 
 

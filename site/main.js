@@ -126,7 +126,7 @@ ui.progress(.74, '佈置塔內');
 /* ---------- 電影與紀錄片：每部一個獨立元件，錯落在塔內的展台上 ---------- */
 const genre = {}; films.forEach(f => genre[f.c] = (genre[f.c] || 0) + 1);
 const ordered = films.slice().sort((a, b) => genre[b.c] - genre[a.c] || (a.c < b.c ? -1 : a.c > b.c ? 1 : 0)), NF = ordered.length;
-const SIG = await makeSignals({ renderer, X, A, U, group: G.film, hall: M.hall.g, ITEMS, SCN, WORLDS, names: rows[0].worlds, views: Object.fromEntries(Object.entries({ 1: 10, 2: 5, 3: 8, 4: 7, 6: 5, 8: 4 }).map(([n, c]) => [n, Array.from({ length: c }, (_, i) => `assets/view/tv/${n}-${i + 1}.jpg`)])), COARSE, RM, split: A.splitFilm }), MED = SIG; // 塔內：電視、電線與浮空的門（signals.js）
+const SIG = await makeSignals({ renderer, X, A, U, group: G.film, hall: M.hall.g, ITEMS, SCN, WORLDS, names: rows[0].worlds, views: Object.fromEntries(Object.entries({ 1: 10, 2: 5, 3: 8, 4: 7, 6: 5, 7: 10, 8: 4, 9: 7 }).map(([n, c]) => [n, Array.from({ length: c }, (_, i) => `assets/view/tv/${n}-${i + 1}.jpg`)])), COARSE, RM, split: A.splitFilm }), MED = SIG; // 塔內：電視、電線與浮空的門（signals.js）
 REC.clear(); SIG.REC.forEach((r, id) => REC.set(id, r));
 
 /* ---------- 沙塵粒子（compute shader） ---------- */
@@ -206,7 +206,7 @@ function heroPose(r) { // 主角物件的位置、鏡頭與朝向
   { const y = clamp(r.p.y, r.sy - 2.2, r.sy + 1.0), n = V3(r.n.x, 0, r.n.z).normalize(); const p = r.p.clone().addScaledVector(n, 2.0), cam = r.p.clone().addScaledVector(n, 4.55); p.y = y; cam.y = y + .12; return { p, cam, look: p.clone(), fov: 46, scale: 1 }; }
 }
 const AV = V3(); function heroXY() { const r = st.sel && rec(st.sel); if (!r || !cx || r.o.k === 'b' || !(r.q.g || r.q.sz)) return null; if (r.q.g) r.q.g.getWorldPosition(AV); else AV.copy(r.p).addScaledVector(r.up, r.q.sz * .5); AV.project(camera); return AV.z > 1 ? null : [(AV.x + 1) * W / 2, (1 - AV.y) * H / 2]; } // 主角物件在畫面上的位置，投影光束從這裡射出
-const SUM = initSummon({ renderer, ui, RM, COARSE, open: n => !n || !!WORLDS[n], views: { 0: 'assets/view/0.jpg', 1: 'assets/view/1.jpg', 2: 'assets/view/2.jpg', 3: 'assets/view/3.jpg', 4: 'assets/view/4.jpg', 6: 'assets/view/6.jpg', 8: 'assets/view/8.jpg' }, anchor: heroXY, prefetch: n => peek(n) }); ui.attach(SUM);
+const SUM = initSummon({ renderer, ui, RM, COARSE, open: n => !n || !!WORLDS[n], views: { 0: 'assets/view/0.jpg', 1: 'assets/view/1.jpg', 2: 'assets/view/2.jpg', 3: 'assets/view/3.jpg', 4: 'assets/view/4.jpg', 6: 'assets/view/6.jpg', 7: 'assets/view/7.jpg', 8: 'assets/view/8.jpg', 9: 'assets/view/9.jpg' }, anchor: heroXY, prefetch: n => peek(n) }); ui.attach(SUM);
 const zoneOf = z => z > -10 ? 0 : 1;
 function hideHero(prev) { if (prev?.type === 'book' && !prev.w) setBook(prev.i, bookMats[prev.i]); hero.book.visible = hero.dvd.visible = false; hero.on = null; }
 async function select(id) {
